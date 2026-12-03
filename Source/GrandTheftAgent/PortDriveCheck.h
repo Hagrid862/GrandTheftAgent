@@ -50,6 +50,7 @@ class APortDriveCheck : public AActor
     TArray<double> FrameTimes;
     void SampleBridge(const FVector &Position, float Speed);
     void ReportBridge();
+    FTransform SavedVan;
     bool SawMap = false;
     bool AwaitingCancel = false, Cancelled = false, TriedMovingExit = false, SawEvidence = false;
     TSet<FKey> Held;

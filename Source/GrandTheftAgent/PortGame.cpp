@@ -200,8 +200,18 @@ void APortGame::BeginScene(EScene Which)
             if (FVector::DistSquared(Candidate, Site) > FVector::DistSquared(Eye, Site))
                 Eye = Candidate;
         }
-        Shot->SetActorLocationAndRotation(Eye, (Site - Eye).Rotation());
-        GetWorld()->GetFirstPlayerController()->SetViewTargetWithBlend(Shot, .22f);
+        const bool Occluded = GetWorld()->OverlapBlockingTestByChannel(Site, FQuat::Identity, ECC_Camera,
+                                                                       FCollisionShape::MakeSphere(9), Sight);
+        if (Occluded || FVector::DistSquared(Eye, Site) < FMath::Square(90.))
+        {
+            // Keep the pawn's collision-tested shoulder camera when a parked car covers the reader.
+            Iga->ResetView((Site - Iga->GetActorLocation()).Rotation().Yaw);
+        }
+        else
+        {
+            Shot->SetActorLocationAndRotation(Eye, (Site - Eye).Rotation());
+            GetWorld()->GetFirstPlayerController()->SetViewTargetWithBlend(Shot, .22f);
+        }
         PresentLine();
         return;
     }

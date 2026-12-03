@@ -341,11 +341,29 @@ void APortDriveCheck::Tick(float D)
         break;
     }
     case EStep::AtDoor:
+        if (Run == 1 && Frames == 1)
+        {
+            SavedVan = G->Van->GetActorTransform();
+            G->Van->SetActorLocation(APortGame::Door + FVector(0, 104, 0));
+        }
+        if (Run == 1 && G->Scene == EScene::Plate && Frames == 26)
+        {
+            if (PC->GetViewTarget() != G->Iga)
+            {
+                Fail(TEXT("camera inside parked van"));
+                return;
+            }
+            UE_LOG(LogTemp, Display, TEXT("GROBLA obstructed reader used shoulder camera"));
+        }
         if (Run == 0 && Frames == 12)
             Photo(TEXT("06-address"));
         Press(PC, EKeys::E);
         if (G->Appeal == EAppeal::Submit)
+        {
+            if (Run == 1)
+                G->Van->SetActorTransform(SavedVan);
             Next(PC, EStep::ToFile);
+        }
         break;
     case EStep::AtFile:
         Press(PC, EKeys::E);
