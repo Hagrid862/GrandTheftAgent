@@ -27,7 +27,7 @@ class PortDataTests(unittest.TestCase):
         tables = {"Port.Dialog": rows({"Line.One": "one", "Who.Maja": "Maja"}),
                   "Port.UI": rows({"Controls": "Controls"}),
                   "Port.Rehearsal": rows({"Line.One": "one", "Who.Maja": "Maja", "Controls": "Controls"})}
-        sources = [(Path("PortGame.cpp"), 'constexpr FScriptLine Part[] = {{TEXT("IGA"), TEXT("Missing.Line")}};\n'
+        sources = [(Path("PortGame.cpp"), 'constexpr FPortScriptLine Part[] = {{TEXT("IGA"), TEXT("Missing.Line")}};\n'
                    'FText X = PortText::Dialog(TEXT("Line.One"));')]
         with self.assertRaisesRegex(ValueError, "Missing.Line"):
             collect_cpp_keys(sources, tables)
@@ -46,7 +46,7 @@ class PortDataTests(unittest.TestCase):
         tables = {"Port.Dialog": rows({"Line.One": "one"}), "Port.UI": rows({"Controls": "Controls"}),
                   "Port.Rehearsal": rows({"Line.One": "one", "Who.Maja": "Maja", "Sign.Flat": "Flat",
                                            "Controls": "Controls"})}
-        sources = [(Path("RehearsalGame.cpp"), 'constexpr FLine Room[] = {{TEXT("Maja"), TEXT("Line.One")}};\n'
+        sources = [(Path("RehearsalGame.cpp"), 'constexpr FPortScriptLine Room[] = {{TEXT("Maja"), TEXT("Line.One")}};\n'
                    'return Text(*(TEXT("Who.") + FString(Room[0].Who)));'),
                    (Path("RehearsalHUD.cpp"), 'Text(TEXT("Controls"));')]
         collect_cpp_keys(sources, tables)

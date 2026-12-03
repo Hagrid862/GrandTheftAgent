@@ -75,7 +75,7 @@ _TEXT_CALL = re.compile(
     r"\s*\(\s*(?:TEXT\s*\(\s*)?\"([^\"]+)\""
 )
 _LINE_ARRAY = re.compile(
-    r"constexpr\s+(?:FScriptLine|FLine)\s+\w+\s*\[\s*\]\s*=\s*\{(.*?)\};",
+    r"constexpr\s+FPortScriptLine\s+\w+\s*\[\s*\]\s*=\s*\{(.*?)\};",
     re.S,
 )
 _LINE = re.compile(r'\{\s*TEXT\("([^"]+)"\)\s*,\s*TEXT\("([^"]+)"\)\s*\}')
@@ -87,7 +87,7 @@ def collect_line_keys(source):
     for array in _LINE_ARRAY.findall(source):
         found = _LINE.findall(array)
         if len(found) != len(re.findall(r"\bTEXT\s*\(", array)) // 2:
-            raise ValueError("could not read all FScriptLine/FLine entries")
+            raise ValueError("could not read all FPortScriptLine entries")
         for speaker, key in found:
             speakers.add(speaker)
             keys.add(key)

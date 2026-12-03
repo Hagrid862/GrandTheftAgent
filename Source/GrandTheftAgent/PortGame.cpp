@@ -19,13 +19,8 @@ namespace
 {
 const FVector Start(-665, 310, 99), CarStart(5, -105, 94), BossStart(-433, 406, 99);
 const FVector Gate(11780, 390, 99), Accountant(7030, 255, 99), Reporter(9380, -3250, 99);
-struct FScriptLine
-{
-    const TCHAR *Who;
-    const TCHAR *Key;
-};
 
-constexpr FScriptLine Offer[] = {
+constexpr FPortScriptLine Offer[] = {
     {TEXT("IGA"), TEXT("Offer.Brakes")},
     {TEXT("KORDA"), TEXT("Offer.Customers")},
     {TEXT("IGA"), TEXT("Offer.Interest")},
@@ -33,7 +28,7 @@ constexpr FScriptLine Offer[] = {
     {TEXT("IGA"), TEXT("Offer.FlatKey")},
     {TEXT("KORDA"), TEXT("Offer.Van")},
 };
-constexpr FScriptLine Book[] = {
+constexpr FPortScriptLine Book[] = {
     {TEXT("ALA"), TEXT("Ledger.PaperClip")},
     {TEXT("IGA"), TEXT("Ledger.FathersPay")},
     {TEXT("ALA"), TEXT("Ledger.Signature")},
@@ -41,35 +36,35 @@ constexpr FScriptLine Book[] = {
     {TEXT("ALA"), TEXT("Ledger.Witness")},
     {TEXT("IGA"), TEXT("Ledger.HandItOver")},
 };
-constexpr FScriptLine Boss[] = {
+constexpr FPortScriptLine Boss[] = {
     {TEXT("KORDA"), TEXT("Gate.FlatKey")},
     {TEXT("IGA"), TEXT("Gate.Payroll")},
     {TEXT("KORDA"), TEXT("Gate.Price")},
 };
-constexpr FScriptLine Radio[] = {
+constexpr FPortScriptLine Radio[] = {
     {TEXT("RYSA"), TEXT("Radio.Name")},
     {TEXT("IGA"), TEXT("Radio.Dates")},
     {TEXT("RYSA"), TEXT("Radio.Original")},
 };
-constexpr FScriptLine Unlock[] = {
+constexpr FPortScriptLine Unlock[] = {
     {TEXT("IGA"), TEXT("Workshop.Open")},
 };
-constexpr FScriptLine AtWindowKeys[] = {
+constexpr FPortScriptLine AtWindowKeys[] = {
     {TEXT("BASIA"), TEXT("WindowKeys.Phone")},
     {TEXT("IGA"), TEXT("WindowKeys.Repairs")},
     {TEXT("BASIA"), TEXT("Window.FindDoor")},
 };
-constexpr FScriptLine AtWindowRadio[] = {
+constexpr FPortScriptLine AtWindowRadio[] = {
     {TEXT("BASIA"), TEXT("WindowRadio.Privacy")},
     {TEXT("IGA"), TEXT("WindowRadio.Appeal")},
     {TEXT("BASIA"), TEXT("Window.FindDoor")},
 };
-constexpr FScriptLine AtDoor[] = {
+constexpr FPortScriptLine AtDoor[] = {
     {TEXT("IGA"), TEXT("Door.Numbers")},
     {TEXT("BASIA"), TEXT("Door.DryingRoom")},
     {TEXT("IGA"), TEXT("Door.Invoice")},
 };
-constexpr FScriptLine AtSubmit[] = {
+constexpr FPortScriptLine AtSubmit[] = {
     {TEXT("BASIA"), TEXT("Appeal.Consent")},
     {TEXT("WAGOWNIA"), TEXT("Appeal.Refusal")},
     {TEXT("IGA"), TEXT("Appeal.PrintNumber")},
@@ -86,7 +81,7 @@ void SpeakBroadcast(bool bOnlyIfSpeaking = false)
     PortSpeech::Speak(TEXT("RYSA"), DialogString(TEXT("Radio.Broadcast")), bOnlyIfSpeaking);
 }
 
-TConstArrayView<FScriptLine> Script(EScene S)
+TConstArrayView<FPortScriptLine> Script(EScene S)
 {
     switch (S)
     {
@@ -293,7 +288,7 @@ FSpokenLine APortGame::CurrentLine() const
 {
     if (!Talking())
         return {TEXT(""), {}};
-    const FScriptLine &Line = Script(Scene)[Page];
+    const FPortScriptLine &Line = Script(Scene)[Page];
     return {Line.Who, DialogString(Line.Key)};
 }
 bool APortGame::LastLine() const

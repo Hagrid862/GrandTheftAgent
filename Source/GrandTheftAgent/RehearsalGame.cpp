@@ -16,15 +16,14 @@ namespace
 constexpr double Reach = 185;
 const FVector MajaChair(-2750, -611, 101), LenaBakery(2350, -443, 70), LenaStop(-1560, 365, 70);
 constexpr double BusStopX = -1550;
-struct FLine { const TCHAR *Who; const TCHAR *Key; };
-constexpr FLine Room[] = {{TEXT("Pawel"), TEXT("Room.Radio")}, {TEXT("Maja"), TEXT("Room.Socks")}};
-constexpr FLine Quiet[] = {{TEXT("Ewa"), TEXT("Quiet.Pause")}, {TEXT("Pawel"), TEXT("Quiet.Leave")}};
-constexpr FLine Mic[] = {{TEXT("Maja"), TEXT("Mic.Room")}, {TEXT("Pawel"), TEXT("Mic.Heard")}};
-constexpr FLine Children[] = {{TEXT("Lena"), TEXT("Bakery.Rain")}, {TEXT("Driver"), TEXT("Bakery.Board")},
+constexpr FPortScriptLine Room[] = {{TEXT("Pawel"), TEXT("Room.Radio")}, {TEXT("Maja"), TEXT("Room.Socks")}};
+constexpr FPortScriptLine Quiet[] = {{TEXT("Ewa"), TEXT("Quiet.Pause")}, {TEXT("Pawel"), TEXT("Quiet.Leave")}};
+constexpr FPortScriptLine Mic[] = {{TEXT("Maja"), TEXT("Mic.Room")}, {TEXT("Pawel"), TEXT("Mic.Heard")}};
+constexpr FPortScriptLine Children[] = {{TEXT("Lena"), TEXT("Bakery.Rain")}, {TEXT("Driver"), TEXT("Bakery.Board")},
                                {TEXT("Lena"), TEXT("Bakery.Carry")}};
-constexpr FLine Mount[] = {{TEXT("Lena"), TEXT("Stop.Here")}, {TEXT("Driver"), TEXT("Stop.Tomorrow")}};
-constexpr FLine Detour[] = {{TEXT("Timetable"), TEXT("Timetable.Entry")}};
-TConstArrayView<FLine> Lines(ERehearsalScene Scene)
+constexpr FPortScriptLine Mount[] = {{TEXT("Lena"), TEXT("Stop.Here")}, {TEXT("Driver"), TEXT("Stop.Tomorrow")}};
+constexpr FPortScriptLine Detour[] = {{TEXT("Timetable"), TEXT("Timetable.Entry")}};
+TConstArrayView<FPortScriptLine> Lines(ERehearsalScene Scene)
 {
     switch (Scene)
     {
