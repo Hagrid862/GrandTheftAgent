@@ -232,9 +232,11 @@ def main():
     record = dict(revision=git("rev-parse","HEAD"), changes=git("status","--short"), engine=version,
                   platform="Mac", configuration="Development", status="running")
     record["arguments"] = sys.argv[1:]
-    record["skipped"] = {name: "option not selected" for name, enabled in (
-        ("Waterline gameplay", args.drive_test), ("Ewa gameplay", args.ewa_test),
-        ("bridge performance", args.profile), ("district performance", args.district_profile)) if not enabled}
+    record["skipped"] = {}
+    for name, enabled in (("Waterline gameplay", args.drive_test), ("Ewa gameplay", args.ewa_test),
+                          ("bridge performance", args.profile), ("district performance", args.district_profile)):
+        if args.prepare or not enabled:
+            record["skipped"][name] = "editor preparation only" if args.prepare else "option not selected"
     if args.prepare:
         record["skipped"]["game package"] = "editor preparation only"
     manifest = folder / "result.json"
