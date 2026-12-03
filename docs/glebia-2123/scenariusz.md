@@ -1,203 +1,82 @@
-# Stan wody
+# Na pusto
 
-Scenariusz kampanii gry jednoosobowej. Głębia, polskie miasto portowe u ujścia fikcyjnej rzeki Soły Północnej, listopad 2123 roku. Gracz prowadzi Igę Lis pieszo i za kierownicą. Pierwsze dwie misje tworzą grywalny odcinek. Rozdziały 03–12 i trzy historie poboczne mają poniżej scenariusze do produkcji. Rozmieszczenie scen pokazuje [atlas miasta](atlas.html), a kolejność wdrażania opisuje [plan produkcji](plan.md).
+Listopad 2123 roku. W Brzegowie Iga Majewska i Marta Wójcik kradną na wizji mały czerwony holownik. Chcą żyć z własnych przepraw. Kilka tygodni później redakcja, która zarobiła na ich ucieczce, sprzedaje armatorowi nagranie ich pierwszego przystanku. Brat Igi zostaje na barce z ludźmi, których sam zwerbował. Dwudziestu dziewięciu chce zejść, siedemnastu chce płynąć. Tego wieczoru obie grupy potrzebują tej samej kradzionej łodzi.
 
-## Co się stało przed pierwszą sceną
+Kampania ma **osiem rozdziałów i 96 misji głównych**. Iga pozostaje grywalną postacią także wtedy, gdy siedzi na prawym fotelu i musi zaufać komuś innemu. Każdy z trzech finałów rozgrywa się w misjach G094–G096. Dodatkowe **48 misji pobocznych** tworzy dwanaście historii z własnymi zakończeniami. Łącznie są 144 napisane misje. To projekt pełnej gry. Na Macu dostępny jest wcześniejszy prototyp [„Stan wody”](proba-macos.md).
 
-Podczas Wielkiej Cofki w 2082 roku morze weszło do parterów. Na starych blokach zostały niebieskie kreski. Za każdą ktoś do dziś trzyma meblościankę wyżej, niż trzeba. Głębia wydzierżawiła nabrzeże firmie Meridian. W zamian firma utrzymuje suche lokale rodzin na czynnej zmianie portowej. Każde odnowienie koncesji przedłuża obowiązek o dwadzieścia lat. W sobotę o szóstej rano miasto zamknie wykaz. Domy uznane za puste przejdą do puli magazynów chłodzonych wodą z kanału.
+## Osiem rozdziałów
 
-Czytnik w drzwiach przypisuje lokatorowi adres, a lista zmian przypisuje rodzinie ochronę. Kiedy dwa wpisy się nie zgadzają, dyspozytor może wypłacić pensję, ale lokator nie może zawrzeć umowy na nowe mieszkanie. Po utracie elektronicznych akt podczas Cofki miasto narzuciło dwa nośniki. Przy odwołaniu uznaje papier z podpisami i numerem zmiany. Dlatego jedna stara księga jest warta więcej od furgonu.
-
-Jan Lis naprawiał furgony i pompy. Kiedy port zlikwidował nocną zmianę, utrzymał ją na papierze dla pięćdziesięciu ośmiu mieszkań. Kilkanaście lat później Korda przejął wypłaty. Jan zmarł w marcu. Ala nadal wpisuje jego nazwisko, Meridian nadal zatwierdza przelewy, Korda nadal bierze gotówkę. Każdy liczy, że do soboty ktoś inny podpisze ostatnią stronę.
-
-## Ludzie, których Iga spotyka
-
-| Postać | Czego chce i co może stracić | Jak piszemy i gramy tę postać |
+| Rozdział | Misje | Co zmienia się w życiu Igi |
 | --- | --- | --- |
-| Iga Lis, 29 lat, mechaniczka | Chce pracować we własnym warsztacie. Brakuje jej miejsca, w którym może przyjąć klientkę i zapłacić czynsz. Boi się, że pamięta ojca lepszym, niż był. | Kiedy czuje się osaczona, prosi o rzecz, którą da się wziąć do ręki. Rachunek, klucz, zepsuty zacisk. |
-| Korda, dawny brygadzista | Zarabia na martwej zmianie. Zamknięcie wykazu pozbawi go dochodu i mieszkań sąsiadów. | Pamięta, komu opadają drzwi i kto nie ma zimowych opon. Nigdy nie pyta Igi, czy może pożyczyć jej własne narzędzia. |
-| Ala, księgowa z hali 03 | Chce odzyskać prawdziwe nazwiska lokatorów, zanim przyjdzie kontrola. Pokazując własne pismo, naraża się na utratę pracy. | Ma dobry wzrok do cyfr. Śmieszy ją, że port wciąż potrąca Janowi opłatę za szafkę. Po chwili przestaje ją to śmieszyć. |
-| Rysa, reporterka | Chce wrócić na miejskie pasmo po sprostowaniu błędnej eksmisji. Potrzebuje dowodu i zgody świadka. | Najważniejsze pytanie zadaje po wyłączeniu mikrofonu. Pozwala Basi wycofać jedno zdanie nawet tuż przed emisją. |
-| Barbara Mrozik, Basia, techniczka na emeryturze | Chce dożyć zimy pod własnym adresem. Samochód jest jej potrzebny do wożenia sąsiada na dializy. | Potrafi rozpoznać awarię pompy po drganiu poręczy. Sama decyduje, kto pozna jej nazwisko. |
-| Leon Witek, motorniczy | Nocą zwozi mieszkańców z drugiej zmiany. Jedna z jego pasażerek od tygodni nie istnieje w kasowniku. | Każdy przystanek nazywa po sklepie, który kiedyś obok stał. Jego rozkład jest dowodem, że ludzie wracają tu po pracy. |
-| Mira Raut, dyrektorka koncesji Meridianu | Ma doprowadzić do oddania pięćdziesięciu ośmiu lokali na chłodnie. Jeśli się nie uda, przez dwie dekady w jej budżecie pozostaną pompy. | Bez sprawdzania zna koszt litra odpompowanej wody. Nie umie powiedzieć, ile schodów dzieli Basię od ulicy. |
-| Wera Rudna, przewodnicząca komisji | Musi zostawić następnej zmianie wykonalną decyzję z nazwiskiem płatnika. | Zatrzymuje przesłuchanie, kiedy ktoś mówi za nieobecnych. Ma jeden mikrofon i przekazuje go z ręki do ręki. |
+| [I. Czerwony rekin](kampania/01-czerwony-rekin.md) | G001–G012 | Odjeżdża z aukcji z holownikiem. Na pierwszym przystanku orientuje się, że nie ma nawet gdzie postawić wózka pasażerki. Na starej przystani otwiera własną firmę. |
+| [II. Miasto na kredyt](kampania/02-miasto-na-kredyt.md) | G013–G024 | Na nocnych wyścigach może wygrać zasobnik, sprzedać Sawickiemu przegraną albo zastawić samochód, na który przez pół życia zarabiała. |
+| [III. Z drugiej ręki](kampania/03-z-drugiej-reki.md) | G025–G036 | Pracuje w warsztacie Marty. Firma Splot potrafi wypisać jej podpis mechaniczną dłonią nawet wtedy, gdy samej Marcie skończył się abonament na czucie w palcach. |
+| [IV. Na żywo](kampania/04-na-zywo.md) | G037–G048 | W trakcie festynu załoga kradnie ruchomy pomost. Gracz wybiera, czy wywiezie go w korowodzie, czy złapie na wodzie. Sawicki ma dwóch nabywców tego samego nagrania. |
+| [V. Wyspy Solne](kampania/05-wyspy-solne.md) | G049–G060 | Pierwszy płatny rejs z pasażerami kończy się przy kasie Doroty, jednej z osób, którym Iga sprzedała kiedyś miejsca spod nóg. Po powrocie Maks sam wyjawia, na czym zarobił. |
+| [VI. Bez postoju](kampania/06-bez-postoju.md) | G061–G072 | Zwykły piątkowy prom mija rodziny na brzegu. Iga goni „Wandę” po estakadzie, przesiada się na kolejkę i z pomocą Marty przerzuca pomost na odpływającą barkę. |
+| [VII. Dwie tygodniówki](kampania/07-dwie-tygodniowki.md) | G073–G084 | Kiedy ludzie upominają się o zaległe wypłaty, Justyna pierwsza podpisuje żądanie i pierwsza zanosi narzędzia do stoczni. Maks ma szansę zejść z barki sam. |
+| [VIII. Na pusto](kampania/08-na-pusto.md) | G085–G096 | Iga ma jedno okno na hol i trzy oferty. Gracz osobiście przyjmuje linę. Kilka tygodni później wychodzi do pracy i przekonuje się, komu teraz przypada jego pierwszy zarobek. |
 
-## Zasady kampanii
+[Imiona, nazwy firm i miejsc](nazwy.md) · [48 misji pobocznych](kampania/historie-poboczne.md) · [Region, próby i plan produkcji](plan.md) · [Analiza gier, które wpłynęły na scenariusz](analiza-gier.md)
 
-Gracz może odjechać od aktywnej sceny, rozmawiać z mieszkańcami i wrócić. Przed przekazaniem przedmiotu lub podpisem zawsze widzi czynność i odbiorcę. Daty posiedzeń przesuwają się po ukończeniu misji. Oglądanie miasta nie zużywa czasu na odwołanie. W planowanej pełnej wersji nieudany manewr cofa do ostatniego postoju. Świadek, który wysiadł, wraca do poczekalni. Nikt nie traci mieszkania dlatego, że gracz uczył się hamować.
+## Pierwsze trzy minuty
 
-Na początku są dwa osobiste aktywa. Po oddaniu księgi Kordzie Iga ma klucze i dostęp do jedynego własnego warsztatu. Po oddaniu jej Rysie garaż nadal jest zamknięty, a radio ma oryginał i zgodę Ali na nagranie. Oba wybory prowadzą do Basi. W dalszej historii dowody obowiązkowe mają odpowiedniki, lecz garaż i nagranie pozostają różnymi rzeczami do ostatniej sceny.
+Mokra tylna szyba autobusu. Chłopak na ostatnim siedzeniu pokazuje Idze plastikowy holownik. Gracz obraca kamerę. Za kabiną jego ciężarówki jedzie taki sam, tylko długi na kilka samochodów, z takim samym czerwonym rekinem na dziobie. Chłopak obraca zabawkę do góry dnem i pokazuje cenę. Światło zmienia się na zielone.
 
-### Ulica po zmianie
+Prowadzący aukcję już sprzedaje widzom prawo, żeby na minutę zmienić kolor rekina. Przychodzi przelew za pracę Igi. Marta ze slipu widzi kierunkowskaz ciężarówki.
 
-Na Targu koniec zmiany słychać przed syreną. Danka przestawia wynajęte ręce robocze z siły udźwigu na tryb domowy. Klient, który jeszcze trzyma skrzynię, musi poprosić obcą osobę, żeby pomogła mu ją odstawić. W Koronie po godzinach też znika część ulicy. Z wynajętych soczewek gasną bezpłatne strzałki. Lokalny szyld trzeba odnaleźć samemu. Na Grobli dziecko umie rozpoznać sąsiadów po opóźnieniu, z jakim drzwi wpuszczają ich do domu. Iga ma starą furgonetkę bez czytnika kierowcy. Dla pasażerów to ważniejszy luksus niż tapicerka.
+**Marta** „Lewy ci nie działa”.
 
-Między misjami są krótkie rozmowy, które można przerwać, odchodząc. Pod estakadą klient Danki prosi: „Złap za dno. Za minutę moja prawa dłoń ma koniec dniówki”. Kiedy gracz pomaga, mężczyzna otwiera tę samą dłonią termos i nalewa herbaty. Na szczycie Korony dziewczynka pyta ojca o niebieską kreskę na murze. Ojciec powiększa ją w soczewce. Dziewczynka wyciąga rękę i mierzy, dokąd sięgałaby jej woda.
+**Iga** „Wiem. Nie chciałam, żebyś pomyślała, że się waham”.
 
-## Akt I. Ostatnia wypłata
+Skręt należy do gracza. Z placu Kanału 8 wyjedzie z całą ciężarówką w kadrze. Pod niską reklamą straci stojak kamery. Po wodowaniu Iga słyszy w radiu dwa krótkie trzaski. Poznaje brata, zanim Maks zapyta, ile mają wolnych miejsc. Pierwsza opłata dla Igi dawno już przyszła. Teraz powinna się zastanowić, komu za nią pracuje.
 
-### 01. Martwa zmiana
+## Kiedy gracz może wybrać własną kolejność
 
-Czwartek, przed świtem. Korda czeka pod zamkniętym garażem. Telefon od Basi zastaje Igę przy bramie. „Pani Basiu, po czwartej. Hamulce zrobię jeszcze dziś”. Korda wyciąga rękę z kluczami. Iga poznaje płaski, z niedopiłowanym zębem. Dostanie go, jeśli przywiezie oryginał księgi za bramę 7.
+Po poznaniu Osy można najpierw ułożyć się z targowiskiem w G014 albo pojechać na slalom Agnieszki w G015. Oba spotkania prowadzą na nocną zmianę G016. W warsztacie po G028 niezależnie otwierają się zawody o podnośnik G029 i próba panelu G032. Nocną zmianę G030 można rozegrać zaraz po zdobyciu podnośnika. Audycja G033 czeka na zakończenie pracy w hali i próby Justyny. Przed skokiem można w dowolnej kolejności przygotować platformę G040 i obejrzeć miejsce z kamerą Leny w G041. W G082 na mapie są trzy osoby. O kolejności wizyt decyduje gracz. Numer misji służy do odnalezienia jej w scenariuszu.
 
-Gracz sam kończy rozmowę, wsiada do furgonu i wybiera drogę przez magazyny lub nabrzeże. Przy hali 03 wysiada. Ala podsuwa mu kartkę ze spinaczem. Wczorajsza wypłata Jana wynosi 280 zł. „Kluczyk do szafki oddałam ci po pogrzebie”, mówi Iga. „Wiem”, odpowiada Ala. Podpis złożyła sama.
+Dalsze odjazdy mają konkretne granice. Zmiana pracowników rusza po odprawie. Pościg za barką zaczyna się, kiedy gracz zauważy ruch za oknem kuchni. Jeżeli w czasie swobodnej gry Iga zobaczy z samochodu otwarte kino na falochronie, może zawrócić bez utraty ludzi, frachtu czy ostatniego zapisu.
 
-Przy bramie Korda kładzie klucz na dłoni, ale czeka na księgę. Po wymianie gracz wraca otworzyć garaż. Przy żurawiu Rysa pyta, czy może podać nazwisko Jana. Po przekazaniu księgi zapala się lampa w wozie radiowym. Słychać datę śmierci, a potem datę wypłaty. Można odwiedzić obu rozmówców przed decyzją. Dopiero przekazanie oryginału zamyka drugi wariant.
+## Ludzie, z którymi spędzisz ten miesiąc
 
-### 02. Dwie tabliczki
+**Iga Majewska, 29 lat.** Od powodzi odbierała portowcom niezapłacone auta i łodzie. Za jej pierwszą lawetę częściowo zapłacili technicy, którym w 2116 sprzedała miejsca już obiecane rodzinie Sikorów. Kapitan dostał pieniądze na powtórny rejs, a Iga po cichu zatrzymała zadatek na wóz. Ludzi nie zastała drugi raz na schodach. Jeśli dziś odda Dorocie kluczyki, naprawdę utraci możliwość zabezpieczenia nimi pożyczki u Marty.
 
-Po którymkolwiek wyjściu z prologu telefonuje Basia. Tym razem chodzi o adres. Iga jedzie do wagowni na Grobli przez Most Solny koło warsztatu albo Most Wagi przy siódemce. Może zawrócić drugim mostem i wrócić później. Cel czeka przy okienku „Odwołania”.
+**Marta Wójcik.** Opłaciła slip ostatnią odprawą. Na szyldzie jej warsztatu i na rachunkach widnieje „Warsztat Wójcik”. Chce mieć warsztat, w którym klient może przynieść zepsutą protezę bez okazania umowy. Zdarza jej się zataić przed Igą ból ręki, bo wie, że Iga gotowa jest oddać za nią cudze pieniądze. Kiedy obie staną pod ostatnim dźwigiem, sama zdecyduje, której z nich odda sterowanie.
 
-Po odzyskaniu kluczy Basia zaczyna od „Dzwoniłam do warsztatu”. Po audycji mówi „Słyszałam cię w radiu. Z nazwiskiem ojca mieliście rację. Mojego nie podawaj”. Operator przypisał jej odczyt do pustego lokalu. Iga idzie spod domofonu pod różowy zegar. Na blasze drzwi widzi B-14. Czytnik podaje B-41. „Czterdziestka jedynka to pusta suszarnia. Nawet zamka tam nie ma”.
+**Maks Majewski, 24 lata.** Bosman barki mieszkalnej „Wanda”. Szkoła pilotów dałaby mu pracę, z której wraca się do domu codziennie. Za 46 podpisów pod umowami dostał po 180 od osoby. Wiedział, że przy rezygnacji bilet powrotny przepada. Powiedział ludziom, że powrót jest opłacony. Pod koniec piątego rozdziału przyznaje się publicznie, kiedy piątkowy prom nadal kursuje w rozkładzie. Na reakcję Elżbiety nie ma wpływu.
 
-Gracz wraca do okienka. Basia pozwala dołączyć imienny rachunek za hamulce wyłącznie do odwołania. Kiosk przyjmuje sprawę i drukuje G-014. Odmowa nadal obowiązuje. Gracz widzi numer i może ponownie podejść do okna. Jedna rodzina ma jedną sprawę. Odejście przed złożeniem zatrzymuje postęp na odczytanym numerze drzwi.
+**Ula, Dorota i Justyna. Trzy siostry z rodziny Sikorów.** W noc powodzi trzy siostry i ich ojciec czekali przy pralni na cztery sprzedane opaski. Wszyscy przeżyli, rodzina spotkała się ponownie po czterech latach. Ula dziś prowadzi ostatnią publiczną przystań. Dorota na Wyspach potrafi rozpoznać pismo na starym bilecie. Justyna chce budować silniki w stoczni „Gryf”. Zostanie z siedemnastką nawet wtedy, gdy Ula podstawi jej prywatne auto pod sam trap.
 
-### 03. Nocny rozkład
+**Agnieszka Kaczmarek.** Prowadzi brygadę malarek i jeździ na wózku. Chce zejść, zabrać dwie tygodniówki i zdążyć do syna. Pozwala ekipie ćwiczyć na jej przystanku do chwili, gdy ktoś bez pytania próbuje ją podnieść. To ona pierwsza przekracza pomost na Grobli i ona ustawia kąt ostatniej próby.
 
-Czwartek wieczorem. Z numerem G-014 Iga spotyka Leona na pętli Targu Cewek. W zapisie przejazdów mieszkańcy B-14 wracają do domu autobusem, który według Meridianu jeździ pusty. Leon boi się pokazać twarze. Prosi Igę o przejechanie ostatniego kursu furgonem. Autobus czeka na część, ludzie z nocnej zmiany czekają na deszczu.
+**Elżbieta Kłos.** Dyspozytorka Żeglugi Północnej w czasie powodzi zabrała ojca Uli z dachu i do dziś pamięta numer jego domu. Teraz musi obsadzić półroczną zmianę przy rafinerii. Za brak ludzi straci premię. Publiczny dowód, że firma werbuje ich fałszywą obietnicą powrotu, kosztowałby ją stanowisko. Umie załatwić ratunek jednej rodzinie i potrafi odebrać kilkudziesięciu osobom ostatni postój.
 
-Gracz podjeżdża kolejno pod pralnię, pracownię protez i dyżurkę kolejową. Może przyjąć objazd przez suchą kładkę albo przepuścić tramwaj i poczekać z pasażerami. Na każdym postoju ludzie sami odwracają swoje identyfikatory. Iga odbija na papierze tylko godzinę i liczbę osób. Ominięty przystanek zostaje na mapie. Leon zamyka trasę, gdy wszyscy dotrą na Groblę.
+**Paweł Sawicki i Lena.** Sawicki prowadzi Kanał 8. Najpierw sprzeda na antenie kradzież Karasia, potem ujęcie przystani odkupi od niego Elżbieta. Lena robi oba zdjęcia. Jej własny wybór przyjdzie w montażowni, kiedy poprosi Agnieszkę o zgodę na pokazanie twarzy. Przy finale może odejść od służbowej kamery i stanąć z własnym mikrofonem między ludźmi.
 
-**Leon:** „Kasownik widzi sześć biletów. Jak pani myśli, ile osób tupie z tyłu?”
+**Osa i Andrzej Mazur.** Osa stoi po jednej stronie kanału ze swoją chłodnią, zakładami i torami wyścigowymi. Mazur stoi po drugiej ze zleceniami, za które płaci gotówką. Osa potrzebuje wracających do miasta klientów. Mazur płaci za to, żeby właśnie dziś Iga opuściła Brzegowo. Marta przywozi z pierwszego spotkania z nim dwa breloki. Jeden wiesza nad pustym siedzeniem Igi.
 
-**Iga:** „Siedem. Jedna o kulach. Przy hamowaniu słyszę dwa stuknięcia więcej”.
+**Weronika Maj.** Była szefowa Igi utrzymuje firmę z odbierania sprzętu na zlecenie. W I rozdziale pozwala jej wynieść rzeczy z ostatniego auta. W III ma już podpis Żeglugi na odbiór Karasia. W IV próbuje pobrać cudzy ciągnik w zamian, a w VII będzie musiała publicznie przepuścić Igę lub ryzykować własnym wozem. Nie zwolni ludzi za przegrany pościg. Lepiej jej wychodzi obciążanie klienta kosztami.
 
-**Leon:** „To jej niech pani pierwszej otworzy”.
+## Kto tu rządzi
 
-Rozkład dołącza do G-014 jako dowód zamieszkania. W epilogu na tablicy pętli wiszą godziny tego kursu.
+Między rokiem 2090 a 2116 morze zalało podstacje niskiego wybrzeża. Z dachu dawnej pralni odjeżdżają teraz autobusy. Na szlaku bałtyckim ocalałe porty przyjmują ten sam identyfikator pracownika Żeglugi. Armator utrzymuje dalekie promy, trzy głębokie nabrzeża i miejski patrol do granicy własnej koncesji. Przy Grobli radiowóz mija kraksę na publicznym pasie. Kierowcę wyciągają mieszkańcy. Na falochronie nadal działają kino i targ, są też ludzie, którzy stąd nigdy nie wyjechali. Mogą mieć pieniądze na bilet w jedną stronę i wciąż nie dostać miejsca w drodze powrotnej.
 
-### 04. Koperta
+Splot pobiera opłatę za dokładność ruchu roboczych protez. Kanał 8 handluje prawem do pokazywania ludzi, na których zarabiają pozostałe firmy. Przed finałem kamery rozpoznają Karasia po aukcyjnym rekinie, a działający zgodnie z umową system oznacza barkę pełną pracowników jako pusty ładunek.
 
-Piątek rano. Rozkład wskazuje nieczynny przystanek w Podszybiu, dawną kasę zmianową. Ala przynosi zapasowe kalki. Gracz zestawia trzy przedmioty na stole kasjerki. Na kopercie Jana jest data, na kalce numer zmiany, na pokwitowaniu koślawy podpis Igi sprzed czternastu lat. Jako nastolatka zaniosła Kordzie zamkniętą kopertę. Ojciec powiedział, że to składka na naprawę.
+## Czas, wybory i trzy poranki
 
-Po ścieżce garażu Iga rozkłada znalezione kalki u siebie i pozwala Ali zachować kopię. Po ścieżce radia słyszy za szybą zeznanie Ali, po czym prosi Rysę o wyłączenie anteny. Dwa miejsca dają ten sam komplet dowodów. Gracz obraca pokwitowanie, dopasowuje ślad po spinaczu i osobiście przyznaje, kto podpisał.
+Pierwsze pięć rozdziałów zajmuje blisko miesiąc. Regularny piątkowy prom, terminal dostępny z ulicy i normalnie działająca kuchnia pozwalają poznać ludzi przed kryzysem. Ostatnie trzy rozdziały zajmują piątek i sobotę. Poza zatoką mała łódź nie dogoni oceanicznego holownika. Okno wyjścia wystarcza na jeden obieg i dwa postoje w porcie albo jeden płatny hol za falochron. Żaden z wcześniejszych wyborów nie blokuje trzeciej oferty Mazura.
 
-**Ala:** „Na dole też trzeba przewrócić. Pisaliście wtedy przez trzy kartki”.
+| Co zrobiła Iga | Kiedy do niej wróci |
+| --- | --- |
+| Pokazała twarz albo sprzedała prawa Sawickiemu | Na magnesie, na trybunie i w materiale ze skoku będzie inna osoba. Lena ma szerokie ujęcie w obu wersjach. |
+| Wygrała kupon, sprzedała wynik albo zastawiła lawetę | Dorota na Wyspach może dostać klucze, kwit albo nic. Marta w G080 przyjmuje tylko zabezpieczenie, które wciąż należy do Igi. |
+| Sama wyznała Marcie prawdę o powodzi albo zamilkła | Jedna z kobiet obsługuje dźwig, druga przyjmuje pomost z poziomu wody. Gracz w G068 wykonuje inne zadanie. |
+| Wybrała szybki autobus lub chłodnię w warsztacie | Na porannej linii pozostaje oznaczenie wykonawcy. W G085 Iga może wrócić nią do portu i zobaczyć, kto pracuje na jej decyzji. |
+| Wybrała ląd lub wodę przy kradzieży pomostu | W G045 zmieniają się pojazd, trasa, obsada i pościg. Oba warianty prowadzą do tego samego odkrycia Elżbiety. |
+| Zdążyła nagrać słowa Elżbiety albo skończył się czas antenowy | Na odprawie może odtworzyć jej zgodę lub przynieść pokwitowanie z Agnieszką. Pieniądze wypłaca dopiero zatwierdzona ugoda. |
+| Zapłaciła Marcie od ręki albo obiecała pierwszy fracht | Po ugodzie Iga spłaca z pensji pozostałe należności. Przy wolnej przeprawie rozlicza z Martą pierwszy bilet. Na kontrakcie Mazura pieniądze dzielą bezpośrednio przy kasie. |
 
-**Iga:** „Tak stawiałam g. Ojciec wołał z auta, żebym się pospieszyła”.
+Po **ugodzie** ludzie dostają wypłaty i oba postoje, a Iga oddaje łódź. W epilogu sama uruchamia sygnał naprawionego firmowego promu. Po **otwarciu publicznej trasy** zachowuje Karasia i sprzedaje pierwszy bilet Uli, lecz załoga czeka na zaległe pieniądze, a Maks płynie do rafinerii. Po **przyjęciu frachtu Mazura** Iga i Marta mogą kupić, co chcą, w porcie, w którym nikogo nie znają. Na barce zostało też 29 osób, które chciały zejść. Ostatni ruch gracza w tym wariancie to próba odpowiedzi bratu przez radio.
 
-**Ala:** „Ile było w środku?”
-
-**Iga:** „Nie zajrzałam. Teraz bym zajrzała”.
-
-## Akt II. Kto płaci za suchą podłogę
-
-### 05. Prąd w ścianach
-
-Wilgoć zamyka windę na Grobli. Basia chce pokazać, ile z pięćdziesięciu ośmiu lokali rzeczywiście korzysta z odwadniania. Gracz przewozi wypożyczony portowy rejestrator na parter B-14. Na tablicy serwisowej zestawia zapis drgań z trzema animowanymi przebiegami. Dobry przebieg rozpoznaje także po opisach częstotliwości. Basia prowadzi rękę Igi do poręczy. Drganie ma podwójny rytm, kiedy winda stoi.
-
-Na piętrze gracz otwiera okno i widzi tę samą kreskę powodziową na murze sąsiedniego bloku. Zakłada licznik w grze, odczytuje zużycie i wypisuje Basi rachunek za oględziny. Ona chowa rachunek do teczki. Stawka jest wymierna. Jedna pompa utrzymuje trzy bloki, choć wykaz przypisuje jej pustą suszarnię. Błędne dopasowanie pozwala wrócić do przebiegów.
-
-**Basia:** „Za naprawę wpisz zero, skoro chcesz. Imię zostaw. Mam już cztery rachunki na mój adres i żadnej urzędowej osoby”.
-
-### 06. Cudzy kluczyk
-
-Korda chce zabrać rejestrator przed kontrolą. Rdzawe auto, którym podjeżdża pod blok, należy do zmarłej pracownicy portu. W schowku są odciski kluczy do mieszkań i stary numer magazynowy. Gracz wybiera, czy przy świadkach zażąda od Kordy auta na jeden kurs, czy zostawi samochód pod kamerą i przewiezie właścicielkę zapasowych kluczy własnym furgonem. W obu wersjach Korda jedzie za Igą pod kasę i naciska przez radio. Przy kontroli Iga może przyjąć żółty objazd lub poczekać w kolejce. Po zatrzymaniu przy aucie pracownicy rozpoznają je po wgniecionym błotniku.
-
-Na Targu Korda zrównuje swój furgon z autem Igi. Przez mokre szyby oba auta przez moment wyglądają jak jedno. Przy wjeździe na pętlę rusza automat odbioru leasingu i kieruje pusty transporter po samochód Eli. Jego docelowy postój widać na mapie. W wariancie użyczenia gracz może przed transporterem wjechać autem Eli na stanowisko oględzin. W wariancie parkingowym dowozi córkę, żeby sama uruchomiła sprzeciw. Spóźnienie zmienia miejsce odbioru na przechowalnię po drugiej stronie pętli. Córka po raz pierwszy zobaczy wtedy auto na platformie, a nie na ulicy. Obie sceny kończą się rozpoznaniem błotnika. Pośpiech wpływa na przebieg spotkania i drogę powrotną.
-
-**Korda:** „Nie pamiętasz, kto cię uczył cofać?”
-
-**Iga:** „Pamiętam. Kazałeś patrzeć, czyje dziecko stoi za samochodem. Czyje teraz stoi?”
-
-Potwierdzenie własności trafia do Ali. Jeżeli gracz zostawił samochód pod kamerą, później zobaczy jego odbiór przez córkę właścicielki. Po użyczeniu sam odstawia je córce w zadaniu pobocznym. Główna kampania działa w obu wariantach.
-
-### 07. Suchy podpis
-
-W archiwum Podszybia Iga uruchamia zachowany odtwarzacz głosowy. Gracz przewija taśmę, a na stole przesuwa zdjęcia oznaczone poziomem wody. Jan na nagraniu prosi Alę o dopisanie zmiany po likwidacji nabrzeża. Znał nazwiska rodzin. Wiedział, że jego córka podpisuje potwierdzenia. Kiedy pada pytanie o pieniądze, prosi o wyłączenie urządzenia. Taśma biegnie jeszcze dziewięć sekund. Słychać otwarcie drzwi i Kordę, który odlicza czynsz za garaż.
-
-**Jan na taśmie:** „Jak wpiszesz pustą rubrykę, sucho będzie tylko do piątku”.
-
-**Ala:** „A jak wpiszę ciebie, do kiedy?”
-
-**Jan:** „Do czasu, aż młoda będzie miała gdzie pracować”.
-
-Gracz zachowuje całe nagranie. Może puścić Basi fragment o czynszu teraz albo usiąść z nią później przed posiedzeniem. Rozmówcy pamiętają moment ujawnienia. Tego dowodu nie można zniszczyć, bo na nim opierają się wszystkie trzy finały.
-
-### 08. Osiem minut ciszy
-
-W piątek po południu komisja zdejmuje Rysę z miejskiego pasma na czas otwarcia ofert. Rozgłośnia ma osiem minut prywatnej audycji w lokalnych głośnikach Targu. Rysa daje Idze trzy odsłuchy. Gracz rozpoznaje zgodę Ali, odmowę podania nazwiska przez Basię i głos Jana. Układa jeden z dwóch autoryzowanych programów. Albo najpierw przypadek rodziny i dopiero warunki koncesji, albo najpierw dokument i potem świadectwo. Niedozwolone nagranie Basi odkłada samą klawiaturą.
-
-Po oddaniu księgi Kordzie w studiu jest teraz Ala na żywo. Po oddaniu jej Rysie gracz może ponownie usłyszeć jej pierwsze zeznanie, z datą emisji. Gdy zaczną się napisy audycji, Iga wychodzi na targ. Słyszy swój montaż z trzech różnych witryn. Na tablicy komisji pojawia się zaproszenie dla przedstawiciela mieszkańców.
-
-**Rysa:** „Powiedziała «możesz pokazać rachunek». Słyszałaś w tym «możesz go przeczytać»?”
-
-**Iga:** „Nie. Zostaw szum ulicy. Niech usłyszą, że tam ktoś mieszka”.
-
-## Akt III. Sześć rano
-
-### 09. Rachunek za morze
-
-Piątek, zamknięcie biur w Koronie. Za szybą sali narad widać Groblę, ale na makiecie dzielnica od dawna ma kształt chłodni. Mira wpuszcza Igę, bo audycja dotarła do komisji. Na stole ustawia model dwóch ulic i jeden cylinder z wodą. Gracz kładzie rachunek za pompę na makiecie B-14. Woda zostaje w modelu kanału, a na wyświetlaczu pojawia się koszt utrzymania przez dwadzieścia lat. Po usunięciu rachunku pieniądze znikają z arkusza, partery zalewa prawdziwa woda.
-
-Mira pokazuje warunki ugody. Obecni lokatorzy dostają ochronę dożywotnią. Po śmierci każdego lokal przejmie Meridian. Gracz zabiera projekt bez podpisywania albo prosi Mirę, by na protokole odczytała zdanie o dziedziczeniu. W obu wariantach dostaje ten sam tekst dla Basi. W drugim Mira będzie to później musiała powtórzyć przy komisji.
-
-**Mira:** „Pani ojciec kupił sąsiadom czas. Ja mogę im sprzedać spokój”.
-
-**Iga:** „A córce Basi?”
-
-**Mira:** „Z córką pani Basi nie negocjujemy. Nie jest obecnym lokatorem”.
-
-### 10. Udział własny
-
-Sobota, druga w nocy. Basia zbiera mieszkańców w zamkniętej hali Targu. Na podłodze stawia słoik z drobnymi i pudełko zużytych łożysk. Wykup mieszkań przez spółdzielnię wymaga rezerwy na pierwszą awarię. Gracz prowadzi wózek z częścią pompy przez targ. Może naprawić ją przy warsztacie Igi albo przy stole na pętli Leona, korzystając z innej animacji i rozmowy. Kwota wychodzi taka sama. Osiemnaście rodzin ma wolne środki, pozostałe mogą wnieść pracę.
-
-Iga odwiedza trzy stoliki. Opiekunka nocna może dyżurować, lecz nie dopłaci do nowej pompy. Córka portowca chce odziedziczyć mieszkanie, lecz właśnie wyjeżdża. Dawny magazynier proponuje sprzedaż wspólnego nabrzeżnego lokalu usługowego. Gracz wpisuje te zastrzeżenia do projektu. Kworum potrzebne do przedstawienia wykupu zbiera się w obowiązkowej scenie. Wątki poboczne zmieniają nazwiska prowadzących dyżur i zapas części.
-
-**Basia:** „Gdyby nam ją oddali gratis, rano i tak trzeba zejść do piwnicy. Kto ma klucz w środę?”
-
-**Iga:** „W środę ja. Tylko proszę wpisać też, kto mnie zmieni”.
-
-### 11. Strona do odczytu
-
-Czwarta czterdzieści. Wera czeka w dawnym szybie windy towarowej. Z powodu cofki górna nitka toru stoi. Gracz wybiera drogę na posiedzenie. Furgon mieści pudło dowodów i jednego świadka. Leona łatwiej zabrać z Targu, Alę z portu. Drugi świadek łączy się z ustalonego punktu. Jeśli gracz wróci po rozmówcę po drodze, komisja czeka przy następnym przystanku fabuły.
-
-Przy dolnej stacji zapala się ostatnia niebieska kreska na słupie. Głos z megafonu prosi kierowców o zjazd z dolnej jezdni. W bocznym lustrze Iga widzi, że pusta dotąd ulica odbija reklamy aż po krawężnik. Leon, jeśli jedzie z nią, poznaje dawną pętlę po łuku szyn pod wodą. Ala pamięta suchą bramę kasową. Każde z nich podaje nazwę zanim gracz dojedzie do skrętu. Można zostawić auto na wyższej rampie i zanieść pudło do windy pieszo albo objechać zalany odcinek serpentyną. W pierwszym wariancie pasażer osłania zeznania własnym płaszczem. W drugim gracz słyszy przez radio, jak Basia przed komisją sama tłumaczy pomyłkę czytnika. Po obu drogach gracz wnosi ten sam komplet dowodów. Woda podnosi się w tej jednej scenie po przekroczeniu znaku na słupie.
-
-Przed wejściem Iga wybiera, który dokument położy na wierzchu. Kwit G-014 kieruje pierwsze pytanie do Basi. Koperta z podpisem Igi otwiera od ojca. Nagranie Ali otwiera od wypłat. Jeśli oryginał przejął Korda, komisja przyjmie kalkę i ustne zeznanie Ali. Jeśli oryginał jest w radiu, Rysa wnosi go w plombowanej torbie. Wera głośno wymienia źródło. Każdy wariant dopuszcza trzy rozstrzygnięcia.
-
-**Wera:** „Kto będzie odpowiadał, jeśli jutro drzwi nadal powiedzą, że tam nikogo nie ma?”
-
-**Iga:** „Proszę poczekać z nazwiskiem. Najpierw niech pani zapisze numer drzwi”.
-
-**Basia:** „B jak Barbara. Czternaście”.
-
-### 12. Stan wody
-
-Piąta pięćdziesiąt. Gracz może obejść stół, wysłuchać trzech warunków i jeszcze zejść do furgonu. Wera zamyka protokół dopiero po osobistym potwierdzeniu. Każdy finał ma osobną czynność w świecie i własny poranek. Chwilę przed wyborem komisja odczytuje również te fragmenty zeznań, których gracz słuchał wcześniej w innej kolejności.
-
-| Finał | Co robi Iga i kto za to płaci | Ostatnia scena z graczem przy sterowaniu |
-| --- | --- | --- |
-| Jawne posiedzenie | Daje komisji kopertę z własnym podpisem i zgodę na publikację swojego udziału. Wera wstrzymuje zmianę funkcji lokali i wpisuje finansowanie odwadniania do przedłużonej koncesji do czasu orzeczenia. Ala i Iga będą musiały zeznawać. Odpowiedzialność Jana zostaje publiczna. | Gracz zawiesza numer G-014 na drzwiach otwartej sali rozpraw. Basia przynosi termos. „Ile to potrwa?” „Wystarczająco długo, żeby herbata wystygła”. |
-| Ugoda | Zanosi Basi i wybranym przedstawicielom podpisany przez Mirę egzemplarz wraz z aneksem o dożywociu. Komisja zatwierdza ugodę dopiero po ich zgodzie. Obecni lokatorzy zostają. Ich dzieci nie dziedziczą prawa do lokali. | Gracz wraca pod B-14. Basia prosi o zdjęcie tabliczki i przykręca drugą z nazwiskiem córki od wewnątrz drzwi. Z ulicy pozostaje widoczny jeden wpis. |
-| Wykup | W imieniu mieszkańców składa harmonogram składek i dyżurów przyjęty na Targu. Wera przekazuje klucze i obowiązek finansowania pomp. Lokale będą dziedziczne, następna awaria obciąży spółdzielnię. | Gracz schodzi do dyżurki. Zaczyna pierwszy obchód z nową kartą serwisową. Kiedy nad ranem odzywa się alarm, odbiera go sąsiadka wpisana na zmianę po Idze. |
-
-Po każdym finale zostaje decyzja z pierwszej nocy. Jeśli Iga wzięła klucze, gracz **sam wyprowadza samochód Basi z warsztatu**, odstawia go pod B-14, a Korda zachowuje oryginalną księgę. Jeśli oddała księgę radiu, gracz **sam nastawia odbiornik u Basi i wybiera zachowane zeznanie Ali**. Auto wraca z warsztatu spółdzielczego, a garaż Igi nadal jest zamknięty. Na dyżurce, na sali albo przed mieszkaniem słychać dalszą część wybranego finału. To sześć kombinacji do sprawdzenia.
-
-## Ludzie po drodze
-
-Każdy z trzech wątków ma początek w ulicznej scenie. Można je porzucić i wrócić przed wejściem na posiedzenie. Obowiązkowe dowody oraz wszystkie finały pozostają dostępne przy pominięciu całej trójki.
-
-- **Czwarta śruba** po misji 03. Na Targu Danka sprzedaje odnowione stawy roboczych protez. Pary wyglądają identycznie, jedna piszczy na mokrym chodniku. Gracz przeprowadza z klientką krótki odsłuch, porównuje opisy wibracji i dobiera jej parę do pracy na pompie. Klientka płaci godzinami dyżuru. W finale wykupu widnieje w grafiku, przy ugodzie przynosi Basi nowy uchwyt do drzwi, przy rozprawie pomaga rozstawić ławki.
-- **Auto po Eli** po misji 06. Córka właścicielki poznała wgniecenie. W zależności od wyboru Iga dostarcza samochód z portu albo towarzyszy córce przy odbiorze z parkingu. Na siedzeniu pasażera jest nagrana droga do morza. Można ją przejechać w ciszy. „Mama mówiła, że to jej najszybsza trasa”. „A była?” „Nie. Z tej strony lepiej widać wodę”. Po powrocie samochód pojawia się na Targu z kierownicą owiniętą tą samą taśmą.
-- **Głos na rano** po misji 08. Rysa obiecała ludziom kopię audycji na lokalnych odbiornikach. Gracz włącza nagranie w jadłodajni, tramwaju i warsztacie protez. W jednej z próbek dziecko przez przypadek podaje adres. Gracz wybiera zatwierdzoną wersję z pauzą. Przy odsłuchu w finale radia wśród głosów wraca motorniczy, który sam wypełnił tę pauzę dzwonkiem.
-
-## Ciągłość dla projektu misji i lokalizacji
-
-| Misja | Wymagany stan wejścia | Co pozostaje po wyjściu |
-| --- | --- | --- |
-| 01 | Nowa gra | Jeden odbiorca księgi. Garaż otwarty albo antena czynna. |
-| 02 | Garaż otwarty lub audycja nadana | Jeden kwit G-014, odmowa tymczasowa. |
-| 03 | Kwit | Rozkład pasażerów bez nazwisk. Dostępny wątek Danki. |
-| 04 | Rozkład | Kalka i pokwitowanie podpisane przez nastoletnią Igę. |
-| 05 | Pokwitowanie | Pomiar dla trzech bloków i rachunek Basi. |
-| 06 | Pomiar | Świadectwo własności samochodu. Gracz zapamiętuje miejsce odbioru. |
-| 07 | Świadectwo | Nagranie Jana, decyzja kiedy odtworzyć je Basi. |
-| 08 | Nagranie | Autoryzowany montaż i wezwanie na komisję. |
-| 09 | Wezwanie | Projekt ugody z klauzulą o dziedziczeniu. |
-| 10 | Projekt ugody | Podpisany kosztorys wykupu i dyżury. |
-| 11 | Ugoda i kosztorys | Wybrany pierwszy świadek, komplet dowodów, wszystkie trzy rozstrzygnięcia. |
-| 12 | Komplet dowodów | Jedno rozstrzygnięcie i osobna scena zależna od właściciela księgi. |
-
-Przy tłumaczeniu scen zachować rozróżnienie między odmową, przyjęciem odwołania i orzeczeniem. W nagraniach Basia mówi liczbę „czternaście” przed „czterdzieści jeden”. Wersja tekstowa podaje oba identyfikatory w tej samej kolejności. Liczba 58 oznacza lokale, a nie rodziny policzone w tramwaju. Gra nigdy nie odtwarza nazwiska Basi w publicznej audycji bez jej zgody.
+[Pierwszy zarys w dwunastu misjach, zachowany z dialogami i wariantami scen](pierwszy-zarys.md)

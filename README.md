@@ -1,10 +1,12 @@
-# Stan wody
+# GrandTheftAgent · Brzegowo 2123
 
-Głębia, listopad 2123 roku. Grasz Igą Lis, portową mechaniczką. W „Martwej zmianie” wybierasz, komu oddasz księgę wypłat z podpisem zmarłego ojca. Po obu zakończeniach zaczynają się „Dwie tabliczki”. Przejedź na Groblę, odbierz domofon w wagowni i pomóż Basi odwołać się od decyzji miejskiego czytnika.
+**„Na pusto”** to nowy scenariusz kampanii. Kierowczyni Iga Majewska kradnie holownik podczas aukcji transmitowanej na żywo. Jej brat odzywa się z pływającej stoczni. Zostanie z pasażerami, dopóki sami nie zdecydują, gdzie wysiąść. Pełny projekt obejmuje osiem rozdziałów z 96 misjami głównymi i 48 pobocznymi.
 
-[Scenariusz całej gry](docs/glebia-2123/scenariusz.md) · [Plan produkcji do M7](docs/glebia-2123/plan.md) · [Atlas miasta](docs/glebia-2123/atlas.html) · [Plan grywalnych ulic](docs/glebia-2123/plan-ulic.svg) · [Próba wersji na Maca](docs/glebia-2123/proba-macos.md)
+[Scenariusz całej gry](docs/glebia-2123/scenariusz.md) · [Kto jest kim w Brzegowie](docs/glebia-2123/nazwy.md) · [Historie poboczne](docs/glebia-2123/kampania/historie-poboczne.md) · [Analiza GTA, Cyberpunka, RDR2 i Mad Maxa](docs/glebia-2123/analiza-gier.md) · [Plan grywalnych prób](docs/glebia-2123/plan.md)
 
-## Pierwsza scena
+## W aktualnej grze na Maca
+
+Pakiet „Stan wody” zawiera „Martwą zmianę” i „Dwie tabliczki”. Po rozmowie z Kordą możesz przejechać przez port i oba mosty na Groblę. [Scenariusz tego pakietu](docs/glebia-2123/stan-wody-scenariusz.md) · [Atlas poprzedniej kampanii](docs/glebia-2123/atlas.html) · [Plan grywalnych ulic](docs/glebia-2123/plan-ulic.svg) · [Próba wersji na Maca](docs/glebia-2123/proba-macos.md)
 
 Podejdź do rozmówcy i naciśnij **E**. W rozmowie tym samym klawiszem przechodzisz do kolejnej kwestii. Po rozmowie z Kordą możesz wsiąść do furgonu i jechać do hali 03. Na minimapie szukaj litery A. Przy przekazaniu księgi możesz się wycofać, dopóki samodzielnie nie potwierdzisz decyzji.
 
