@@ -196,22 +196,30 @@ void APortDriveCheck::Tick(float D)
         break;
     case EStep::Board:
     case EStep::BoardAgain:
-        if (Step == EStep::Board && Run == 0 && Frames == 1)
+        if (Step == EStep::Board && Run == 0 && Frames <= 3)
         {
-            Key(PC, EKeys::Q, true);
-            Key(PC, EKeys::Q, false);
-            if (!G->bConfirmRehearsalSwitch)
+            if (Frames == 1)
+                Key(PC, EKeys::Q, true);
+            else if (Frames == 2)
             {
-                Fail(TEXT("switching away from an active Waterline run needs confirmation"));
-                return;
+                Key(PC, EKeys::Q, false);
+                if (!G->bConfirmRehearsalSwitch)
+                {
+                    Fail(TEXT("switching away from an active Waterline run needs confirmation"));
+                    return;
+                }
+                Key(PC, EKeys::E, true);
             }
-            Key(PC, EKeys::E, true);
-            Key(PC, EKeys::E, false);
-            if (G->bConfirmRehearsalSwitch)
+            else
             {
-                Fail(TEXT("playing on left the episode switch armed"));
-                return;
+                Key(PC, EKeys::E, false);
+                if (G->bConfirmRehearsalSwitch)
+                {
+                    Fail(TEXT("playing on left the episode switch armed"));
+                    return;
+                }
             }
+            break;
         }
         if (G->Driving())
         {
