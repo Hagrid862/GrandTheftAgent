@@ -16,7 +16,6 @@ import sys
 import tempfile
 import time
 import uuid
-from port_data import validate_root
 
 ROOT = Path(__file__).resolve().parents[1]
 PROJECT = ROOT / "GrandTheftAgent.uproject"
@@ -25,9 +24,6 @@ BATCH = ENGINE / "Build/BatchFiles"
 
 def git(*args):
     return subprocess.check_output(["git", "-C", ROOT, *args], text=True).strip()
-
-def check_text_tables():
-    validate_root(ROOT)
 
 def stop(process):
     # A launcher can exit before a child that ignores TERM. Signal the whole
@@ -143,39 +139,44 @@ def check_ewa(executable, folder, env):
               "-unattended", "-nosplash", "-nosound", "-stdout",
               "-FullStdOutLogOutput", "-UseFixedTimeStep", "-FPS=60"]
     profiles = {}
-    for language in ("en", "pl"):
-        for choice in ("quiet", "speak"):
-            output = folder / "ewa" / language / choice
-            output.mkdir(parents=True, exist_ok=True)
-            profile = uuid.uuid4().hex
-            profiles[f"{language}/{choice}"] = profile
-            with tempfile.TemporaryDirectory(prefix="EwaQA-", dir=cache) as temp:
-                capture = Path(temp)
-                prefs = capture / "GameUserSettings.ini"
-                prefs.write_text(f"[/Script/Engine.GameUserSettings]\nVersion=5\n\n[Internationalization]\nLanguage={language}\n")
-                settings = [f'-UserDir="{capture}/profile"', f'-GameUserSettingsINI="{prefs}"',
-                            f"-language={language}", "-EwaTest", f"-EwaTestProfile={profile}"]
-                branch = ["-EwaMic"] if choice == "speak" else []
-                checkpoint = "Bakery" if choice == "quiet" else "Return"
-                suffix = language + "-" + choice
-                direct = common + ["-map=/Game/Port/L_Rehearsal"] + settings + branch
-                start = stage("ewa-" + suffix, common + settings + branch + ["-EwaEntryTest", f"-EwaPauseAt={checkpoint}"],
-                              output, env, 240, f"EWA_TEST CHECKPOINT_PASS target={checkpoint}")
-                continued = stage("ewa-active-" + suffix, direct + [f"-EwaContinueFrom={checkpoint}"],
-                                  output, env, 240, "EWA_TEST PASS waypoint=10 phase=3")
-                if f"EWA_TEST RECOVERY_PASS source={checkpoint}" not in continued.read_text(errors="replace"):
-                    raise RuntimeError(f"Active checkpoint did not recover: {continued}")
-                finished = stage("ewa-resume-" + suffix, direct + ["-EwaResume"], output, env, 120,
-                                 "EWA_TEST PASS waypoint=0 phase=3")
-                for log in (start, continued, finished):
-                    if f"PORT language={language}" not in log.read_text(errors="replace"):
-                        raise RuntimeError(f"Expected {language} in {log}")
-                entry_log = (output / ("ewa-" + language + "-" + choice + ".log")).read_text(errors="replace")
-                if "EWA_ENTRY_Q SENT from=/Game/Port/L_Quayside" not in entry_log:
-                    raise RuntimeError(f"{language}/{choice} did not enter Ewa's episode with Q")
-                for picture in capture.glob("*.png"):
-                    shutil.copyfile(picture, output / picture.name)
-    if len(set(profiles.values())) != 4:
+    cases = [(language, choice, None) for language in ("en", "pl") for choice in ("quiet", "speak")]
+    cases.extend((("en", "quiet", "-EwaMoveAnchors"), ("en", "speak", "-EwaReplaceBoard"),
+                  ("pl", "speak", "-EwaRemoveBoard")))
+    for language, choice, variant in cases:
+        case_id = f"{language}/{choice}"
+        if variant:
+            case_id += "/" + variant.removeprefix("-Ewa")
+        output = folder / "ewa" / case_id
+        output.mkdir(parents=True, exist_ok=True)
+        profile = uuid.uuid4().hex
+        profiles[case_id] = profile
+        with tempfile.TemporaryDirectory(prefix="EwaQA-", dir=cache) as temp:
+            capture = Path(temp)
+            prefs = capture / "GameUserSettings.ini"
+            prefs.write_text(f"[/Script/Engine.GameUserSettings]\nVersion=5\n\n[Internationalization]\nLanguage={language}\n")
+            settings = [f'-UserDir="{capture}/profile"', f'-GameUserSettingsINI="{prefs}"',
+                        f"-language={language}", "-EwaTest", f"-EwaTestProfile={profile}"]
+            branch = ["-EwaMic"] if choice == "speak" else []
+            checkpoint = "Bakery" if choice == "quiet" else "Return"
+            suffix = language + "-" + choice
+            direct = common + ["-map=/Game/Port/L_Rehearsal"] + settings + branch
+            start = stage("ewa-" + suffix, common + settings + branch + ["-EwaEntryTest", f"-EwaPauseAt={checkpoint}"],
+                          output, env, 240, f"EWA_TEST CHECKPOINT_PASS target={checkpoint}")
+            continued = stage("ewa-active-" + suffix, direct + ([variant] if variant else []) + [f"-EwaContinueFrom={checkpoint}"],
+                              output, env, 240, "EWA_TEST PASS waypoint=10 phase=3")
+            if f"EWA_TEST RECOVERY_PASS source={checkpoint}" not in continued.read_text(errors="replace"):
+                raise RuntimeError(f"Active checkpoint did not recover: {continued}")
+            finished = stage("ewa-resume-" + suffix, direct + ["-EwaResume"], output, env, 120,
+                             "EWA_TEST PASS waypoint=0 phase=3")
+            for log in (start, continued, finished):
+                if f"PORT language={language}" not in log.read_text(errors="replace"):
+                    raise RuntimeError(f"Expected {language} in {log}")
+            entry_log = start.read_text(errors="replace")
+            if "EWA_ENTRY_Q SENT from=/Game/Port/L_Quayside" not in entry_log:
+                raise RuntimeError(f"{language}/{choice} did not enter Ewa's episode with Q")
+            for picture in capture.glob("*.png"):
+                shutil.copyfile(picture, output / picture.name)
+    if len(set(profiles.values())) != len(cases):
         raise RuntimeError("Ewa QA profile IDs must be unique")
     return profiles
 
@@ -242,9 +243,12 @@ def main():
     manifest.write_text(json.dumps(record, indent=2))
     editor = ENGINE / "Binaries/Mac/UnrealEditor-Cmd"
     try:
-        check_text_tables()
+        stage("mission-data", [sys.executable, ROOT / "Tools/port_data.py"], folder, env, 30, "PORT_DATA PASS")
         stage("editor", [BATCH / "Mac/Build.sh", "GrandTheftAgentEditor", "Mac", "Development",
                          f"-Project={PROJECT}", "-NoUBA", "-WaitMutex"], folder, env, 1200)
+        if args.ewa_test and not args.prepare:
+            stage("save-format", [sys.executable, ROOT / "Tools/check_rehearsal_saves.py", "--engine", ENGINE.parent],
+                  folder, env, 1500, "PASS: GrandTheftAgent.RehearsalSave.DiskCompatibility")
         recipe = [editor, PROJECT, "-run=pythonscript", f"-script={ROOT}/Tools/port_map.py",
                   "-AllowCommandletRendering", "-RenderOffScreen", "-unattended", "-nop4", "-nosplash", "-stdout", "-FullStdOutLogOutput"]
         session_args = [f"-UserDir={folder}/settings"]

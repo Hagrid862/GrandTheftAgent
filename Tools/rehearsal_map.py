@@ -93,7 +93,7 @@ def build(ue, actors, world, mesh, word, point):
     # The old timetable stands away from the children's shelter.
     mesh("Old stop post", 1300, 775, 0, 22, 22, 250, "steel", True)
     mesh("Timetable case", 1300, 775, 138, 155, 20, 116, "navy")
-    sign("Timetable", 1300, 761, 208, 17, -90)
+    sign("Timetable", 1300, 761, 208, 15, -90)
     sign("TimetableRoute", 1300, 761, 163, 16, -90)
     mesh("Stop socket", -1650, 390, 1, 42, 42, 17, "steel")
     board = movable(mesh("Route six placard", 2530, -378, 115, 64, 6, 55, "yellow"), "EwaBoard")
