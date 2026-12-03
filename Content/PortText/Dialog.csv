@@ -42,6 +42,7 @@ Objective.Unlock,Open your father's shop,Otwórz warsztat ojca
 Objective.Home,The shop is yours again,Warsztat znów należy do ciebie
 Objective.OnAir,Radio Rysa is on the air,Radio Rysa nadaje na żywo
 Prompt.ExitVan,F   Get out,F   Wysiądź
+Prompt.ExitBlocked,No room to get out. Move the van.,"Za ciasno, żeby wysiąść. Przestaw furgon."
 Prompt.Brake,Space   Brake,Spacja   Hamulec
 Prompt.Intercom,E   Answer the intercom,E   Odbierz domofon
 Prompt.Door,E   Compare the door numbers,E   Porównaj tabliczki

@@ -5,7 +5,7 @@ import unreal as ue
 zone = os.environ["PORT_DISTRICT_TRIAL"]
 map_name, landmark = {
     "port": ("L_Quayside", "Ferry gate lintel"),
-    "grobla": ("L_Grobla", "Basia door B14"),
+    "grobla": ("L_Grobla", "MOST SOLNY"),
 }[zone]
 package = "/Game/Port/" + map_name
 filename = ue.Paths.project_content_dir() + "Port/" + map_name + ".umap"

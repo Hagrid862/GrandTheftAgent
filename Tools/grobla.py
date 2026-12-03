@@ -28,14 +28,6 @@ def build(mesh, word, lane):
     lane([(1700, 9600), (11900, 9600)], 940, "foam", 9)
     lane([(1700, 13400), (11900, 13400)], 960, "yellow", 9)
     lane([(11900, 0), (13020, 1450), (11900, 2850)], 910, "paint", 9)
-    # The pump clock, lit doors and appeals window can all be seen from ground level.
-    mesh("Grobla appeals office", 11200, 10640, 5, 720, 470, 340, "navy", True)
-    mesh("Ticket window", 11200, 10400, 88, 360, 12, 144, "glass")
-    mesh("Office lightbox", 11200, 10385, 251, 690, 18, 83, "steel")
-    word("Appeals.Window", 11200, 10370, 261, 62, -90)
-    receipt = word("G-014", 11342, 10378, 118, 38, -90, invariant=True)
-    receipt.tags = ["GroblaReceipt"]
-    mesh("Appeals light", 11200, 10380, 337, 737, 31, 12, "cyanlit")
     for x in (1000, 4100, 7000, 9950, 12800):
         h = 1000 + (x % 3)*180
         mesh("Grobla apartment block", x, 15950, 5, 1700, 2300, h, "slate", True)
@@ -46,17 +38,6 @@ def build(mesh, word, lane):
                 mesh("Apartment window", x+dx, 14790, z+45, 190, 22, 75,
                      "amberlit" if (dx+z)%3 else "glass")
         mesh("House number panel", x, 14775, 120, 330, 15, 105, "navy")
-        if x == 4100:
-            mesh("Basia door B14", x, 14740, 7, 165, 48, 238, "green", True)
-            word("B-14", x, 14712, 118, 52, -90, invariant=True)
-            mesh("Biometric reader B41", x+131, 14722, 107, 90, 45, 93, "navy")
-            mesh("Reader signal", x+131, 14695, 190, 85, 6, 8, "pinklit")
-            word("B-41", x+131, 14695, 141, 27, -90, invariant=True)
-            word("Reader.Vacant", x+131, 14695, 117, 18, -90)
-            mesh("Pump clock face", x, 14705, 620, 370, 45, 250, "navy")
-            word("04.14", x, 14674, 652, 98, -90, invariant=True)
-            mesh("Clock vane", x, 14705, 866, 408, 49, 18, "pinklit")
-            word("Appeals.Arrow", x+565, 14745, 188, 39, -90)
     for x in (4050, 6650, 9000):
         mesh("District heating conduit", x, 11550, 6, 1750, 420, 290, "green", True)
         mesh("Manifold light", x, 11332, 180, 1300, 12, 24, "cyanlit")
@@ -72,3 +53,25 @@ def build(mesh, word, lane):
             mesh("Gauge graduation", x, y-32, z, 57, 14, 14, "cyanlit")
         mesh("Concession sign", x, y, 800, 700, 52, 129, "navy")
         word(sign_key, x, y-29, 831, 57, -90)
+
+
+def build_objective_sites(mesh, word):
+    # The pump clock, lit doors and appeals window can all be seen from ground level.
+    mesh("Grobla appeals office", 11200, 10640, 5, 720, 470, 340, "navy", True)
+    mesh("Ticket window", 11200, 10400, 88, 360, 12, 144, "glass")
+    mesh("Office lightbox", 11200, 10385, 251, 690, 18, 83, "steel")
+    word("Appeals.Window", 11200, 10370, 261, 62, -90)
+    receipt = word("G-014", 11342, 10378, 118, 38, -90, invariant=True)
+    receipt.tags = ["GroblaReceipt"]
+    mesh("Appeals light", 11200, 10380, 337, 737, 31, 12, "cyanlit")
+    x = 4100
+    mesh("Basia door B14", x, 14740, 7, 165, 48, 238, "green", True)
+    word("B-14", x, 14712, 118, 52, -90, invariant=True)
+    mesh("Biometric reader B41", x+131, 14722, 107, 90, 45, 93, "navy")
+    mesh("Reader signal", x+131, 14695, 190, 85, 6, 8, "pinklit")
+    word("B-41", x+131, 14695, 141, 27, -90, invariant=True)
+    word("Reader.Vacant", x+131, 14695, 117, 18, -90)
+    mesh("Pump clock face", x, 14705, 620, 370, 45, 250, "navy")
+    word("04.14", x, 14674, 652, 98, -90, invariant=True)
+    mesh("Clock vane", x, 14705, 866, 408, 49, 18, "pinklit")
+    word("Appeals.Arrow", x+565, 14745, 188, 39, -90)

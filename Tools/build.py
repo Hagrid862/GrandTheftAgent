@@ -102,8 +102,11 @@ def check_package(executable, folder, env, drive_test):
             try:
                 stage("previous-language", common + settings + ["-ExecCmds=quit"], output, env, 180,
                       f"PORT language={previous}")
-                stage("drive", common + settings + [f"-language={language}", "-PortDriveTest", "-UseFixedTimeStep", "-FPS=60",
-                      f'-PortScreens="{capture}"'], output, env, 420, "PORT_STORY_TEST PASS")
+                drive_log = stage("drive", common + settings + [f"-language={language}", "-PortDriveTest",
+                                  "-UseFixedTimeStep", "-FPS=60", f'-PortScreens="{capture}"'],
+                                  output, env, 420, "PORT_STORY_TEST PASS")
+                if "PORT_VAN_EXIT PASS" not in drive_log.read_text(errors="replace"):
+                    raise RuntimeError(f"Missing packaged van exit check: {drive_log}")
                 stage("saved-language", common + settings + ["-ExecCmds=quit"], output, env, 180,
                       f"PORT language={language}")
             finally:
@@ -140,6 +143,7 @@ def check_district_edits(recipe, folder, env):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--profile", action="store_true", help="test independent district edits and measure two real-time drives")
+    parser.add_argument("--district-profile", action="store_true", help="measure repeated streamed district crossings during an active appeal")
     parser.add_argument("--prepare", action="store_true", help="build editor and regenerate/reopen the level only")
     parser.add_argument("--drive-test", action="store_true", help="play the crime episode through both endings and restart")
     parser.add_argument("--cold", action="store_true", help="use a new isolated Unreal derived data cache")
@@ -205,8 +209,20 @@ def main():
                 stage("bridge-profile", [executable, "-PortBridgeProfile", "-windowed", "-ResX=1280", "-ResY=800",
                       "-RenderOffScreen", "-NoVSync", "-ExecCmds=t.MaxFPS 0", "-unattended", "-nosound",
                       "-stdout", "-FullStdOutLogOutput"], folder, env, 180, "GROBLA_PROFILE PASS")
+            if args.district_profile:
+                for run in (1, 2):
+                    stage(f"district-profile-{run}", [executable, "-PortDistrictProfile", "-windowed",
+                          "-ResX=1280", "-ResY=800", "-RenderOffScreen", "-NoVSync", "-ExecCmds=t.MaxFPS 0",
+                          "-unattended", "-nosound", "-stdout", "-FullStdOutLogOutput"],
+                          folder, env, 600, "DISTRICT_PROFILE PASS")
         record["status"] = "passed"
-    except (OSError, ValueError, RuntimeError, subprocess.SubprocessError, KeyboardInterrupt) as exc:
+    except KeyboardInterrupt:
+        record.update(status="interrupted", error="Build interrupted")
+        return 130
+    except subprocess.TimeoutExpired as exc:
+        record.update(status="timed-out", error=str(exc))
+        return 1
+    except (OSError, ValueError, RuntimeError, subprocess.SubprocessError) as exc:
         record.update(status="failed", error=str(exc))
         return 1
     finally:
@@ -215,4 +231,8 @@ def main():
     return 0
 
 if __name__ == "__main__":
+    def interrupt_build(_signal, _frame):
+        raise KeyboardInterrupt
+
+    signal.signal(signal.SIGTERM, interrupt_build)
     sys.exit(main())
