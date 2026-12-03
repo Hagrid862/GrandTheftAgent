@@ -15,8 +15,11 @@
 APortDriveCheck::APortDriveCheck()
 {
     bProfile = FParse::Param(FCommandLine::Get(), TEXT("PortBridgeProfile"));
+    District.Enabled = FParse::Param(FCommandLine::Get(), TEXT("PortDistrictProfile"));
     if (bProfile)
         Run = 2;
+    else if (District.Enabled)
+        Run = 1; // Take the radio branch through the ordinary mission interactions.
     PrimaryActorTick.bCanEverTick = true;
     PrimaryActorTick.TickGroup = TG_PostPhysics;
 }
@@ -47,6 +50,8 @@ void APortDriveCheck::Fail(const TCHAR *What)
 {
     const APawn *Pawn = GetWorld()->GetFirstPlayerController()->GetPawn();
     const FVector P = Pawn ? Pawn->GetActorLocation() : FVector::ZeroVector;
+    if (District.Enabled)
+        UE_LOG(LogTemp, Error, TEXT("DISTRICT_PROFILE FAIL cycle=%d reason=%s"), District.Cycle, What);
     UE_LOG(LogTemp, Error, TEXT("PORT_STORY_TEST FAIL %s step=%d run=%d point=%d pos=%.0f,%.0f"), What, int(Step), Run,
            Point, P.X, P.Y);
     SetActorTickEnabled(false);
@@ -360,7 +365,10 @@ void APortDriveCheck::Tick(float D)
         }
         Press(PC, EKeys::E);
         if (G->Appeal == EAppeal::Address)
-            Next(PC, EStep::StreamOut);
+            Next(PC, District.Enabled ? EStep::DistrictCrossings : EStep::StreamOut);
+        break;
+    case EStep::DistrictCrossings:
+        TickDistrict(PC, G);
         break;
     case EStep::ToDoor:
     case EStep::ToFile: {

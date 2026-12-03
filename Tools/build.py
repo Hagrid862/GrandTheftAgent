@@ -143,6 +143,7 @@ def check_district_edits(recipe, folder, env):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--profile", action="store_true", help="test independent district edits and measure two real-time drives")
+    parser.add_argument("--district-profile", action="store_true", help="measure repeated streamed district crossings during an active appeal")
     parser.add_argument("--prepare", action="store_true", help="build editor and regenerate/reopen the level only")
     parser.add_argument("--drive-test", action="store_true", help="play the crime episode through both endings and restart")
     parser.add_argument("--cold", action="store_true", help="use a new isolated Unreal derived data cache")
@@ -208,6 +209,12 @@ def main():
                 stage("bridge-profile", [executable, "-PortBridgeProfile", "-windowed", "-ResX=1280", "-ResY=800",
                       "-RenderOffScreen", "-NoVSync", "-ExecCmds=t.MaxFPS 0", "-unattended", "-nosound",
                       "-stdout", "-FullStdOutLogOutput"], folder, env, 180, "GROBLA_PROFILE PASS")
+            if args.district_profile:
+                for run in (1, 2):
+                    stage(f"district-profile-{run}", [executable, "-PortDistrictProfile", "-windowed",
+                          "-ResX=1280", "-ResY=800", "-RenderOffScreen", "-NoVSync", "-ExecCmds=t.MaxFPS 0",
+                          "-unattended", "-nosound", "-stdout", "-FullStdOutLogOutput"],
+                          folder, env, 600, "DISTRICT_PROFILE PASS")
         record["status"] = "passed"
     except (OSError, ValueError, RuntimeError, subprocess.SubprocessError, KeyboardInterrupt) as exc:
         record.update(status="failed", error=str(exc))

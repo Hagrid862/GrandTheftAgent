@@ -6,12 +6,16 @@
 class APlayerController;
 class APortGame;
 class UBoxComponent;
+class ULevelStreaming;
+enum class ELevelStreamingState : uint8;
 UCLASS(NotBlueprintable, Transient)
 class APortDriveCheck : public AActor
 {
     GENERATED_BODY()
   public:
     APortDriveCheck();
+    void BeginPlay() override;
+    void EndPlay(const EEndPlayReason::Type Reason) override;
     void Tick(float DeltaSeconds) override;
 
   private:
@@ -33,6 +37,7 @@ class APortDriveCheck : public AActor
         Done,
         ToWindow,
         AtWindow,
+        DistrictCrossings,
         ToDoor,
         AtDoor,
         ToFile,
@@ -75,6 +80,19 @@ class APortDriveCheck : public AActor
     TArray<double> FrameTimes;
     void SampleBridge(const FVector &Position, float Speed);
     void ReportBridge();
+    struct
+    {
+        bool Enabled = false, Returning = false;
+        int32 Cycle = 0;
+        TWeakObjectPtr<ULevelStreaming> Stream;
+        TWeakObjectPtr<ULevel> LastVisibleLevel;
+        double TransitionStart = 0, TransitionMs = -1, SettleUntil = 0;
+        int32 FirstObjects[2]{};
+        double FirstMiB[2]{};
+    } District;
+    void DistrictStateChanged(UWorld *World, const ULevelStreaming *Stream, ULevel *LoadedLevel,
+                              ELevelStreamingState Before, ELevelStreamingState After);
+    void TickDistrict(APlayerController *PC, APortGame *Game);
     FTransform SavedVan;
     bool SawMap = false;
     bool AwaitingCancel = false, Cancelled = false, TriedMovingExit = false, SawEvidence = false;

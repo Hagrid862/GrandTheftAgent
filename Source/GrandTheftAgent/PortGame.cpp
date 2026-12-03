@@ -169,7 +169,8 @@ void APortGame::Tick(float Delta)
         UE_LOG(LogTemp, Display, TEXT("GLEBIA ready_s=%.3f"), FPlatformTime::Seconds() - GStartTime);
 #if !UE_BUILD_SHIPPING
         if (FParse::Param(FCommandLine::Get(), TEXT("PortDriveTest")) ||
-            FParse::Param(FCommandLine::Get(), TEXT("PortBridgeProfile")))
+            FParse::Param(FCommandLine::Get(), TEXT("PortBridgeProfile")) ||
+            FParse::Param(FCommandLine::Get(), TEXT("PortDistrictProfile")))
             GetWorld()->SpawnActor<APortDriveCheck>();
 #endif
     }
