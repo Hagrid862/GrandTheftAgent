@@ -1,0 +1,158 @@
+#!/usr/bin/env python3
+"""Build a fresh macOS package and exercise the default map in the packaged process."""
+import argparse
+import datetime
+import fcntl
+import json
+import os
+import plistlib
+import shutil
+from pathlib import Path
+import signal
+import subprocess
+import sys
+import tempfile
+import time
+
+ROOT = Path(__file__).resolve().parents[1]
+PROJECT = ROOT / "GrandTheftAgent.uproject"
+ENGINE = Path(os.environ.get("UE_DIR", "/Users/Shared/Epic Games/UE_5.9")) / "Engine"
+BATCH = ENGINE / "Build/BatchFiles"
+
+def git(*args):
+    return subprocess.check_output(["git", "-C", ROOT, *args], text=True).strip()
+
+def stop(process):
+    # A launcher can exit before a child that ignores TERM. Signal the whole
+    # group again even when wait() has already reaped the launcher.
+    def signal_group(sig):
+        for retry in range(10):
+            try:
+                os.killpg(process.pid, sig)
+                return
+            except ProcessLookupError:
+                return
+            except PermissionError:
+                # Darwin can briefly return EPERM for a group of exiting zombies.
+                if retry == 9:
+                    raise
+                time.sleep(.05)
+    signal_group(signal.SIGTERM)
+    try:
+        process.wait(timeout=3)
+    except subprocess.TimeoutExpired:
+        pass
+    signal_group(signal.SIGKILL)
+    process.wait(timeout=5)
+
+def stage(name, command, folder, env, timeout, marker=None):
+    print(name, flush=True)
+    log = folder / (name + ".log")
+    with log.open("wb") as stream:
+        process = subprocess.Popen(command, cwd=ROOT, env=env, stdout=stream, stderr=subprocess.STDOUT,
+                                   start_new_session=True)
+        try:
+            code = process.wait(timeout=timeout)
+        except BaseException:
+            stop(process)
+            raise
+    if code or (marker and marker not in log.read_text(errors="replace")):
+        raise RuntimeError(f"{name} failed ({code}). See {log}")
+    return log
+
+def check_package(executable, folder, env, drive_test):
+    common = [executable, "-RenderOffScreen", "-windowed", "-ResX=1280", "-ResY=800",
+              "-unattended", "-nosplash", "-nosound", "-stdout", "-FullStdOutLogOutput"]
+    stage("startup", common + ["-ExecCmds=quit"], folder, env, 180,
+          "Bringing World /Game/Port/L_Quayside.L_Quayside up for play")
+    if not drive_test:
+        return
+    info = plistlib.loads((executable.parents[1] / "Info.plist").read_bytes())
+    # The sandboxed .app can write screenshots in its own container.
+    cache = Path.home() / "Library/Containers" / info["CFBundleIdentifier"] / "Data/Library/Caches"
+    with tempfile.TemporaryDirectory(prefix="PortQA-", dir=cache) as temp:
+        capture = Path(temp)
+        try:
+            stage("drive", common + ["-PortDriveTest", "-UseFixedTimeStep", "-FPS=60",
+                  f'-PortScreens="{capture}"'], folder, env, 240, "PORT_STORY_TEST PASS")
+        finally:
+            for picture in capture.glob("*.png"):
+                shutil.copyfile(picture, folder / picture.name)
+    expected = ["01-korda", "02-drive", "03-ledger", "04-garage", "05-broadcast"]
+    for name in expected:
+        screenshot = folder / (name + ".png")
+        if not screenshot.is_file() or screenshot.stat().st_size == 0:
+            raise RuntimeError(f"Missing packaged screenshot: {screenshot}")
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--prepare", action="store_true", help="build editor and regenerate/reopen the level only")
+    parser.add_argument("--drive-test", action="store_true", help="play the crime episode through both endings and restart")
+    parser.add_argument("--cold", action="store_true", help="use a new isolated Unreal derived data cache")
+    parser.add_argument("--artifacts", type=Path, default=ROOT / "Artifacts")
+    args = parser.parse_args()
+    args.artifacts.mkdir(parents=True, exist_ok=True)
+    stamp = datetime.datetime.now().strftime("%Y%m%d-%H%M%S-")
+    folder = Path(tempfile.mkdtemp(prefix=stamp, dir=args.artifacts.resolve()))
+    print(folder, flush=True)
+    # The editor and cooker write to Content/Port and Saved in this checkout.
+    lock_path = ROOT / "Saved" / "port-build.lock"
+    lock_path.parent.mkdir(exist_ok=True)
+    lock = lock_path.open("a")
+    try:
+        fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+    except BlockingIOError:
+        print("Another build is using this checkout.", file=sys.stderr)
+        return 1
+    env = dict(os.environ)
+    env.setdefault("DEVELOPER_DIR", "/Applications/Xcode.app/Contents/Developer")
+    version = json.loads((ENGINE / "Build/Build.version").read_text())
+    record = dict(revision=git("rev-parse","HEAD"), changes=git("status","--short"), engine=version,
+                  platform="Mac", configuration="Development", status="running")
+    manifest = folder / "result.json"
+    manifest.write_text(json.dumps(record, indent=2))
+    editor = ENGINE / "Binaries/Mac/UnrealEditor-Cmd"
+    try:
+        stage("editor", [BATCH / "Mac/Build.sh", "GrandTheftAgentEditor", "Mac", "Development",
+                         f"-Project={PROJECT}", "-NoUBA", "-WaitMutex"], folder, env, 1200)
+        recipe = [editor, PROJECT, "-run=pythonscript", f"-script={ROOT}/Tools/port_map.py",
+                  "-AllowCommandletRendering", "-RenderOffScreen", "-unattended", "-nop4", "-nosplash", "-stdout", "-FullStdOutLogOutput"]
+        session_args = [f"-UserDir={folder}/settings"]
+        ddc = f"-DDC=(ZenLocal(Sandbox=Port{folder.name.replace('-', '')}))" if args.cold else ""
+        if ddc:
+            session_args.append(ddc)
+        recipe.extend(session_args)
+        stage("create-map", recipe, folder, {**env, "PORT_MAP_VERIFY":"0"}, 600, "PORT_MAP_CREATED")
+        # Reopening only checks actors and tags and needs no GPU.
+        check_recipe = [arg for arg in recipe if arg not in ("-AllowCommandletRendering", "-RenderOffScreen")]
+        stage("reopen-map", check_recipe + ["-NullRHI"], folder, {**env, "PORT_MAP_VERIFY":"1"}, 600, "PORT_MAP_VERIFIED")
+        if not args.prepare:
+            archive = folder / "package"
+            # UAT parses additional cooker options a second time. A temporary
+            # path without spaces keeps user settings isolated through that parse.
+            with tempfile.TemporaryDirectory(prefix="port-cook-", dir="/private/tmp") as settings:
+                cook_options = f"-UserDir={settings} {ddc}".strip()
+                stage("package", [BATCH / "RunUAT.sh", "-WaitForUATMutex", "BuildCookRun",
+                    f"-project={PROJECT}", "-platform=Mac", "-clientconfig=Development",
+                    "-build", "-cook", "-stage", "-pak", "-package", "-archive",
+                    f"-archivedirectory={archive}", f"-stagingdirectory={folder}/stage",
+                    f"-AdditionalCookerOptions={cook_options}", "-unattended", "-noP4",
+                    "-ubtargs=-NoUBA"], folder, env, 3000)
+            matches = list(archive.rglob("GrandTheftAgent.app/Contents/MacOS/GrandTheftAgent"))
+            if len(matches) != 1:
+                raise RuntimeError(f"Expected one executable in {archive}, found {len(matches)}")
+            executable = matches[0]
+            record["app"] = str(executable.parents[2])
+            check_package(executable, folder, env, args.drive_test)
+        record["status"] = "passed"
+    except (OSError, RuntimeError, subprocess.SubprocessError, KeyboardInterrupt) as exc:
+        record.update(status="failed", error=str(exc))
+        return 1
+    finally:
+        manifest.write_text(json.dumps(record, indent=2) + "\n")
+        print(manifest.read_text(), flush=True)
+    return 0
+
+if __name__ == "__main__":
+    sys.exit(main())

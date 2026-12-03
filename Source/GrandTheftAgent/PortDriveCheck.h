@@ -1,0 +1,46 @@
+#pragma once
+#include "CoreMinimal.h"
+#include "GameFramework/Actor.h"
+#include "InputCoreTypes.h"
+#include "PortDriveCheck.generated.h"
+class APlayerController;
+class APortGame;
+UCLASS(NotBlueprintable, Transient)
+class APortDriveCheck : public AActor
+{
+    GENERATED_BODY()
+  public:
+    APortDriveCheck();
+    void Tick(float DeltaSeconds) override;
+
+  private:
+    enum class EStep
+    {
+        Offer,
+        Board,
+        ToAla,
+        Leave,
+        Meet,
+        Read,
+        BoardAgain,
+        ToContact,
+        LeaveAgain,
+        Decide,
+        Return,
+        Open,
+        Replay,
+        Done
+    };
+    EStep Step = EStep::Offer;
+    int32 Run = 0, Point = 0, Frames = 0;
+    float Age = 0;
+    bool AwaitingCancel = false, Cancelled = false, TriedMovingExit = false, SawEvidence = false;
+    TSet<FKey> Held;
+    void Key(APlayerController *PC, FKey Button, bool Down);
+    void Next(APlayerController *PC, EStep NextStep);
+    void Fail(const TCHAR *What);
+    void Photo(const TCHAR *Name);
+    void Press(APlayerController *PC, FKey Button);
+    bool Walk(APlayerController *PC, APortGame *Game, FVector Target, float Radius);
+    bool Drive(APlayerController *PC, APortGame *Game, const TArray<FVector2D> &Route);
+};
