@@ -2,11 +2,11 @@
 
 The Mac prototype *Waterline* starts in English. Walk up to Korda at the garage and press **E** to talk. Use **WASD** to move, **F** to enter or leave the van and **Space** to brake. Hold **Tab** outside a conversation for the street map. **L** switches between English and Polish during play and remembers your choice. **V** mutes the macOS dialogue voice.
 
-The planned campaign *Running Empty* follows Iga Majewska and a stolen tug. [English story, characters and mission titles](docs/glebia-2123/en/README.md)
+In the planned campaign *The Last Rehearsal*, Ewa Mazur runs flood drills in a dry replica of Brzegowo. Her brother gets paid to play a tenant there. His daughter calls the place home. [English campaign pitch](docs/brzegowo-2123/kampania.md#english-pitch)
 
-**„Na pusto”** to nowy scenariusz kampanii. Kierowczyni Iga Majewska kradnie holownik podczas aukcji transmitowanej na żywo. Jej brat odzywa się z pływającej stoczni. Zostanie z pasażerami, dopóki sami nie zdecydują, gdzie wysiąść. Projekt przewiduje 100 godzin głównej historii w ośmiu rozdziałach i 250 godzin opcjonalnych zadań w Brzegowie oraz na wybrzeżu. [Rozszerzony scenariusz i czasy misji](docs/glebia-2123/rozszerzenie/README.md)
+**„Próba generalna końca świata”** wygrała głosowanie nad nową fabułą. Ewa przygotowuje miasto na powódź. Gdy przychodzi wysoka woda, przed drzwiami brata staje rodzina z umową na jego mieszkanie. [Scenariusz w ośmiu rozdziałach](docs/brzegowo-2123/kampania.md) · [Wyniki głosowania i 50 kandydatur](docs/brzegowo-2123/wybor-fabuly/README.md)
 
-[Scenariusz całej gry](docs/glebia-2123/scenariusz.md) · [Kto jest kim w Brzegowie](docs/glebia-2123/nazwy.md) · [Historie poboczne](docs/glebia-2123/kampania/historie-poboczne.md) · [Analiza GTA, Cyberpunka, RDR2 i Mad Maxa](docs/glebia-2123/analiza-gier.md) · [Plan grywalnych prób](docs/glebia-2123/plan.md)
+Archiwum kampanii „Na pusto” obejmuje [scenariusz Igi](docs/glebia-2123/scenariusz.md), [plan misji](docs/glebia-2123/rozszerzenie/README.md) i [angielską adaptację](docs/glebia-2123/en/README.md). [Analiza GTA, Cyberpunka, RDR2 i Mad Maxa](docs/glebia-2123/analiza-gier.md)
 
 ## W aktualnej grze na Maca
 

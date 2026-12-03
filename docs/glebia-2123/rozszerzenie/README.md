@@ -1,5 +1,7 @@
 # Na pusto. Sto godzin z Igą
 
+Archiwum misji poprzedniej kampanii. [Obecny scenariusz Brzegowa](../../brzegowo-2123/kampania.md)
+
 Iga kradnie holownik, bo chce wreszcie pracować na swoim. Pod koniec listopada może załatwić ludziom wypłatę i bezpieczny powrót do domu. Ceną będzie właśnie ta łódź. Przez osiem rozdziałów gracz sam zarabia z Martą na jej utrzymanie, poznaje rodzinę, która sfinansowała pierwszą lawetę Igi, i patrzy, jak Maks próbuje kupić sobie lepszą przyszłość cudzym kosztem. Na końcu zna też siedemnastu ludzi, którym naprawdę zależy na tej pracy. Justyna pierwsza wnosi narzędzia na stocznię. Ona również chce dostać zaległe pieniądze.
 
 ## Ile trwa jedna historia

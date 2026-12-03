@@ -1,6 +1,6 @@
 # Running Empty
 
-*Running Empty* is the English working title of *Na pusto*, a planned campaign set in Brzegowo. The playable macOS prototype follows a separate story, *Stan wody*. This pack covers the November 2123 campaign. [Polish campaign](../scenariusz.md)
+*Running Empty* is the English working title of *Na pusto*, the earlier campaign starring Iga Majewska. This pack contains the English adaptation of her November 2123 story. The playable macOS prototype follows *Stan wody*. [Iga’s story in Polish](../scenariusz.md) · [Current campaign in English](../../brzegowo-2123/kampania.md#english-pitch)
 
 In Brzegowo, the bus stops on the roof of the old laundry. Iga Majewska earns her living taking back cars and boats for creditors. At a televised auction, she steals the tug she's been paid to deliver. She and Marta Wójcik launch *Karaś* at a private boat ramp. They want to run their own ferry service at Grobla. Their first prospective passenger asks where her wheelchair will go. Neither woman has an answer.
 

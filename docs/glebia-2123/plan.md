@@ -1,6 +1,6 @@
 # Jak zbudować „Na pusto”
 
-To plan przejścia od działającego prototypu „Stan wody” do nowej kampanii. Kolejka techniczna M0–M7 pozostaje na GitHubie. [Nowy scenariusz](scenariusz.md) · [Analiza gier](analiza-gier.md) · [Poprzedni plan i jego pomiary](stan-wody-plan.md)
+Archiwalny plan przejścia od prototypu „Stan wody” do kampanii „Na pusto”. Kolejka techniczna M0–M7 znajduje się na GitHubie. [Obecna kampania Brzegowa](../brzegowo-2123/kampania.md) · [Scenariusz „Na pusto”](scenariusz.md) · [Analiza gier](analiza-gier.md) · [Plan prototypu i jego pomiary](stan-wody-plan.md)
 
 ## Co przenosimy do pierwszej próby
 
