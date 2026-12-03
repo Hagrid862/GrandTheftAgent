@@ -4,7 +4,7 @@
 #include "PortSpeech.h"
 #include "PortText.h"
 #include "PortDriveCheck.h"
-#include "RehearsalCheck.h"
+#include "EwaEntryCheck.h"
 #include "Camera/CameraActor.h"
 #include "Camera/CameraComponent.h"
 #include "Components/CapsuleComponent.h"
@@ -157,8 +157,8 @@ void APortGame::Tick(float Delta)
     ResetMission();
     UE_LOG(LogTemp, Display, TEXT("GLEBIA ready_s=%.3f"), FPlatformTime::Seconds() - GStartTime);
 #if !UE_BUILD_SHIPPING
-    if (FParse::Param(FCommandLine::Get(), TEXT("EwaTest")))
-        GetWorld()->SpawnActor<ARehearsalCheck>();
+    if (FParse::Param(FCommandLine::Get(), TEXT("EwaEntryTest")))
+        GetWorld()->SpawnActor<AEwaEntryCheck>();
     if (FParse::Param(FCommandLine::Get(), TEXT("PortDriveTest")) ||
         FParse::Param(FCommandLine::Get(), TEXT("PortBridgeProfile")))
         GetWorld()->SpawnActor<APortDriveCheck>();
@@ -417,6 +417,11 @@ void APortGame::Vehicle()
 }
 void APortGame::Cancel()
 {
+    if (bConfirmRehearsalSwitch)
+    {
+        bConfirmRehearsalSwitch = false;
+        return;
+    }
     if (Scene == EScene::Korda || Scene == EScene::Radio)
     {
         Scene = EScene::None;
@@ -449,6 +454,7 @@ void APortGame::ResetMission()
         return;
     auto *PC = GetWorld()->GetFirstPlayerController();
     Scene = EScene::None;
+    bConfirmRehearsalSwitch = false;
     Chapter = EChapter::Offer;
     Appeal = EAppeal::Window;
     Page = 0;
@@ -543,9 +549,15 @@ void APortControls::SetupInputComponent()
 }
 void APortControls::OpenRehearsal()
 {
-    const auto *Game = GetWorld()->GetAuthGameMode<APortGame>();
-    if (Game && Game->Iga && (!Game->Talking() || Game->Scene == EScene::Offer))
-        UGameplayStatics::OpenLevel(this, TEXT("/Game/Port/L_Rehearsal"));
+    auto *Game = GetWorld()->GetAuthGameMode<APortGame>();
+    if (!Game || !Game->Iga || (Game->Talking() && Game->Scene != EScene::Offer))
+        return;
+    if (Game->Chapter != EChapter::Offer && !Game->bConfirmRehearsalSwitch)
+    {
+        Game->bConfirmRehearsalSwitch = true;
+        return;
+    }
+    UGameplayStatics::OpenLevel(this, TEXT("/Game/Port/L_Rehearsal"));
 }
 void APortControls::Use()
 {

@@ -259,6 +259,16 @@ void APortHUD::DrawHUD()
             Text(HUDText(TEXT("Radio.Signature")), W - 425, 77, 1.2, White);
         }
     }
+    if (G->bConfirmRehearsalSwitch && !G->Talking())
+    {
+        const auto Lines = Wrap(HUDText(TEXT("Rehearsal.Confirm")), W - 160, 1.2);
+        const float Height = 38 + Lines.Num() * 27;
+        const float X = 60, Y = (H - Height) / 2;
+        Rect(X, Y, W - 120, Height, Ink);
+        Rect(X, Y, 5, Height, Yellow);
+        for (int32 Index = 0; Index < Lines.Num(); ++Index)
+            Text(Lines[Index], X + 24, Y + 16 + Index * 27, 1.2, White);
+    }
     if (G->Scene == EScene::Ledger && G->Page >= 1)
     {
         const FString Location = HUDText(TEXT("Ledger.Location")), Signature = HUDText(TEXT("Ledger.Signature"));

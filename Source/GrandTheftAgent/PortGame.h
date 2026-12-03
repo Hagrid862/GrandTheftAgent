@@ -73,6 +73,7 @@ class APortGame : public AGameModeBase
     EScene Scene = EScene::None;
     int32 Page = 0;
     bool bVoice = true;
+    bool bConfirmRehearsalSwitch = false;
     UPROPERTY() TObjectPtr<APortPerson> Iga;
     UPROPERTY() TObjectPtr<APortPerson> Korda;
     UPROPERTY() TObjectPtr<APortPerson> Ala;
