@@ -15,3 +15,7 @@ Saved/
 *.xcodeproj
 *.sln
 .DS_Store
+
+# Rebuilt from the level recipe before cook or the first editor launch.
+/Content/Port/
+__pycache__/
