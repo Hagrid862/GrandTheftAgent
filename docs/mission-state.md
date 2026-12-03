@@ -21,3 +21,11 @@ The persistent record belongs to the drill. RehearsalProgress stores the checkpo
 Edit dialogue and prompts in the English and Polish string tables. Change level placement in the Python recipe and interaction rules in the C++ game mode. To change one site's appearance, preserve its mission ID and verify both outcomes of its episode. A new persisted meaning needs its own value or a migration in RehearsalProgress. A streamed actor must be able to recover its appearance after it is created again.
 
 Run the map generation and reopen check with `python3 Tools/build.py --prepare`. The Waterline regression runs with `--drive-test`. It operates the controls through both story branches and checks the address, office receipt and restart. The drill regression checks Maja's two choices, a detour across the bridge, the moved stop and a fresh-process resume.
+
+## Prototype checks on macOS, 3 December 2026
+
+On the M3 Ultra, the packaged Waterline drive at gameplay revision `afa00c5` passed both branches in English and Polish. Each run left Grobla once with an active address lookup and again after the receipt. At each return the check counted completions for both instances. Each language also passed the blocked-door test and produced eight screenshots. The editor rejected an extra window marker in the persistent level while the original marker lived in the streamed level.
+
+The Ewa package tested on 3 December opened the drill with Q from the first Waterline conversation. Each of the four language and microphone-choice combinations reached the moved stop. A fresh process resumed the same slot and found the recorded choice, the sign and the waiting bus. The procedure and the blank observation sheet for three people seeing the district for the first time are in [Ewa's playtest](brzegowo-2123/proba-ewy-macos.md).
+
+The new source check reads the same dialogue entries as both episodes and checks their English and Polish text. On a copy of the combined episode data, a valid run took 86 ms. Removing `Choice` or `Continue` from the rehearsal table made the command name the missing key and its HUD caller in 4 ms each. For comparison, map generation and reopening alone took over a minute in the clean integration checkout. Run `python3 Tools/port_data.py` before starting an editor build.
