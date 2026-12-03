@@ -179,11 +179,16 @@ void APortHUD::DrawHUD()
         {
             Text(HUDText(TEXT("Map.BasinSeven")), MX + 34, MY + 58, .96, Yellow);
             Text(HUDText(TEXT("Map.Grobla")), MX + 409, MY + 58, .96, Blue);
-            const auto NorthBridge = Map({11900, 7100, 0});
-            const auto SouthBridge = Map({1700, 7100, 0});
-            const FString NorthLabel = HUDText(TEXT("Map.WeighHouseBridge")), SouthLabel = HUDText(TEXT("Map.SaltBridge"));
-            Text(NorthLabel, NorthBridge.X - WidthOf(NorthLabel, .88f) / 2, NorthBridge.Y + 5, .88, Blue);
-            Text(SouthLabel, SouthBridge.X - WidthOf(SouthLabel, .88f) / 2, SouthBridge.Y + 5, .88, Blue);
+            auto BridgeLabel = [&](FVector Where, const TCHAR *Key) {
+                const FVector2D Bridge = Map(Where);
+                const FString Label = HUDText(Key);
+                const float Width = WidthOf(Label, 1.f);
+                const float X = Bridge.X - Width / 2;
+                Rect(X - 4, Bridge.Y + 3, Width + 8, 20, Ink);
+                Text(Label, X, Bridge.Y + 5, 1.f, Blue);
+            };
+            BridgeLabel({11900, 7100, 0}, TEXT("Map.WeighHouseBridge"));
+            BridgeLabel({1700, 7100, 0}, TEXT("Map.SaltBridge"));
         }
         auto Mark = [&](FVector Where, const TCHAR *Badge, const TCHAR *NameKey, FLinearColor C, bool WorldMarker = true) {
             auto Dot = Map(Where);

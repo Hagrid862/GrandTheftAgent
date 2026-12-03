@@ -393,9 +393,10 @@ def verify():
     assert sign_keys and sign_keys == set(ue.StringTableLibrary.get_keys_from_string_table("Port.Signs")), sign_keys
     probe = ue.new_object(ue.TextRenderComponent)
     probe.set_font(assets.load_asset(SIGN_FONT))
+    probe.set_world_size(100)
     for glyph in POLISH_GLYPHS:
         probe.set_text(ue.TextLibrary.make_invariant_text(glyph))
-        assert probe.get_text_local_size().y > 0, glyph
+        assert probe.get_text_local_size().y > 1, glyph
     assert len(actors.get_all_level_actors()) > 100
     ue.log("PORT_MAP_VERIFIED")
 
