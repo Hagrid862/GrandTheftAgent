@@ -90,9 +90,11 @@ APortPerson::APortPerson()
 }
 void APortPerson::Dress(EPortRole Role)
 {
-    if (Role == EPortRole::Iga)
+    if (Role == EPortRole::Iga || Role == EPortRole::Ewa)
         Footstep = LoadObject<USoundWave>(nullptr, TEXT("/Game/Port/S_Footstep.S_Footstep"));
-    const TCHAR *Color = Role == EPortRole::Korda   ? TEXT("wine")
+    const TCHAR *Color = Role == EPortRole::Ewa     ? TEXT("yellow")
+                         : Role == EPortRole::Child ? TEXT("signal")
+                         : Role == EPortRole::Korda   ? TEXT("wine")
                          : Role == EPortRole::Ala   ? TEXT("yellow")
                          : Role == EPortRole::Radio ? TEXT("brick")
                                                     : TEXT("green");
@@ -100,7 +102,7 @@ void APortPerson::Dress(EPortRole Role)
         for (auto *Mesh : {Coat.Get(), LeftArm.Get(), RightArm.Get()})
             Mesh->SetMaterial(0, Mat);
     Cap->SetVisibility(Role == EPortRole::Korda || Role == EPortRole::Radio);
-    Ponytail->SetVisibility(Role == EPortRole::Iga);
+    Ponytail->SetVisibility(Role == EPortRole::Iga || Role == EPortRole::Ewa || Role == EPortRole::Child);
     Glasses->SetVisibility(Role == EPortRole::Ala);
     Headphones->SetVisibility(Role == EPortRole::Radio);
     if (Role == EPortRole::Ala)
@@ -142,7 +144,7 @@ void APortPerson::Tick(float Delta)
     if (!PC)
         return;
     auto *Game = GetWorld()->GetAuthGameMode<APortGame>();
-    if (!Game || Game->Talking())
+    if (bMovementLocked || (Game && Game->Talking()))
         return;
     float MX, MY;
     PC->GetInputMouseDelta(MX, MY);

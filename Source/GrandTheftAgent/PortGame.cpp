@@ -5,6 +5,7 @@
 #include "PortText.h"
 #include "PortDriveCheck.h"
 #include "PortMissionInstance.h"
+#include "EwaEntryCheck.h"
 #include "Camera/CameraActor.h"
 #include "Camera/CameraComponent.h"
 #include "Components/CapsuleComponent.h"
@@ -18,13 +19,8 @@ namespace
 {
 const FVector Start(-665, 310, 99), CarStart(5, -105, 94), BossStart(-433, 406, 99);
 const FVector Gate(11780, 390, 99), Accountant(7030, 255, 99), Reporter(9380, -3250, 99);
-struct FScriptLine
-{
-    const TCHAR *Who;
-    const TCHAR *Key;
-};
 
-constexpr FScriptLine Offer[] = {
+constexpr FPortScriptLine Offer[] = {
     {TEXT("IGA"), TEXT("Offer.Brakes")},
     {TEXT("KORDA"), TEXT("Offer.Customers")},
     {TEXT("IGA"), TEXT("Offer.Interest")},
@@ -32,7 +28,7 @@ constexpr FScriptLine Offer[] = {
     {TEXT("IGA"), TEXT("Offer.FlatKey")},
     {TEXT("KORDA"), TEXT("Offer.Van")},
 };
-constexpr FScriptLine Book[] = {
+constexpr FPortScriptLine Book[] = {
     {TEXT("ALA"), TEXT("Ledger.PaperClip")},
     {TEXT("IGA"), TEXT("Ledger.FathersPay")},
     {TEXT("ALA"), TEXT("Ledger.Signature")},
@@ -40,35 +36,35 @@ constexpr FScriptLine Book[] = {
     {TEXT("ALA"), TEXT("Ledger.Witness")},
     {TEXT("IGA"), TEXT("Ledger.HandItOver")},
 };
-constexpr FScriptLine Boss[] = {
+constexpr FPortScriptLine Boss[] = {
     {TEXT("KORDA"), TEXT("Gate.FlatKey")},
     {TEXT("IGA"), TEXT("Gate.Payroll")},
     {TEXT("KORDA"), TEXT("Gate.Price")},
 };
-constexpr FScriptLine Radio[] = {
+constexpr FPortScriptLine Radio[] = {
     {TEXT("RYSA"), TEXT("Radio.Name")},
     {TEXT("IGA"), TEXT("Radio.Dates")},
     {TEXT("RYSA"), TEXT("Radio.Original")},
 };
-constexpr FScriptLine Unlock[] = {
+constexpr FPortScriptLine Unlock[] = {
     {TEXT("IGA"), TEXT("Workshop.Open")},
 };
-constexpr FScriptLine AtWindowKeys[] = {
+constexpr FPortScriptLine AtWindowKeys[] = {
     {TEXT("BASIA"), TEXT("WindowKeys.Phone")},
     {TEXT("IGA"), TEXT("WindowKeys.Repairs")},
     {TEXT("BASIA"), TEXT("Window.FindDoor")},
 };
-constexpr FScriptLine AtWindowRadio[] = {
+constexpr FPortScriptLine AtWindowRadio[] = {
     {TEXT("BASIA"), TEXT("WindowRadio.Privacy")},
     {TEXT("IGA"), TEXT("WindowRadio.Appeal")},
     {TEXT("BASIA"), TEXT("Window.FindDoor")},
 };
-constexpr FScriptLine AtDoor[] = {
+constexpr FPortScriptLine AtDoor[] = {
     {TEXT("IGA"), TEXT("Door.Numbers")},
     {TEXT("BASIA"), TEXT("Door.DryingRoom")},
     {TEXT("IGA"), TEXT("Door.Invoice")},
 };
-constexpr FScriptLine AtSubmit[] = {
+constexpr FPortScriptLine AtSubmit[] = {
     {TEXT("BASIA"), TEXT("Appeal.Consent")},
     {TEXT("WAGOWNIA"), TEXT("Appeal.Refusal")},
     {TEXT("IGA"), TEXT("Appeal.PrintNumber")},
@@ -85,7 +81,7 @@ void SpeakBroadcast(bool bOnlyIfSpeaking = false)
     PortSpeech::Speak(TEXT("RYSA"), DialogString(TEXT("Radio.Broadcast")), bOnlyIfSpeaking);
 }
 
-TConstArrayView<FScriptLine> Script(EScene S)
+TConstArrayView<FPortScriptLine> Script(EScene S)
 {
     switch (S)
     {
@@ -172,6 +168,8 @@ void APortGame::Tick(float Delta)
             FParse::Param(FCommandLine::Get(), TEXT("PortBridgeProfile")) ||
             FParse::Param(FCommandLine::Get(), TEXT("PortDistrictProfile")))
             GetWorld()->SpawnActor<APortDriveCheck>();
+        if (FParse::Param(FCommandLine::Get(), TEXT("EwaEntryTest")))
+            GetWorld()->SpawnActor<AEwaEntryCheck>();
 #endif
     }
     UpdateDistrictStreaming();
@@ -290,7 +288,7 @@ FSpokenLine APortGame::CurrentLine() const
 {
     if (!Talking())
         return {TEXT(""), {}};
-    const FScriptLine &Line = Script(Scene)[Page];
+    const FPortScriptLine &Line = Script(Scene)[Page];
     return {Line.Who, DialogString(Line.Key)};
 }
 bool APortGame::LastLine() const
@@ -443,6 +441,7 @@ void APortGame::FinishScene()
 }
 void APortGame::Interact()
 {
+    bConfirmRehearsalSwitch = false;
     if (!Iga || Driving())
         return;
     if (Talking())
@@ -498,6 +497,7 @@ TOptional<FVector> APortGame::FindVanExit() const
 }
 void APortGame::Vehicle()
 {
+    bConfirmRehearsalSwitch = false;
     if (!Iga || Talking())
         return;
     auto *PC = GetWorld()->GetFirstPlayerController();
@@ -525,6 +525,11 @@ void APortGame::Vehicle()
 }
 void APortGame::Cancel()
 {
+    if (bConfirmRehearsalSwitch)
+    {
+        bConfirmRehearsalSwitch = false;
+        return;
+    }
     if (Scene == EScene::Korda || Scene == EScene::Radio)
     {
         Scene = EScene::None;
@@ -557,6 +562,7 @@ void APortGame::ResetMission()
         return;
     auto *PC = GetWorld()->GetFirstPlayerController();
     Scene = EScene::None;
+    bConfirmRehearsalSwitch = false;
     Chapter = EChapter::Offer;
     Appeal = EAppeal::Window;
     Page = 0;
@@ -647,12 +653,25 @@ void APortControls::SetupInputComponent()
 {
     Super::SetupInputComponent();
     InputComponent->BindKey(EKeys::E, IE_Pressed, this, &APortControls::Use);
+    InputComponent->BindKey(EKeys::Q, IE_Pressed, this, &APortControls::OpenRehearsal);
     InputComponent->BindKey(EKeys::F, IE_Pressed, this, &APortControls::EnterCar);
     InputComponent->BindKey(EKeys::R, IE_Pressed, this, &APortControls::Replay);
     InputComponent->BindKey(EKeys::BackSpace, IE_Pressed, this, &APortControls::Back);
     InputComponent->BindKey(EKeys::V, IE_Pressed, this, &APortControls::Mute);
     InputComponent->BindKey(EKeys::L, IE_Pressed, this, &APortControls::ToggleLanguage);
     InputComponent->BindKey(EKeys::Escape, IE_Pressed, this, &APortControls::Quit);
+}
+void APortControls::OpenRehearsal()
+{
+    auto *Game = GetWorld()->GetAuthGameMode<APortGame>();
+    if (!Game || !Game->Iga || (Game->Talking() && Game->Scene != EScene::Offer))
+        return;
+    if (Game->Chapter != EChapter::Offer && !Game->bConfirmRehearsalSwitch)
+    {
+        Game->bConfirmRehearsalSwitch = true;
+        return;
+    }
+    UGameplayStatics::OpenLevel(this, TEXT("/Game/Port/L_Rehearsal"));
 }
 void APortControls::Use()
 {

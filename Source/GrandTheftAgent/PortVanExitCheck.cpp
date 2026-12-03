@@ -38,6 +38,7 @@ void APortDriveCheck::CheckVanExits(APlayerController *PC, APortGame *G)
     switch (ExitStep)
     {
     case EExitStep::TryDefaultExit:
+        SavedVan = G->Van->GetActorTransform();
         ExitOrBoard(EExitStep::CheckDefaultExit);
         break;
     case EExitStep::CheckDefaultExit:
@@ -49,7 +50,7 @@ void APortDriveCheck::CheckVanExits(APlayerController *PC, APortGame *G)
         if (!InVan)
             return Fail(TEXT("could not reboard after the unobstructed exit"));
         // The hull ends at 87 cm. This wall clears the 28 cm capsule at the 185 cm landing spot.
-        ExitBlockers.Add(Block({0, -125, 0}, {65, 7, 90}));
+        ExitBlockers.Add(Block({0, -125, 0}, {125, 7, 90}));
         ExitOrBoard(EExitStep::CheckFallback);
         break;
     case EExitStep::CheckFallback:
@@ -60,30 +61,43 @@ void APortDriveCheck::CheckVanExits(APlayerController *PC, APortGame *G)
     case EExitStep::BlockAll:
         if (!InVan)
             return Fail(TEXT("could not reboard after the fallback exit"));
-        ExitBlockers.Add(Block({0, 185, 0}, {60, 16, 90}));
+        ExitBlockers.Add(Block({0, 185, 0}, {125, 16, 90}));
         ExitBlockers.Add(Block({265, 0, 0}, {16, 60, 90}));
-        RearExitBlocker = Block({-265, 0, 0}, {16, 60, 90});
+        // The rear landing moves 78 cm toward the front wall before we retry it.
+        RearExitBlocker = Block({-245, 0, 0}, {68, 60, 90});
         ExitOrBoard(EExitStep::CheckBlocked);
         break;
     case EExitStep::CheckBlocked:
         if (!InVan || !G->Prompt().StartsWith(PortText::IsPolish() ? TEXT("Za ciasno") : TEXT("No room")))
             return Fail(TEXT("blocked exit lost van control or showed the wrong prompt"));
-        VanBeforeThrottle = Van.GetLocation();
+        VanBeforeThrottle = SavedVan.GetLocation();
         Key(PC, EKeys::W, true);
         ExitStep = EExitStep::Drive;
         break;
     case EExitStep::Drive:
-        if (FVector::DotProduct(Van.GetLocation() - VanBeforeThrottle, G->Van->GetActorForwardVector()) > 2.)
+    {
+        const float Travel = FVector::DotProduct(G->Van->GetActorLocation() - VanBeforeThrottle,
+                                                  G->Van->GetActorForwardVector());
+        if (Travel > 2.f && G->Van->Speed == 0.f)
         {
+            if (Travel < 55.f || Travel > 110.f)
+                return Fail(TEXT("van stopped outside the expected front-obstacle contact range"));
             Key(PC, EKeys::W, false);
-            Key(PC, EKeys::SpaceBar, true);
+            VanBeforeThrottle = G->Van->GetActorLocation();
             ExitStep = EExitStep::Stop;
         }
+        else if (Travel > 120.f)
+        {
+            Key(PC, EKeys::W, false);
+            return Fail(TEXT("van did not stop at the front obstacle within the bounded test distance"));
+        }
         break;
+    }
     case EExitStep::Stop:
         if (G->Van->Speed == 0)
         {
-            Key(PC, EKeys::SpaceBar, false);
+            if (FVector::Dist(G->Van->GetActorLocation(), VanBeforeThrottle) > 1.f)
+                return Fail(TEXT("van drifted after reaching the front obstacle"));
             if (G->Prompt() != PortText::Dialog(TEXT("Prompt.ExitBlocked")).ToString())
                 return Fail(TEXT("van moved out of the blocked fixture"));
             RearExitBlocker->DestroyComponent();
@@ -107,6 +121,8 @@ void APortDriveCheck::CheckVanExits(APlayerController *PC, APortGame *G)
     case EExitStep::Finish:
         if (!InVan)
             return Fail(TEXT("could not reboard after recovering the exit"));
+        G->Van->SetActorTransform(SavedVan);
+        G->Van->Speed = 0.f;
         UE_LOG(LogTemp, Display, TEXT("PORT_VAN_EXIT PASS fallback, blocked, throttle and rear exit"));
         Next(PC, EStep::ToAla);
         break;

@@ -1,0 +1,48 @@
+Key,SourceString,pl
+Who.Ewa,Ewa,Ewa
+Who.Maja,Maja,Maja
+Who.Pawel,Paweł · radio,Paweł · radio
+Who.Lena,Lena,Lena
+Who.Driver,Bus driver,Kierowczyni
+Who.Timetable,School bus timetable,Rozkład autobusu szkolnego
+Room.Radio,Can you confirm the ground floor is empty?,"Potwierdzisz, że parter pusty?"
+Room.Socks,"If it's empty, am I going to school barefoot?","Jak powiesz, że pusty, to mam iść do szkoły boso?"
+Quiet.Pause,"One minute, everyone. Maja, here's your sock.","Minuta przerwy. Maja, masz skarpetkę."
+Quiet.Leave,"I'll take her out through the garden. Thanks, Ewa.","Wyjdziemy przez ogródek. Dzięki, Ewa."
+Mic.Room,My name is Maja. This is my room. Can Dad hear me?,Jestem Maja. Tu jest mój pokój. Tata mnie słyszy?
+Mic.Heard,"Loud and clear, love. I'll leave the radio with you.","Słyszę cię, mała. Zostawię wam radio."
+Bakery.Rain,We wait here. You can stand under the awning when it rains.,"Tu czekamy. Pod daszkiem można stać, jak pada."
+Bakery.Board,I know. Your bus always stops here. The drill bus went to the sign.,Wiem. Wasz autobus tu staje. Ten z ćwiczeń pojechał pod znak.
+Bakery.Carry,I'll take the sign. Show me the bakery in the copy.,Wezmę tabliczkę. Pokaż mi piekarnię w kopii.
+Bakery.Meet,Walk to the other bakery with Ewa. I'll meet you under the awning.,Idź z Ewą do drugiej piekarni. Podjadę pod daszek.
+Stop.Here,There. Now you can read it from under the awning.,"O, teraz można ją przeczytać spod daszku."
+Stop.Tomorrow,I'll pick you up right here tomorrow.,Jutro zabieram was stąd.
+Timetable.Entry,"School service, 7:40. No shelter at this stop.","Kurs szkolny, 7:40. Przystanek bez wiaty."
+Goal.Flat,Check the ground-floor flat in the dry district.,Sprawdź mieszkanie na parterze w kopii miasta.
+Goal.Bakery,Cross the bridge. Find out where the children wait.,"Przejdź przez most. Dowiedz się, gdzie dzieci czekają na autobus."
+Goal.Return,Take Lena to the bakery with the striped awning in the copy.,Zaprowadź Lenę pod pasiasty daszek piekarni w kopii.
+Goal.Done,The school bus stops at the bakery. You can stay and explore.,Autobus szkolny staje pod piekarnią. Możesz zostać i zwiedzić oba brzegi.
+Use.Curtain,[E] Draw the curtain,[E] Odsłoń zasłonę
+Use.Children,[E] Talk to the children,[E] Porozmawiaj z dziećmi
+Use.Board,[E] Put up the bus stop sign,[E] Zawieś tabliczkę przystankową
+Use.Timetable,[E] Read the timetable,[E] Przeczytaj rozkład
+Replay.Question,Start the drill again and replace your checkpoint?,Zacząć ćwiczenie od nowa i zastąpić zapis?
+Replay.Hint,[E] Start again    [Backspace] Return,[E] Od początku    [Backspace] Wróć
+Choice,[E] Call a break    [F] Let Maja use the radio,[E] Zarządź przerwę    [F] Podaj Mai radio
+Continue,[E] Continue,[E] Dalej
+Controls,WASD · walk     Mouse · look     L · language     V · voice     R · replay     Q · Waterline,WASD · ruch     Mysz · widok     L · język     V · głos     R · powtórz     Q · Stan wody
+Save.Warning,Checkpoint unavailable. You can keep playing this session.,Zapis niedostępny. Możesz kontynuować tę sesję.
+Sign.Copy,DRY DISTRICT,KOPIA MIASTA
+Sign.OldBank,OLD BANK,STARY BRZEG
+Sign.Flat,GROUND FLOOR,PARTER
+Sign.Bakery,BAKERY,PIEKARNIA
+Sign.BakeryCopy,BAKERY · DRILL,PIEKARNIA · ĆWICZENIA
+Sign.Timetable,SCHOOL BUS,AUTOBUS SZKOLNY
+Sign.TimetableRoute,Route 6 · 7:40,Linia 6 · 7:40
+Setup.Unavailable,The scene markers are invalid. Your save is preserved.,Błędne znaczniki sceny. Zapis pozostał bez zmian.
+Setup.Return,[Q] Return to the port,[Q] Wróć do portu
+Goal.ReturnShelter,Take Lena to the sheltered bus stop by the bakery.,Odprowadź Lenę na zadaszony przystanek przy piekarni.
+Goal.DoneShelter,The bus is at the sheltered stop. You can stay and explore.,Autobus podjechał pod zadaszony przystanek. Możesz zostać i zwiedzić oba brzegi.
+Use.Shelter,[E] Guide Lena to the sheltered bus stop,[E] Odprowadź Lenę na zadaszony przystanek
+Stop.Shelter,The bakery awning will keep us dry while we wait.,Pod daszkiem piekarni nie zmokniemy podczas czekania.
+Stop.ShelterTomorrow,I'll bring the bus under it tomorrow.,Jutro podjadę autobusem pod ten daszek.

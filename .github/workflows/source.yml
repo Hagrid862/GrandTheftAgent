@@ -12,6 +12,8 @@ jobs:
           persist-credentials: false
       - run: python3 -m unittest discover -s Tools/tests
       - run: python3 -m compileall -q Tools
+      - run: python3 -m unittest discover -s Tools -p 'test_port_data.py'
+      - run: python3 Tools/port_data.py
       - run: python3 -m json.tool GrandTheftAgent.uproject >/dev/null
       - name: Check that the generated port and local packages stay outside Git
         run: |

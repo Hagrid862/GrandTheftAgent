@@ -53,3 +53,5 @@ Ledger.Location,PORT AUTHORITY   /   WAREHOUSE 03,ZAKŁAD PORTOWY   /   HALA 03
 Ledger.Title,PAYROLL,LISTA WYPŁAT
 Ledger.Entry,YESTERDAY     /     JAN LIS,WCZORAJ     /     JAN LIS
 Ledger.Signature,PLN 280.00      Signed: J. Lis,"280,00 zł      Podpis: J. Lis"
+Rehearsal.Enter,Q   Play Ewa's episode: The Last Rehearsal,Q   Zagraj Ewą: Próba generalna końca świata
+Rehearsal.Confirm,"This will restart Waterline. Press Q again to enter Ewa's episode, or Backspace to cancel.","Waterline rozpocznie się od początku. Naciśnij ponownie Q, aby przejść do odcinka Ewy, albo Backspace, aby anulować."

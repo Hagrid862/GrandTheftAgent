@@ -114,6 +114,13 @@ void APortHUD::DrawHUD()
     Text(Chapter, 43, 32, 1.04, Yellow);
     Text(Language, 25 + CardWidth - 18 - LanguageWidth, 32, 1.f, White);
     Text(Objective, 43, 58, 1.65, White);
+    if (!G->Talking() || G->Scene == EScene::Offer)
+    {
+        const FString Link = HUDText(TEXT("Rehearsal.Enter"));
+        const float Top = G->Talking() ? 100.f : 126.f;
+        Rect(25, Top, WidthOf(Link, 1.f) + 32, 26, Ink);
+        Text(Link, 41, Top + 4, 1.f, Blue);
+    }
     if (!Note.IsEmpty())
         Text(Note, 43, 98, .90, Pale);
     if (G->Talking())
@@ -251,6 +258,16 @@ void APortHUD::DrawHUD()
             Text(HUDText(TEXT("Radio.Death")), W - 425, 55, 1.2, White);
             Text(HUDText(TEXT("Radio.Signature")), W - 425, 77, 1.2, White);
         }
+    }
+    if (G->bConfirmRehearsalSwitch && !G->Talking())
+    {
+        const auto Lines = Wrap(HUDText(TEXT("Rehearsal.Confirm")), W - 160, 1.2);
+        const float Height = 38 + Lines.Num() * 27;
+        const float X = 60, Y = (H - Height) / 2;
+        Rect(X, Y, W - 120, Height, Ink);
+        Rect(X, Y, 5, Height, Yellow);
+        for (int32 Index = 0; Index < Lines.Num(); ++Index)
+            Text(Lines[Index], X + 24, Y + 16 + Index * 27, 1.2, White);
     }
     if (G->Scene == EScene::Ledger && G->Page >= 1)
     {

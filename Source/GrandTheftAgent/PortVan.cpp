@@ -90,6 +90,12 @@ void APortVan::Park()
     Boom->SetWorldRotation(FRotator(-23, GetActorRotation().Yaw, 0));
 }
 
+void APortVan::BeginPlay()
+{
+    Super::BeginPlay();
+    Handling.ClampToSupportedRanges();
+}
+
 void APortVan::PossessedBy(AController *NewController)
 {
     Super::PossessedBy(NewController);
@@ -125,12 +131,17 @@ void APortVan::Tick(float Delta)
 
 void APortVan::Drive(float Delta, float Throttle, float Steering, bool Brake)
 {
-    const float Target = Brake ? 0.f : Throttle * (Throttle < 0.f ? 450.f : 1250.f);
+    const float Target = Brake ? 0.f
+                               : Throttle * (Throttle < 0.f ? Handling.MaxReverseSpeedCmPerSecond
+                                                            : Handling.MaxForwardSpeedCmPerSecond);
     const bool Reversing = Speed * Throttle < 0;
-    const float Acceleration = Brake || Reversing ? 2200.f : (Throttle == 0.f ? 640.f : 800.f);
+    const float Acceleration = Brake || Reversing ? Handling.BrakingAndReverseDecelerationCmPerSecondSquared
+                               : Throttle == 0.f ? Handling.CoastingDecelerationCmPerSecondSquared
+                                                 : Handling.ForwardAccelerationCmPerSecondSquared;
     Speed = FMath::FInterpConstantTo(Speed, Target, Delta, Acceleration);
-    const float Grip = FMath::Clamp(FMath::Abs(Speed) / 300.f, .0f, 1.f);
-    AddActorWorldRotation(FRotator(0, 106.f * Grip * Steering * FMath::Sign(Speed) * Delta, 0));
+    const float Grip = FMath::Clamp(FMath::Abs(Speed) / Handling.FullGripSpeedCmPerSecond, .0f, 1.f);
+    AddActorWorldRotation(
+        FRotator(0, Handling.SteeringRateDegreesPerSecond * Grip * Steering * FMath::Sign(Speed) * Delta, 0));
     FHitResult Hit;
     AddActorWorldOffset(GetActorForwardVector() * Speed * Delta, true, &Hit);
     if (Hit.IsValidBlockingHit())

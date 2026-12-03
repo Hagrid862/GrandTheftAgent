@@ -2,6 +2,12 @@
 
 #include "Internationalization/Text.h"
 
+struct FPortScriptLine
+{
+    const TCHAR* Who;
+    const TCHAR* Key;
+};
+
 namespace PortText
 {
 void Register();

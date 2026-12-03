@@ -8,13 +8,35 @@
 #include "EngineUtils.h"
 #include "Engine/Engine.h"
 #include "Engine/GameViewportClient.h"
+#include "Engine/LevelStreaming.h"
 #include "GameFramework/PlayerController.h"
 #include "InputKeyEventArgs.h"
 #include "UnrealClient.h"
+#if !UE_BUILD_SHIPPING
+#include <cstdio>
+#endif
+
+#if !UE_BUILD_SHIPPING
+namespace
+{
+const FName MissingObjectivePackage(TEXT("/Game/Port/L_GroblaObjectives_Missing"));
+
+void MissingObjectiveError(const FString &Message)
+{
+    UE_LOG(LogTemp, Error, TEXT("%s"), *Message);
+    std::fprintf(stderr, "%s\n", TCHAR_TO_UTF8(*Message));
+}
+}
+#endif
 
 APortDriveCheck::APortDriveCheck()
 {
     bProfile = FParse::Param(FCommandLine::Get(), TEXT("PortBridgeProfile"));
+#if !UE_BUILD_SHIPPING
+    bMissingObjectiveTest = FParse::Param(FCommandLine::Get(), TEXT("PortMissingObjectiveTest"));
+    if (bMissingObjectiveTest)
+        Run = 1;
+#endif
     District.Enabled = FParse::Param(FCommandLine::Get(), TEXT("PortDistrictProfile"));
     if (bProfile)
         Run = 2;
@@ -196,6 +218,31 @@ void APortDriveCheck::Tick(float D)
         break;
     case EStep::Board:
     case EStep::BoardAgain:
+        if (Step == EStep::Board && Run == 0 && Frames <= 3)
+        {
+            if (Frames == 1)
+                Key(PC, EKeys::Q, true);
+            else if (Frames == 2)
+            {
+                Key(PC, EKeys::Q, false);
+                if (!G->bConfirmRehearsalSwitch)
+                {
+                    Fail(TEXT("switching away from an active Waterline run needs confirmation"));
+                    return;
+                }
+                Key(PC, EKeys::E, true);
+            }
+            else
+            {
+                Key(PC, EKeys::E, false);
+                if (G->bConfirmRehearsalSwitch)
+                {
+                    Fail(TEXT("playing on left the episode switch armed"));
+                    return;
+                }
+            }
+            break;
+        }
         if (G->Driving())
         {
             if (Run == 0 && Step == EStep::Board)
@@ -449,6 +496,34 @@ void APortDriveCheck::Tick(float D)
     case EStep::AwaitStreamOut:
         if (!G->IsDistrictLoaded() && !G->IsDistrictVisible() && G->GetLoadedMissionInstanceCount() == 0)
         {
+#if !UE_BUILD_SHIPPING
+            if (bMissingObjectiveTest)
+            {
+                const FName OriginalPackage(TEXT("/Game/Port/L_GroblaObjectives"));
+                ULevelStreaming *Stream = nullptr;
+                for (ULevelStreaming *Candidate : GetWorld()->GetStreamingLevels())
+                {
+                    if (Candidate && Candidate->GetWorldAssetPackageFName() == OriginalPackage)
+                    {
+                        Stream = Candidate;
+                        break;
+                    }
+                }
+                if (G->Chapter != EChapter::OnAir || G->Appeal != EAppeal::Address || !Stream)
+                {
+                    Fail(TEXT("missing-package setup requires the unloaded Grobla descriptor during Address appeal"));
+                    return;
+                }
+                Stream->SetWorldAssetByPackageName(MissingObjectivePackage);
+                MissingObjectiveStream = Stream;
+                bMissingObjectiveInjected = true;
+                MissingObjectiveSetupTime = FPlatformTime::Seconds();
+                MissingObjectiveError(FString::Printf(
+                    TEXT("PORT_MISSING_DEPENDENCY SETUP original=%s missing=%s chapter=OnAir appeal=Address "
+                         "loaded=0 visible=0"),
+                    *OriginalPackage.ToString(), *MissingObjectivePackage.ToString()));
+            }
+#endif
             UE_LOG(LogTemp, Display, TEXT("GROBLA objectives unloaded; session state retained window=%d door=%d"),
                    G->GetMissionInstanceCompletionCount(TEXT("Grobla.Window")),
                    G->GetMissionInstanceCompletionCount(TEXT("Grobla.Door")));
@@ -463,6 +538,38 @@ void APortDriveCheck::Tick(float D)
         break;
     }
     case EStep::AwaitStreamBack: {
+#if !UE_BUILD_SHIPPING
+        if (bMissingObjectiveTest && bMissingObjectiveInjected)
+        {
+            ULevelStreaming *Stream = MissingObjectiveStream.Get();
+            const auto State = Stream ? Stream->GetLevelStreamingState() : ELevelStreamingState::Unloaded;
+            if (State == ELevelStreamingState::FailedToLoad)
+            {
+                if (G->Chapter != EChapter::OnAir || G->Appeal != EAppeal::Address || !Stream ||
+                    Stream->GetWorldAssetPackageFName() != MissingObjectivePackage || G->IsDistrictLoaded() ||
+                    G->IsDistrictVisible())
+                {
+                    Fail(TEXT("engine reported a failed Grobla package request in an unexpected state"));
+                    return;
+                }
+                MissingObjectiveError(FString::Printf(
+                    TEXT("PORT_MISSING_DEPENDENCY ENGINE_FAILURE state=FailedToLoad package=%s "
+                         "chapter=OnAir appeal=Address"),
+                    *MissingObjectivePackage.ToString()));
+                MissingObjectiveError(FString::Printf(
+                    TEXT("PORT_MISSING_DEPENDENCY PASS observed=engine-failure elapsed_s=%.3f"),
+                    FPlatformTime::Seconds() - MissingObjectiveSetupTime));
+                SetActorTickEnabled(false);
+                FPlatformMisc::RequestExitWithStatus(false, 0, TEXT("Missing objective package failure observed"));
+                return;
+            }
+            if (FPlatformTime::Seconds() - MissingObjectiveSetupTime > 20.0)
+            {
+                Fail(TEXT("engine did not report the missing Grobla package failure within 20 seconds"));
+                return;
+            }
+        }
+#endif
         if (!G->IsDistrictLoaded() || !G->IsDistrictVisible() || G->GetLoadedMissionInstanceCount() != 2)
             break;
 

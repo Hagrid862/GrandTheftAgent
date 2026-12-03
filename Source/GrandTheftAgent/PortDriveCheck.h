@@ -73,6 +73,12 @@ class APortDriveCheck : public AActor
     int32 Run = 0, Point = 0, Frames = 0;
     float Age = 0;
     bool bProfile = false;
+#if !UE_BUILD_SHIPPING
+    bool bMissingObjectiveTest = false;
+    bool bMissingObjectiveInjected = false;
+    double MissingObjectiveSetupTime = 0;
+    TWeakObjectPtr<ULevelStreaming> MissingObjectiveStream;
+#endif
     int32 ProfilePass = 0;
     double LastFrameTime = 0, PeakMiB = 0;
     double SolnyMaxMs = 0, WagiMaxMs = 0;

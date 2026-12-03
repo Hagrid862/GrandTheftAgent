@@ -22,7 +22,7 @@ The quay marker is an original fixture made for this repository. Tools/import_tr
 
     python Tools/import_trial/make_marker.py /absolute/path/to/fixture
 
-The arm64 macOS wheel SHA-256 is 75f306ce22e7f020021bee53810343bd21d8fbd8e48c060bcbf3b7dfb61caac5. The scene uses metres, Z up, a mesh-only FBX and unit conversion. Set PORT_IMPORT_TRIAL to the fixture directory. Run Tools/import_trial/check_import.py using UnrealEditor-Cmd -run=pythonscript on the disposable project. Set PORT_IMPORT_REOPEN=1 for a second invocation. The test reimports into the same mesh, saves /Game/ImportTrial/L_Marker and reopens it. This map belongs to the trial checkout. Only /Game/Port/L_Quayside is on the game's cook list.
+The arm64 macOS wheel SHA-256 is 75f306ce22e7f020021bee53810343bd21d8fbd8e48c060bcbf3b7dfb61caac5. The scene uses metres, Z up, a mesh-only FBX and unit conversion. Set PORT_IMPORT_TRIAL to the fixture directory. Run Tools/import_trial/check_import.py using UnrealEditor-Cmd -run=pythonscript on the disposable project. Set PORT_IMPORT_REOPEN=1 for a second invocation. The test reimports into the same mesh, saves /Game/ImportTrial/L_Marker and reopens it. This map belongs to the trial checkout. `Config/DefaultGame.ini` lists `/Game/Port/L_Quayside` and `/Game/Port/L_Rehearsal` in `MapsToCook` and always cooks `/Game/Port` through `DirectoriesToAlwaysCook`. The trial map is outside that cook directory.
 
 For future imported assets, record the author or generator, source revision, original file, license or permission, export settings, and destination package alongside the asset. Retain the source used for reimport.
 
@@ -33,3 +33,11 @@ The repository reported zero self-hosted runners and zero pre-existing Actions w
 ## Project board
 
 The Status field retains the original item assignments and has the five requested stages. The Wynik odbioru field distinguishes Zaliczono from Zakres nieuruchomiony. Issue #11 went through ready, in progress and review. A draft item records the inactive hosted Unreal cook. Use the task or bug form in .github/ISSUE_TEMPLATE for new work. A task in review needs its build and the result of its checks.
+
+## Resuming a map edit in a second session
+
+On 3 December 2026 two Codex sessions added the route and departure time to Ewa’s bus timetable. The expected source changes were one bilingual row in `Content/PortText/Rehearsal.csv` and one edit to `Tools/rehearsal_map.py`. The generated content belonged to `L_Rehearsal` and reused the installed sign font.
+
+The first session stopped after adding `Sign.TimetableRoute` to the table. `python3 Tools/port_data.py` failed because the map never used it. The next session reproduced the failure, placed the second line under the existing heading and checked that reopening the map found both keys. The tracked diff contained the two expected source files. Six pre-existing local packaging files retained their SHA-256 hashes. The first editing session took about one minute and the second took 3 min 26 s. Both used the same checkout in sequence.
+
+During review, the measuring code had treated the bottom-aligned text as top-aligned. Once that was corrected, Unreal measured the Polish heading at 156.04 cm on a 155 cm board. Reducing the heading size from 17 to 15 let both language versions pass the editor check at revision `1ba3267`. This correction and the build time belong in the estimate for similar signs. Player testing and approval of a public build still require their assigned reviewers.

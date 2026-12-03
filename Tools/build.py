@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
-"""Build a fresh macOS package and exercise the default map in the packaged process."""
+"""Build the macOS package and exercise its maps in packaged processes."""
 import argparse
-import csv
 import datetime
 import fcntl
 import hashlib
 import json
 import os
 import plistlib
+from port_package_log import check_content
 import shutil
 from pathlib import Path
 import signal
@@ -15,31 +15,19 @@ import subprocess
 import sys
 import tempfile
 import time
+import uuid
 
 ROOT = Path(__file__).resolve().parents[1]
 PROJECT = ROOT / "GrandTheftAgent.uproject"
 ENGINE = Path(os.environ.get("UE_DIR", "/Users/Shared/Epic Games/UE_5.9")) / "Engine"
 BATCH = ENGINE / "Build/BatchFiles"
+PACKAGED_QA_RUNTIME_FLAGS = ("-LLM",)
 
 def git(*args):
     return subprocess.check_output(["git", "-C", ROOT, *args], text=True).strip()
 
-def check_text_tables():
-    for name in ("Dialog", "UI", "Signs"):
-        path = ROOT / "Content/PortText" / f"{name}.csv"
-        with path.open(encoding="utf-8-sig", newline="") as stream:
-            rows = csv.DictReader(stream)
-            if rows.fieldnames != ["Key", "SourceString", "pl"]:
-                raise ValueError(f"{path}: expected Key,SourceString,pl")
-            keys = set()
-            for row in rows:
-                if None in row or not all((value or "").strip() for value in row.values()):
-                    raise ValueError(f"{path}:{rows.line_num}: missing text or extra column")
-                if row["Key"] in keys:
-                    raise ValueError(f"{path}:{rows.line_num}: duplicate key {row['Key']}")
-                keys.add(row["Key"])
-            if not keys:
-                raise ValueError(f"{path}: empty table")
+def packaged_qa_command(executable, *arguments):
+    return [executable, *PACKAGED_QA_RUNTIME_FLAGS, *arguments]
 
 def stop(process):
     # A launcher can exit before a child that ignores TERM. Signal the whole
@@ -64,24 +52,45 @@ def stop(process):
     signal_group(signal.SIGKILL)
     process.wait(timeout=5)
 
-def stage(name, command, folder, env, timeout, marker=None):
+def stage(name, command, folder, env, timeout, marker=None, expected_missing=None):
     print(name, flush=True)
     log = folder / (name + ".log")
-    with log.open("wb") as stream:
-        process = subprocess.Popen(command, cwd=ROOT, env=env, stdout=stream, stderr=subprocess.STDOUT,
-                                   start_new_session=True)
-        try:
-            code = process.wait(timeout=timeout)
-        except BaseException:
-            stop(process)
-            raise
-    if code or (marker and marker not in log.read_text(errors="replace")):
-        raise RuntimeError(f"{name} failed ({code}). See {log}")
-    return log
+    started = time.monotonic()
+    report = {"status": "failed", "timeout_seconds": timeout}
+    try:
+        with log.open("wb") as stream:
+            process = subprocess.Popen(command, cwd=ROOT, env=env, stdout=stream, stderr=subprocess.STDOUT,
+                                       start_new_session=True)
+            try:
+                code = process.wait(timeout=timeout)
+            except BaseException:
+                stop(process)
+                raise
+        report["exit_code"] = code
+        packaged_game = Path(command[0]).name == "GrandTheftAgent"
+        output = log.read_text(errors="replace") if marker or packaged_game else ""
+        if packaged_game:
+            check_content(log, output, expected_missing)
+            if expected_missing:
+                report["rejected_asset"] = expected_missing
+        if code or (marker and marker not in output):
+            raise RuntimeError(f"{name} failed ({code}). See {log}")
+        report["status"] = "passed"
+        return log
+    except KeyboardInterrupt:
+        report["status"] = "interrupted"
+        raise
+    except subprocess.TimeoutExpired:
+        report["status"] = "timed-out"
+        raise
+    finally:
+        report["seconds"] = round(time.monotonic() - started, 3)
+        (folder / (name + ".stage.json")).write_text(json.dumps(report) + "\n")
+
 
 def check_package(executable, folder, env, drive_test):
-    common = [executable, "-RenderOffScreen", "-windowed", "-ResX=1280", "-ResY=800",
-              "-unattended", "-nosplash", "-nosound", "-stdout", "-FullStdOutLogOutput"]
+    common = packaged_qa_command(executable, "-RenderOffScreen", "-windowed", "-ResX=1280", "-ResY=800",
+                                 "-unattended", "-nosplash", "-nosound", "-stdout", "-FullStdOutLogOutput")
     stage("startup", common + ["-ExecCmds=quit"], folder, env, 180,
           "Bringing World /Game/Port/L_Quayside.L_Quayside up for play")
     if not drive_test:
@@ -89,6 +98,14 @@ def check_package(executable, folder, env, drive_test):
     info = plistlib.loads((executable.parents[1] / "Info.plist").read_bytes())
     # The sandboxed .app can write screenshots in its own container.
     cache = Path.home() / "Library/Containers" / info["CFBundleIdentifier"] / "Data/Library/Caches"
+    cache.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory(prefix="PortMissing-", dir=cache) as temp:
+        missing = "/Game/Port/L_GroblaObjectives_Missing"
+        capture = Path(temp)
+        settings = [f'-UserDir="{capture}/profile"', f'-GameUserSettingsINI="{capture}/GameUserSettings.ini"']
+        stage("missing-district", common + settings + ["-language=en", "-PortDriveTest", "-PortMissingObjectiveTest",
+              "-UseFixedTimeStep", "-FPS=60"], folder, env, 240,
+              "PORT_MISSING_DEPENDENCY PASS observed=engine-failure", expected_missing=missing)
     expected = ["01-korda", "02-drive", "03-ledger", "04-garage", "05-broadcast", "06-address", "07-receipt", "08-bridges"]
     for language in ("en", "pl"):
         output = folder if language == "en" else folder / "pl"
@@ -116,6 +133,56 @@ def check_package(executable, folder, env, drive_test):
             screenshot = output / (name + ".png")
             if not screenshot.is_file() or screenshot.stat().st_size == 0:
                 raise RuntimeError(f"Missing packaged screenshot: {screenshot}")
+
+
+def check_ewa(executable, folder, env):
+    info = plistlib.loads((executable.parents[1] / "Info.plist").read_bytes())
+    cache = Path.home() / "Library/Containers" / info["CFBundleIdentifier"] / "Data/Library/Caches"
+    cache.mkdir(parents=True, exist_ok=True)
+    common = packaged_qa_command(executable, "-game", "-RenderOffScreen", "-windowed", "-ResX=1280", "-ResY=800",
+                                 "-unattended", "-nosplash", "-nosound", "-stdout",
+                                 "-FullStdOutLogOutput", "-UseFixedTimeStep", "-FPS=60")
+    profiles = {}
+    cases = [(language, choice, None) for language in ("en", "pl") for choice in ("quiet", "speak")]
+    cases.extend((("en", "quiet", "-EwaMoveAnchors"), ("en", "speak", "-EwaReplaceBoard"),
+                  ("pl", "speak", "-EwaRemoveBoard"), ("en", "quiet", "-EwaReuseBoardId")))
+    for language, choice, variant in cases:
+        case_id = f"{language}/{choice}"
+        if variant:
+            case_id += "/" + variant.removeprefix("-Ewa")
+        output = folder / "ewa" / case_id
+        output.mkdir(parents=True, exist_ok=True)
+        profile = uuid.uuid4().hex
+        profiles[case_id] = profile
+        with tempfile.TemporaryDirectory(prefix="EwaQA-", dir=cache) as temp:
+            capture = Path(temp)
+            prefs = capture / "GameUserSettings.ini"
+            prefs.write_text(f"[/Script/Engine.GameUserSettings]\nVersion=5\n\n[Internationalization]\nLanguage={language}\n")
+            settings = [f'-UserDir="{capture}/profile"', f'-GameUserSettingsINI="{prefs}"',
+                        f"-language={language}", "-EwaTest", f"-EwaTestProfile={profile}"]
+            branch = ["-EwaMic"] if choice == "speak" else []
+            checkpoint = "Bakery" if choice == "quiet" or variant == "-EwaRemoveBoard" else "Return"
+            suffix = language + "-" + choice
+            direct = common + ["-map=/Game/Port/L_Rehearsal"] + settings + branch + ([variant] if variant else [])
+            start = stage("ewa-" + suffix, common + settings + branch + ["-EwaEntryTest", f"-EwaPauseAt={checkpoint}"],
+                          output, env, 240, f"EWA_TEST CHECKPOINT_PASS target={checkpoint}")
+            continued = stage("ewa-active-" + suffix, direct + [f"-EwaContinueFrom={checkpoint}"],
+                              output, env, 240, "EWA_TEST PASS waypoint=10 phase=3")
+            if f"EWA_TEST RECOVERY_PASS source={checkpoint}" not in continued.read_text(errors="replace"):
+                raise RuntimeError(f"Active checkpoint did not recover: {continued}")
+            finished = stage("ewa-resume-" + suffix, direct + ["-EwaResume"], output, env, 120,
+                             "EWA_TEST PASS waypoint=0 phase=3")
+            for log in (start, continued, finished):
+                if f"PORT language={language}" not in log.read_text(errors="replace"):
+                    raise RuntimeError(f"Expected {language} in {log}")
+            entry_log = start.read_text(errors="replace")
+            if "EWA_ENTRY_Q SENT from=/Game/Port/L_Quayside" not in entry_log:
+                raise RuntimeError(f"{language}/{choice} did not enter Ewa's episode with Q")
+            for picture in capture.glob("*.png"):
+                shutil.copyfile(picture, output / picture.name)
+    if len(set(profiles.values())) != len(cases):
+        raise RuntimeError("Ewa QA profile IDs must be unique")
+    return profiles
 
 
 def check_district_edits(recipe, folder, env):
@@ -146,6 +213,7 @@ def main():
     parser.add_argument("--district-profile", action="store_true", help="measure repeated streamed district crossings during an active appeal")
     parser.add_argument("--prepare", action="store_true", help="build editor and regenerate/reopen the level only")
     parser.add_argument("--drive-test", action="store_true", help="play the crime episode through both endings and restart")
+    parser.add_argument("--ewa-test", action="store_true", help="exercise Ewa's packaged episode in English and Polish, both choices and saved resume")
     parser.add_argument("--cold", action="store_true", help="use a new isolated Unreal derived data cache")
     parser.add_argument("--artifacts", type=Path, default=ROOT / "Artifacts")
     args = parser.parse_args()
@@ -167,13 +235,28 @@ def main():
     version = json.loads((ENGINE / "Build/Build.version").read_text())
     record = dict(revision=git("rev-parse","HEAD"), changes=git("status","--short"), engine=version,
                   platform="Mac", configuration="Development", status="running")
+    record["arguments"] = sys.argv[1:]
+    record["packaged_qa_runtime_flags"] = list(PACKAGED_QA_RUNTIME_FLAGS)
+    record["packaged_qa_llm_tracking_requested"] = "enabled via -LLM"
+    record["packaged_qa_llm_tracking_observation"] = "see packaged stage logs"
+    record["skipped"] = {}
+    for name, enabled in (("Waterline gameplay", args.drive_test), ("Ewa gameplay", args.ewa_test),
+                          ("save compatibility", args.ewa_test), ("bridge performance", args.profile),
+                          ("district performance", args.district_profile)):
+        if args.prepare or not enabled:
+            record["skipped"][name] = "editor preparation only" if args.prepare else "option not selected"
+    if args.prepare:
+        record["skipped"]["game package"] = "editor preparation only"
     manifest = folder / "result.json"
     manifest.write_text(json.dumps(record, indent=2))
     editor = ENGINE / "Binaries/Mac/UnrealEditor-Cmd"
     try:
-        check_text_tables()
+        stage("mission-data", [sys.executable, ROOT / "Tools/port_data.py"], folder, env, 30, "PORT_DATA PASS")
         stage("editor", [BATCH / "Mac/Build.sh", "GrandTheftAgentEditor", "Mac", "Development",
                          f"-Project={PROJECT}", "-NoUBA", "-WaitMutex"], folder, env, 1200)
+        if args.ewa_test and not args.prepare:
+            stage("save-format", [sys.executable, ROOT / "Tools/check_rehearsal_saves.py", "--engine", ENGINE.parent],
+                  folder, env, 1500, "PASS: GrandTheftAgent.RehearsalSave.DiskCompatibility")
         recipe = [editor, PROJECT, "-run=pythonscript", f"-script={ROOT}/Tools/port_map.py",
                   "-AllowCommandletRendering", "-RenderOffScreen", "-unattended", "-nop4", "-nosplash", "-stdout", "-FullStdOutLogOutput"]
         session_args = [f"-UserDir={folder}/settings"]
@@ -205,15 +288,18 @@ def main():
             executable = matches[0]
             record["app"] = str(executable.parents[2])
             check_package(executable, folder, env, args.drive_test)
+            if args.ewa_test:
+                record["ewa_profiles"] = check_ewa(executable, folder, env)
             if args.profile:
-                stage("bridge-profile", [executable, "-PortBridgeProfile", "-windowed", "-ResX=1280", "-ResY=800",
-                      "-RenderOffScreen", "-NoVSync", "-ExecCmds=t.MaxFPS 0", "-unattended", "-nosound",
-                      "-stdout", "-FullStdOutLogOutput"], folder, env, 180, "GROBLA_PROFILE PASS")
+                stage("bridge-profile", packaged_qa_command(executable, "-PortBridgeProfile", "-windowed",
+                      "-ResX=1280", "-ResY=800", "-RenderOffScreen", "-NoVSync", "-ExecCmds=t.MaxFPS 0",
+                      "-unattended", "-nosound", "-stdout", "-FullStdOutLogOutput"),
+                      folder, env, 180, "GROBLA_PROFILE PASS")
             if args.district_profile:
                 for run in (1, 2):
-                    stage(f"district-profile-{run}", [executable, "-PortDistrictProfile", "-windowed",
-                          "-ResX=1280", "-ResY=800", "-RenderOffScreen", "-NoVSync", "-ExecCmds=t.MaxFPS 0",
-                          "-unattended", "-nosound", "-stdout", "-FullStdOutLogOutput"],
+                    stage(f"district-profile-{run}", packaged_qa_command(executable, "-PortDistrictProfile",
+                          "-windowed", "-ResX=1280", "-ResY=800", "-RenderOffScreen", "-NoVSync",
+                          "-ExecCmds=t.MaxFPS 0", "-unattended", "-nosound", "-stdout", "-FullStdOutLogOutput"),
                           folder, env, 600, "DISTRICT_PROFILE PASS")
         record["status"] = "passed"
     except KeyboardInterrupt:
