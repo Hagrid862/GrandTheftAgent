@@ -12,7 +12,9 @@ enum class EPortRole
     Iga,
     Korda,
     Ala,
-    Radio
+    Radio,
+    Ewa,
+    Child
 };
 UCLASS()
 class APortPerson : public APawn
@@ -21,6 +23,7 @@ class APortPerson : public APawn
   public:
     APortPerson();
     virtual void Tick(float DeltaSeconds) override;
+    bool bMovementLocked = false;
     void Dress(EPortRole Role);
     void Face(const FVector &Point);
     void ResetView(float Yaw = 0);

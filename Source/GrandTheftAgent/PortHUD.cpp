@@ -114,6 +114,13 @@ void APortHUD::DrawHUD()
     Text(Chapter, 43, 32, 1.04, Yellow);
     Text(Language, 25 + CardWidth - 18 - LanguageWidth, 32, 1.f, White);
     Text(Objective, 43, 58, 1.65, White);
+    if (!G->Talking() || G->Scene == EScene::Offer)
+    {
+        const FString Link = HUDText(TEXT("Rehearsal.Enter"));
+        const float Top = G->Talking() ? 100.f : 126.f;
+        Rect(25, Top, WidthOf(Link, 1.f) + 32, 26, Ink);
+        Text(Link, 41, Top + 4, 1.f, Blue);
+    }
     if (!Note.IsEmpty())
         Text(Note, 43, 98, .90, Pale);
     if (G->Talking())

@@ -5,6 +5,7 @@
 #include "PortText.h"
 #include "PortDriveCheck.h"
 #include "PortMissionInstance.h"
+#include "RehearsalCheck.h"
 #include "Camera/CameraActor.h"
 #include "Camera/CameraComponent.h"
 #include "Components/CapsuleComponent.h"
@@ -172,6 +173,8 @@ void APortGame::Tick(float Delta)
             FParse::Param(FCommandLine::Get(), TEXT("PortBridgeProfile")) ||
             FParse::Param(FCommandLine::Get(), TEXT("PortDistrictProfile")))
             GetWorld()->SpawnActor<APortDriveCheck>();
+        if (FParse::Param(FCommandLine::Get(), TEXT("EwaTest")))
+            GetWorld()->SpawnActor<ARehearsalCheck>();
 #endif
     }
     UpdateDistrictStreaming();
@@ -647,12 +650,19 @@ void APortControls::SetupInputComponent()
 {
     Super::SetupInputComponent();
     InputComponent->BindKey(EKeys::E, IE_Pressed, this, &APortControls::Use);
+    InputComponent->BindKey(EKeys::Q, IE_Pressed, this, &APortControls::OpenRehearsal);
     InputComponent->BindKey(EKeys::F, IE_Pressed, this, &APortControls::EnterCar);
     InputComponent->BindKey(EKeys::R, IE_Pressed, this, &APortControls::Replay);
     InputComponent->BindKey(EKeys::BackSpace, IE_Pressed, this, &APortControls::Back);
     InputComponent->BindKey(EKeys::V, IE_Pressed, this, &APortControls::Mute);
     InputComponent->BindKey(EKeys::L, IE_Pressed, this, &APortControls::ToggleLanguage);
     InputComponent->BindKey(EKeys::Escape, IE_Pressed, this, &APortControls::Quit);
+}
+void APortControls::OpenRehearsal()
+{
+    const auto *Game = GetWorld()->GetAuthGameMode<APortGame>();
+    if (Game && Game->Iga && (!Game->Talking() || Game->Scene == EScene::Offer))
+        UGameplayStatics::OpenLevel(this, TEXT("/Game/Port/L_Rehearsal"));
 }
 void APortControls::Use()
 {

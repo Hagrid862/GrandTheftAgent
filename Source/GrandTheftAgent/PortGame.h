@@ -125,6 +125,7 @@ class APortControls : public APlayerController
   private:
     void Use();
     void EnterCar();
+    void OpenRehearsal();
     void Replay();
     void Back();
     void Mute();

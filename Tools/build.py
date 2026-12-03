@@ -25,7 +25,7 @@ def git(*args):
     return subprocess.check_output(["git", "-C", ROOT, *args], text=True).strip()
 
 def check_text_tables():
-    for name in ("Dialog", "UI", "Signs"):
+    for name in ("Dialog", "UI", "Signs", "Rehearsal"):
         path = ROOT / "Content/PortText" / f"{name}.csv"
         with path.open(encoding="utf-8-sig", newline="") as stream:
             rows = csv.DictReader(stream)
