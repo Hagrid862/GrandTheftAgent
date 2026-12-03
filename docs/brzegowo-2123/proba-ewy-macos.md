@@ -2,6 +2,39 @@
 
 Ta próba odpowiada na dwa pytania z [#24](https://github.com/Hagrid862/GrandTheftAgent/issues/24). Czy osoba, która pierwszy raz widzi oba brzegi, znajdzie dzieci poza wskazanym przystankiem? Czy po odejściu od celu wróci do ćwiczenia i rozpozna skutek własnej decyzji?
 
+## Przygotowanie hosta. Usuń tę sekcję przed przekazaniem instrukcji uczestnikowi
+
+Te polecenia uruchamiają zwykły pakiet Shipping bez trybu QA. Przed sesją sprawdź, czy repozytorium zawiera `Builds/Waterline.app`. W Terminalu przejdź do katalogu repozytorium i utwórz nowy profil dla każdej osoby. Użyj numeru sesji zamiast nazwiska. Przykład poniżej zakłada pierwszą sesję 4 grudnia 2026 roku.
+
+```zsh
+set -e
+APP="$PWD/Builds/Waterline.app"
+PROFILE="$HOME/Library/Containers/com.YourCompany.GrandTheftAgent/Data/Library/Caches/EwaPlaytest-20261204-P01"
+mkdir "$PROFILE"
+cat > "$PROFILE/GameUserSettings.ini" <<'INI'
+[/Script/Engine.GameUserSettings]
+ResolutionSizeX=1280
+ResolutionSizeY=800
+INI
+open -n "$APP" --args -windowed -ResX=1280 -ResY=800 \
+  "-UserDir=$PROFILE" \
+  "-GameUserSettingsINI=$PROFILE/GameUserSettings.ini" \
+  -language=en
+```
+
+`-UserDir` kieruje zapis gry do `"$PROFILE/Saved"`. Zapis Ewy trafia więc do `"$PROFILE/Saved/SaveGames/Ewa.sav"`, a ustawienia obrazu do osobnego pliku profilu. Katalog profilu leży w kontenerze aplikacji `com.YourCompany.GrandTheftAgent`, który macOS już utworzył dla tej gry. Nie zmieniaj domyślnego konta macOS ani ustawień globalnych. Nie otwieraj dwóch procesów gry na tym samym profilu naraz.
+
+Zachowaj w tym samym oknie Terminala wartości `APP` i `PROFILE`. Po zakończeniu sesji zamknij grę. Żeby ponownie otworzyć zapis tej osoby i sprawdzić pokwitowanie, uruchom ponownie poniższe polecenie z tym samym `PROFILE`:
+
+```zsh
+open -n "$APP" --args -windowed -ResX=1280 -ResY=800 \
+  "-UserDir=$PROFILE" \
+  "-GameUserSettingsINI=$PROFILE/GameUserSettings.ini" \
+  -language=en
+```
+
+Dla kolejnej osoby ustaw nową końcówkę, na przykład `P02`, i nie kopiuj poprzedniego katalogu profilu. Po przygotowaniu hosta usuń tę sekcję z kopii instrukcji, którą zobaczy uczestnik.
+
 ## Przygotowanie
 
 Zaproś trzy osoby, które dotąd nie grały w odcinek Ewy i nie widziały trasy. Wśród nich powinna być przynajmniej jedna osoba rzadko grająca na klawiaturze. Każda zaczyna od sceny otwarcia na osobnym, pustym profilu. Zanotuj rewizję pakietu, język, rozdzielczość i urządzenie. Na referencyjnym Macu użyj klawiatury, myszy i okna 1280 × 800. Do obserwacji wystarczy numer sesji. Zachowaj osobisty zapis osoby korzystającej na co dzień z komputera.
