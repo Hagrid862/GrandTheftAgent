@@ -2,6 +2,8 @@
 
 Koniec trzeciego tygodnia i czwarty tydzień. Z wysokości estakady wyspy wyglądają jak jedna ciemna plama. Z wody widać zabudowane promy, dawne sanatorium i górne piętra zatopionych dworców. Pierwszy raz Iga naprawdę może kupić coś za pieniądze zarobione na pasażerach.
 
+[Nowe misje tego rozdziału i ich miejsce w historii](../rozszerzenie/glowna-5-8.md#rozdzial-5)
+
 ### G049. Bilet w obie strony
 
 Iga prowadzi Karasia z pożyczoną barką pasażerską po osłoniętym torze. Za przystankiem przy latarni może dopłacić za ładowanie albo wymienić fracht ze Starego Targu na energię. Maks schodzi z dziennej zmiany i płynie kawałek z nimi. Przedstawia Justynę jako mechanika, który naprawił pompę w ich mieszkaniu, i prosi, żeby oprowadziła Igę po wyspach. Pasażerowie zachowują powrotną połówkę biletu.
@@ -38,15 +40,19 @@ Osa zabiera Igę do bazy paliwowej, gdzie dawny tunel dla aut kończy się gara�
 
 Gracz podczas próby zamienia się między autem obserwującym ładunek z grobli a łodzią przy pontonie na wyznaczonym postoju. Na koniec Mazur daje Idze podejść do własnej kasy. Może sprawdzić, ile z frachtu zostaje armatorowi po opłaceniu obsady i ile dałby jej jeden kontrakt. Marta zabiera ze stołu dwa firmowe breloki. Jeden wiesza nad pustym siedzeniem Igi.
 
+W drodze z garażu Marta pokazuje Idze na telefonie zdjęcie pokoju w porcie, do którego pływa Mazur. "Co tu kosztuje tyle pieniędzy?" Iga może przesunąć zdjęcie. Na drugim widać nieduży balkon i dwie koszule suszące się na wietrze. "U mnie koszula wisi dwa dni, a potem i tak śmierdzi paliwem", mówi Marta. Właścicielka trzyma pokój dla niej do soboty. Marta pozwala obejrzeć resztę zdjęć albo chowa telefon, kiedy Iga odda jej go po pierwszym. W obu wersjach zapamiętuje godzinę umówionej rozmowy.
+
 ### G058. Własne miejsce
 
 Po powrocie na „Wandę” Iga pomaga ludziom z próbnej zmiany przygotować kabiny. Pasażerowie z Wysp wracają zwykłym promem. Marta na prośbę Agnieszki montuje uchwyt na zdjęcie syna. Iga może posiedzieć z Maksem w jego ciasnej kajucie. Na biurku szkoła pilotów potwierdza przyjęcie pierwszej raty. Kolejna będzie wymagalna po wypłynięciu „Gryfa”.
+
+W kopercie leży również karta kontaktowa ze szkoły. Jeśli Iga w taksówce odebrała telefon, na karcie widzi „siostra”. Jeśli oddała słuchawkę, Maks przedstawił ją jako „kapitan”. Iga podaje mu długopis, żeby poprawił wpis. Maks pyta, od kiedy nie może być jednym i drugim. W drzwiach staje Justyna z talerzami. To od niej za chwilę padnie pytanie o bilet.
 
 ### G059. Ile dostałeś za mnie?
 
 Iga nakrywa do stołu talerzami przeznaczonymi niegdyś dla rodziny Uli. Podczas posiłku Justyna prosi Maksa o pokazanie gwarancji powrotu. Gracz przekazuje bratu mikrofon, którym wcześniej zapraszał ludzi na kolację. Maks wyciąga swój bilet służbowy i jej zwykły bilet. Tylko na jego odwrocie jest już pieczęć powrotna. Może jeszcze schować swój do kieszeni. Zamiast tego kładzie oba pod pokładową kamerą i odczytuje drobny druk. Po wypowiedzeniu kontraktu bilet przepada. Od początku miał tę stronę. Mówi to, kiedy piątkowy prom wciąż jest w rozkładzie.
 
-Justyna pyta, ile od niej dostał. Maks zaczyna opowiadać o szkole. „Za mnie. Ile?”. „Sto osiemdziesiąt”. Justyna wskazuje wciąż otwarty mikrofon. „Powtórz. Dolny pokład nie słyszał”.
+Maks odkłada bilety. „Płacili mi za każdy podpis. Z tego poszła pierwsza rata”. Justyna wskazuje swoje nazwisko. Maks zaczyna opowiadać o szkole. „Za mnie. Ile?”. „Sto osiemdziesiąt”. Justyna wskazuje wciąż otwarty mikrofon. „Powtórz. Dolny pokład nie słyszał”.
 
 ### G060. Lista na piątek
 

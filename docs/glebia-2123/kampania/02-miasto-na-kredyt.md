@@ -2,6 +2,8 @@
 
 Tydzień otwarcia giełdy silników. Na Starym Targu rządzi Osa, była kierowczyni rajdowa i właścicielka ostatniej prywatnej chłodni. Sawicki przysyła do niej celebrytów w wypożyczonych kombinezonach. Osa potrzebuje kasowej imprezy, zanim za brak prądu zepsuje jej się cała ryba.
 
+[Nowe misje tego rozdziału i ich miejsce w historii](../rozszerzenie/glowna-1-4.md#rozdzial-2)
+
 ### G013. Którym jedziesz?
 
 Na placu Osa daje Idze trzy auta do prowadzenia. Z jednego dogania się uciekający autobus, drugim przepycha ciężki wrak za linię, trzecim wiezie tacę z filiżankami po bruku. Wybór auta decyduje o zachowaniu w zawodach. Pozostałe wrócą jako samochody rywalek, z wadami, które Iga właśnie poczuła na kierownicy.
@@ -17,6 +19,8 @@ Agnieszka zaprasza Igę na slalom wózków między stoiskami. Gracz na rowerze t
 ### G016. Taksometr
 
 Maks przyjmuje nocną fuchę przy dyspozytorni taxi. Iga jedzie według jego wskazówek przez miasto. Ostatni klient prosi ją, żeby zatrzymała licznik na czas rozmowy przez domofon z córką. Iga może zapłacić brakującą kwotę lub zabrać go w dalszą drogę. W obu wersjach brat odsyła jej resztę napiwku. Na ekranie widać przelew ze szkoły pilotów.
+
+Przy ostatnim przystanku Maks oddaje siostrze słuchawkę. Przyszło potwierdzenie wolnego miejsca na kursie pilotów. W rubryce „Osoba do kontaktu” wpisał Igę. „Mogłeś spytać”. „Tylko ty odbierasz obce numery”. Gracz może oddać mu słuchawkę albo sam odebrać telefon i potwierdzić jej numer. Imię na formularzu pojawi się ponownie w kajucie.
 
 ### G017. Ruchoma trybuna
 

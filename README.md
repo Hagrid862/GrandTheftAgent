@@ -4,7 +4,7 @@ The Mac prototype *Waterline* starts in English. Walk up to Korda at the garage 
 
 The planned campaign *Running Empty* follows Iga Majewska and a stolen tug. [English story, characters and mission titles](docs/glebia-2123/en/README.md)
 
-**„Na pusto”** to nowy scenariusz kampanii. Kierowczyni Iga Majewska kradnie holownik podczas aukcji transmitowanej na żywo. Jej brat odzywa się z pływającej stoczni. Zostanie z pasażerami, dopóki sami nie zdecydują, gdzie wysiąść. Pełny projekt obejmuje osiem rozdziałów z 96 misjami głównymi i 48 pobocznymi.
+**„Na pusto”** to nowy scenariusz kampanii. Kierowczyni Iga Majewska kradnie holownik podczas aukcji transmitowanej na żywo. Jej brat odzywa się z pływającej stoczni. Zostanie z pasażerami, dopóki sami nie zdecydują, gdzie wysiąść. Projekt przewiduje 100 godzin głównej historii w ośmiu rozdziałach i 250 godzin opcjonalnych zadań w Brzegowie oraz na wybrzeżu. [Rozszerzony scenariusz i czasy misji](docs/glebia-2123/rozszerzenie/README.md)
 
 [Scenariusz całej gry](docs/glebia-2123/scenariusz.md) · [Kto jest kim w Brzegowie](docs/glebia-2123/nazwy.md) · [Historie poboczne](docs/glebia-2123/kampania/historie-poboczne.md) · [Analiza GTA, Cyberpunka, RDR2 i Mad Maxa](docs/glebia-2123/analiza-gier.md) · [Plan grywalnych prób](docs/glebia-2123/plan.md)
 

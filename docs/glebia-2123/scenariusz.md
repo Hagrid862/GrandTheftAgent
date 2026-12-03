@@ -1,12 +1,12 @@
 # Na pusto
 
-Listopad 2123 roku. W Brzegowie Iga Majewska i Marta Wójcik kradną na wizji mały czerwony holownik. Chcą żyć z własnych przepraw. Kilka tygodni później redakcja, która zarobiła na ich ucieczce, sprzedaje armatorowi nagranie ich pierwszego przystanku. Brat Igi zostaje na barce z ludźmi, których sam zwerbował. Dwudziestu dziewięciu chce zejść, siedemnastu chce płynąć. Tego wieczoru obie grupy potrzebują tej samej kradzionej łodzi.
+W zalanym Brzegowie w 2123 roku grasz Igą Majewską, która na co dzień odbiera ludziom auta i łodzie za długi. Na transmitowanej aukcji kradniesz z Martą holownik, żeby otworzyć własną przeprawę. Twój brat Maks zwerbował załogę pływającej stoczni. Zarobił na każdym podpisie i obiecał ludziom powrót do domu, choć wiedział, że przy rezygnacji stracą bilet. Kiedy Żegluga Północna odwołuje ostatni postój, masz czas na jeden hol. Możesz oddać własną łódź w zamian za wypłaty i dwa postoje, wysadzić ludzi na oczach kamer i ryzykować ich zarobkiem albo odpłynąć z Martą po prywatny fracht. W porcie czekają rodziny, a część załogi naprawdę chce płynąć dalej do pracy.
 
-Kampania ma **osiem rozdziałów i 96 misji głównych**. Iga pozostaje grywalną postacią także wtedy, gdy siedzi na prawym fotelu i musi zaufać komuś innemu. Każdy z trzech finałów rozgrywa się w misjach G094–G096. Dodatkowe **48 misji pobocznych** tworzy dwanaście historii z własnymi zakończeniami. Łącznie są 144 napisane misje. To projekt pełnej gry. Na Macu dostępny jest wcześniejszy prototyp [„Stan wody”](proba-macos.md).
+W ośmiu rozdziałach projektujemy **100 godzin do jednego zakończenia i 250 godzin pobocznych historii**. Misje G001–G096 prowadzą przez najważniejsze wydarzenia. Pomiędzy nimi Iga wykonuje nowe zlecenia oznaczone literą N. Gracz pozostaje Igą także wtedy, gdy oddaje kierownicę komuś innemu. Finał wybiera podczas G094. [Pełna kolejność, nowe historie i czasy misji](rozszerzenie/README.md) · [Grywalny obecnie prototyp na Maca](proba-macos.md)
 
 ## Osiem rozdziałów
 
-| Rozdział | Misje | Co zmienia się w życiu Igi |
+| Rozdział | Pierwotne misje G | Co zmienia się w życiu Igi |
 | --- | --- | --- |
 | [I. Czerwony rekin](kampania/01-czerwony-rekin.md) | G001–G012 | Odjeżdża z aukcji z holownikiem. Na pierwszym przystanku orientuje się, że nie ma nawet gdzie postawić wózka pasażerki. Na starej przystani otwiera własną firmę. |
 | [II. Miasto na kredyt](kampania/02-miasto-na-kredyt.md) | G013–G024 | Na nocnych wyścigach może wygrać zasobnik, sprzedać Sawickiemu przegraną albo zastawić samochód, na który przez pół życia zarabiała. |
@@ -17,7 +17,7 @@ Kampania ma **osiem rozdziałów i 96 misji głównych**. Iga pozostaje grywaln�
 | [VII. Dwie tygodniówki](kampania/07-dwie-tygodniowki.md) | G073–G084 | Kiedy ludzie upominają się o zaległe wypłaty, Justyna pierwsza podpisuje żądanie i pierwsza zanosi narzędzia do stoczni. Maks ma szansę zejść z barki sam. |
 | [VIII. Na pusto](kampania/08-na-pusto.md) | G085–G096 | Iga ma jedno okno na hol i trzy oferty. Gracz osobiście przyjmuje linę. Kilka tygodni później wychodzi do pracy i przekonuje się, komu teraz przypada jego pierwszy zarobek. |
 
-[Imiona, nazwy firm i miejsc](nazwy.md) · [48 misji pobocznych](kampania/historie-poboczne.md) · [Region, próby i plan produkcji](plan.md) · [Analiza gier, które wpłynęły na scenariusz](analiza-gier.md)
+[Imiona, nazwy firm i miejsc](nazwy.md) · [12 krótkich historii](kampania/historie-poboczne.md) · [Dłuższe historie w mieście](rozszerzenie/poboczne-miasto.md) · [Historie na wybrzeżu](rozszerzenie/poboczne-region.md) · [Region, próby i plan produkcji](plan.md) · [Analiza gier, które wpłynęły na scenariusz](analiza-gier.md)
 
 ## Pierwsze trzy minuty
 
@@ -73,6 +73,7 @@ Pierwsze pięć rozdziałów zajmuje blisko miesiąc. Regularny piątkowy prom, 
 | Wygrała kupon, sprzedała wynik albo zastawiła lawetę | Dorota na Wyspach może dostać klucze, kwit albo nic. Marta w G080 przyjmuje tylko zabezpieczenie, które wciąż należy do Igi. |
 | Sama wyznała Marcie prawdę o powodzi albo zamilkła | Jedna z kobiet obsługuje dźwig, druga przyjmuje pomost z poziomu wody. Gracz w G068 wykonuje inne zadanie. |
 | Wybrała szybki autobus lub chłodnię w warsztacie | Na porannej linii pozostaje oznaczenie wykonawcy. W G085 Iga może wrócić nią do portu i zobaczyć, kto pracuje na jej decyzji. |
+| Pomogła Patrycji odegrać dawną kraksę albo podjechać pod okno córki | Patrycja dostaje gażę za powtórkę albo własny film z przejazdu. W G090 Lena pokazuje Idze, co dziewczynka puściła w klasie. |
 | Wybrała ląd lub wodę przy kradzieży pomostu | W G045 zmieniają się pojazd, trasa, obsada i pościg. Oba warianty prowadzą do tego samego odkrycia Elżbiety. |
 | Zdążyła nagrać słowa Elżbiety albo skończył się czas antenowy | Na odprawie może odtworzyć jej zgodę lub przynieść pokwitowanie z Agnieszką. Pieniądze wypłaca dopiero zatwierdzona ugoda. |
 | Zapłaciła Marcie od ręki albo obiecała pierwszy fracht | Po ugodzie Iga spłaca z pensji pozostałe należności. Przy wolnej przeprawie rozlicza z Martą pierwszy bilet. Na kontrakcie Mazura pieniądze dzielą bezpośrednio przy kasie. |

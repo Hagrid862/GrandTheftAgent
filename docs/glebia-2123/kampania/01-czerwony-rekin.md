@@ -2,6 +2,8 @@
 
 Pierwsze trzy dni listopada. Iga jeździ dla komornika portowego. Dzisiaj po raz pierwszy zabierze wóz, którego nikt jej nie kazał odbierać. Na początku zna jedną drogę przez Groblę i jedną osobę, która odbierze telefon o czwartej rano.
 
+[Nowe misje tego rozdziału i ich miejsce w historii](../rozszerzenie/glowna-1-4.md#rozdzial-1)
+
 ### G001. Cena wywoławcza
 
 Gracz prowadzi załadowany ciągnik na licytację. Kiedy mija bramę i zjeżdża w stronę prywatnego slipu, ochrona rusza za nim po holownik. Na światłach dziecko z autobusu pokazuje mu zabawkę z tym samym rekinem na dziobie. Przez plac Kanału 8 przejedzie cały zestaw w świetle kamer. Przed wjazdem na Most Solny wystający statyw zawadzi o reklamę. Paweł Sawicki z Kanału 8 wystawi rachunek za kamerę. Po wyjściu z kabiny Iga i Marta wodują Karasia. Dwa krótkie trzaski w radiu. Iga już sięga po mikrofon, kiedy odzywa się Maks. „Ile masz wolnych?” W tle kobieta poprawia go. „Zapytaj, ile z wózkiem”.

@@ -18,6 +18,8 @@
 | Ewa Osińska | Na torze i na targu wołają na nią „Osa”. Imieniem i nazwiskiem podpisuje prywatne zaproszenia na śniadanie. |
 | Andrzej Mazur | Armator z bazy paliwowej. W radiu i przy rozliczeniach występuje jako Mazur. |
 | Weronika Maj | Dawna szefowa Igi. Prowadzi firmę, która odzyskuje pojazdy na zlecenie wierzycieli. |
+| Alina i Nina | Tapicerka i jej córka z Wysp Solnych. Maszynę do szycia mają w podłodze żółtego furgonu, który cztery lata temu odebrała Iga. |
+| Lidka | Poprawia po nocach fotele zszywane przez maszynę. Marta zna ją jeszcze z hali, w której razem wyrabiały normę. |
 
 ## Kogo spotkasz po pracy
 
@@ -25,7 +27,7 @@
 | --- | --- |
 | Franek | Chłopiec z autobusu. Chce odzyskać swoją zabawkową łódź. |
 | Filip i Agata | Brat i siostra. Filip obsługuje kamerę na weselu Agaty. |
-| Patrycja Król | Kierowczyni, która wygrała sporny samochód w nocnych zawodach. |
+| Patrycja Król | Kierowczyni. Wygrała sporny samochód w nocnych zawodach. W N4.09 jej córka widzi na torze cyfrową kopię dawnego przejazdu matki. |
 | Grażyna | Operatorka kina na falochronie. |
 | Karolina | Mechaniczka z nocnej zmiany. Po pracy gra z młodszą siostrą. |
 | Irena | Opiekuje się kaplicą urządzoną na dawnym promie. |
@@ -49,4 +51,4 @@
 | Przeprawy z Grobli, Warsztat Wójcik | Pierwsza nazwa trafia na rozkład rejsów, druga na rachunki za naprawy. |
 | Karaś, „Wanda”, „Gryf” | Karaś jest holownikiem z czerwonym rekinem na dziobie. „Wanda” to barka, na której mieszka załoga. „Gryf” jest pływającą stocznią, która zabierze barkę w morze. |
 
-[Tytuły ośmiu rozdziałów i 96 misji głównych](scenariusz.md) · [Tytuły dwunastu historii i 48 misji pobocznych](kampania/historie-poboczne.md) · [Plan Brzegowa](plan-brzegowa.svg)
+[Osiem rozdziałów](scenariusz.md) · [Katalog wszystkich misji i ich angielskie tytuły](en/missions.csv) · [Tytuły dwunastu historii i 48 misji pobocznych](kampania/historie-poboczne.md) · [Plan Brzegowa](plan-brzegowa.svg)

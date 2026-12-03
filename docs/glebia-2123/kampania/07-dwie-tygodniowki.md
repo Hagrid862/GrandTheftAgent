@@ -2,6 +2,8 @@
 
 Piątkowa noc i sobotni ranek. Przy pierwszym odjeździe autobusu ma ruszyć odprawa. Załoga może wywalczyć dwa postoje, ale nikt przy zdrowych zmysłach nie przyjmie obietnicy od kolejnej osoby z mikrofonem. Agnieszka potrzebuje kwoty i czyjegoś podpisu.
 
+[Nowe misje tego rozdziału i ich miejsce w historii](../rozszerzenie/glowna-5-8.md#rozdzial-7)
+
 ### G073. Herbata po nocce
 
 W kuchni na barce pękła rura. Iga rozdaje gorącą wodę z termosu po nocnej zmianie. Każda osoba może pokazać jej jeden odcinek wypłaty. Przy ostatnim na dnie kubka leży żeton na darmowe śniadanie w stoczni. Justyna oddaje go koledze, który chce wrócić na ląd. Na odprawie zażąda od szefa, żeby uznał również tę zmianę przepracowaną przez kolegę.
@@ -38,6 +40,8 @@ Przed powrotem do portu Iga i Marta rozliczają wydatki. Gracz może położyć 
 
 O świcie służbowa motorówka Elżbiety podpływa po Maksa. Jego torba z pierwszego rozdziału wróciła z pralni. Iga może mu ją zanieść i wyciągnąć rękę. Maks zostawia na łodzi kopertę z rezygnacją ze szkoły, torbę zabiera z powrotem na barkę. Zapłaci z odzyskanej części czesnego zaliczkę ludziom bez gotówki. To pokryje tylko część należności. Szkoła może już oddać jego miejsce komuś innemu.
 
+Szkoła wymaga zwrotu identyfikatora. Maks przez chwilę obraca go w palcach, aż wypada kartka z numerem Igi. Gracz wyciąga rękę. Brat oddaje jej kartkę i sam zanosi kopertę na motorówkę. „Jak zadzwonią, powiedz im, że byłem tu do końca”. Przy G016 Iga mogła odebrać za niego telefon. Tutaj to Maks podpisuje się pod rezygnacją.
+
 ### G082. Czynne od szóstej
 
 Ula, Marta i Maks czekają w dowolnej kolejności. Ula pokazuje drogę do brzegu z kolejki bagażowej. Marta zabiera Igę na płatny, krótki hol i daje jej samej wydać resztę. U Maksa Justyna wpuszcza ją do kabiny prawdziwego żurawia. Z każdej wizyty gracz przynosi coś na śniadanie do następnej. Ostatni świadek siada przy pierwszym wspólnym stole na slipie.
@@ -49,3 +53,11 @@ Elżbieta oferuje wypłaty całej załodze i zgodę na dwa postoje. W zamian chc
 ### G084. Zamknięcie zmiany
 
 Gracz zamyka nabrzeże na czas manewru. Trzy drogi do wyjścia wskazują różne osoby. Ula daje numer publicznej przystani, inspektorka oddaje klucz do firmowego sektora, Mazur stawia na stole swoją kopertę. Można je wszystkie obejrzeć i potem spokojnie wrócić do miasta. Sobotnie popołudnie zaczyna się dopiero po osobistym wezwaniu załogi na odprawę.
+
+Przy stole dzwoni telefon Marty. Właścicielka pokoju z balkonem ma drugą chętną. Może jeszcze poczekać, aż Marta dowie się, dokąd płynie. Gracz przycisza pracujący obok głośnik. Jeśli w G057 Iga obejrzała balkon, od razu poznaje zdjęcie na ekranie. W drugim przebiegu Marta pokazuje jej balkon po raz pierwszy.
+
+"To mam pani trzymać?" Głos z telefonu słychać teraz wyraźnie.
+
+"Niech ją pani wpuści", mówi Marta i odkłada telefon.
+
+Iga pyta, czy w takim razie może zabrać ze stołu kopertę Mazura. Marta przytrzymuje ją dłonią. "Pokój mogę znaleźć następny. Robotę chciałabym wybrać razem z tobą". Zsuwa kopertę między pozostałe oferty. Gracz wzywa ludzi na odprawę, kiedy sam skończy oglądać warunki.
