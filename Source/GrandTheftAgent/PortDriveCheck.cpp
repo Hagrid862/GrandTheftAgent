@@ -373,9 +373,9 @@ void APortDriveCheck::Tick(float D)
     case EStep::ToDoor:
     case EStep::ToFile: {
         static const TArray<FVector> ToDoor{
-            {11200, 9770, 0}, {11900, 9770, 0}, {11900, 13400, 0}, {4100, 13400, 0}, APortGame::Door};
+            {11200, 9770, 0}, {12200, 9770, 0}, {12200, 13400, 0}, {4100, 13400, 0}, APortGame::Door};
         static const TArray<FVector> ToFile{
-            {4100, 13400, 0}, {11900, 13400, 0}, {11900, 9750, 0}, {11200, 9750, 0}, APortGame::Window};
+            {4100, 13400, 0}, {12200, 13400, 0}, {12200, 9750, 0}, {11200, 9750, 0}, APortGame::Window};
         const bool GoingToDoor = Step == EStep::ToDoor;
         const auto &Route = GoingToDoor ? ToDoor : ToFile;
         if (Walk(PC, G, Route[Point], 100) && ++Point == Route.Num())

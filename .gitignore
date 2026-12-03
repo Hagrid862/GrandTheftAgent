@@ -19,3 +19,10 @@ Saved/
 # Rebuilt from the level recipe before cook or the first editor launch.
 /Content/Port/
 __pycache__/
+
+# UE's Mac packager creates these local files even in a source-only checkout.
+/Build/Mac/FileOpenOrder/
+/Build/Mac/*.PackageVersionCounter
+/Build/Mac/Resources/Info.Template.plist
+/Build/Mac/Resources/Sandbox.NoNet.entitlements
+/Build/Mac/Resources/Sandbox.Server.entitlements
