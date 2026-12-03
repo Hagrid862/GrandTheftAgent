@@ -23,7 +23,7 @@ class APortPerson : public APawn
     virtual void Tick(float DeltaSeconds) override;
     void Dress(EPortRole Role);
     void Face(const FVector &Point);
-    void ResetView();
+    void ResetView(float Yaw = 0);
     float ViewYaw() const;
     void ShowLedger(bool Show);
 

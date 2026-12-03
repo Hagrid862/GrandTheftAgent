@@ -154,7 +154,7 @@ void APortGame::BeginScene(EScene Which)
     if (Which != EScene::Unlock)
         Other->Face(A);
     const FVector Focus = (A + B) * .5 + FVector(0, 0, 42);
-    const FVector Side = FVector(-Across.Y, Across.X, 0) * FMath::Clamp(FVector::Dist2D(A, B) * 1.3, 210., 450.);
+    const FVector Side = FVector(-Across.Y, Across.X, 0) * FMath::Clamp(FVector::Dist2D(A, B) * 1.6, 255., 525.);
     auto CameraPoint = [&](FVector Offset) {
         FHitResult Hit;
         FCollisionQueryParams Q;
@@ -209,6 +209,7 @@ void APortGame::FinishScene()
         break;
     case EScene::Radio:
         Chapter = EChapter::OnAir;
+        Iga->ResetView((Rysa->GetActorLocation() - Iga->GetActorLocation()).Rotation().Yaw);
         Iga->ShowLedger(false);
         Rysa->ShowLedger(true);
         if (OnAirLamp)
@@ -222,6 +223,8 @@ void APortGame::FinishScene()
         Chapter = EChapter::Home;
         if (Shutter)
         {
+            Iga->ResetView((ShutterClosed - Iga->GetActorLocation()).Rotation().Yaw);
+            Iga->Face(ShutterClosed);
             Shutter->SetActorEnableCollision(false);
             Shutter->SetActorLocation(ShutterClosed + FVector(0, 0, 290));
         }

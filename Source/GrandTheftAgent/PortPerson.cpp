@@ -123,9 +123,9 @@ void APortPerson::ShowLedger(bool Show)
 {
     Ledger->SetVisibility(Show);
 }
-void APortPerson::ResetView()
+void APortPerson::ResetView(float Yaw)
 {
-    Arm->SetWorldRotation(FRotator(-19, 0, 0));
+    Arm->SetWorldRotation(FRotator(-19, Yaw, 0));
 }
 float APortPerson::ViewYaw() const
 {

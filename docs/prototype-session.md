@@ -6,9 +6,9 @@ Gracz poznaje Igę przy zamkniętym warsztacie. Korda proponuje jej klucze w zam
 
 Każda osoba zaczyna w nowym procesie. Zanotuj wersję gry i doświadczenie z grami na klawiaturze. Po uruchomieniu oddaj klawiaturę. Daj graczowi do dziesięciu minut na pierwsze przejście. Pomoc, o którą poprosi, zapisz razem z miejscem utknięcia.
 
-Obserwuj, czy gracz umie ruszyć z miejsca po rozmowie, znaleźć Alę, wysiąść i otworzyć księgę. Po spotkaniu z Alą zapytaj „Co cię zdziwiło w księdze? Co możesz teraz zrobić?”. Poczekaj z podpowiedzią o drugim odbiorcy. Zanotuj wybór i to, czy gracz sprawdził jego skutek w porcie. Po finale zapytaj, czego Iga się wyrzekła.
+Obserwuj, czy gracz umie ruszyć z miejsca po rozmowie, znaleźć Alę, wysiąść i otworzyć księgę. Po spotkaniu z Alą zapytaj „Co cię zdziwiło w księdze? Co możesz teraz zrobić?”. Poczekaj z podpowiedzią o drugim odbiorcy. Zmierz czas od startu do decyzji o przekazaniu księgi. Zanotuj wybór i to, czy gracz sprawdził jego skutek w porcie. Po finale zapytaj, czego Iga się wyrzekła i dlaczego gracz chce albo nie chce ponowić misji. Odpowiedź zapisz obok obserwacji.
 
-| Sesja | Build, doświadczenie | Pierwsze utknięcie lub pomoc | Co gracz zrozumiał przy hali 03 | Wybór, zauważony skutek | Czy sam zaczął ponownie |
+| Sesja | Build, doświadczenie | Pierwsze utknięcie lub pomoc | Co gracz zrozumiał przy hali 03 | Czas, wybór i zauważony skutek | Ponowienie i podany powód |
 | --- | --- | --- | --- | --- | --- |
 | 1 | | | | | |
 | 2 | | | | | |

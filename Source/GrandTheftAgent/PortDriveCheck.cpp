@@ -102,8 +102,9 @@ void APortDriveCheck::Tick(float D)
     static const TArray<FVector2D> Shed{{1410, 2070}, {5270, 2120}, {5850, 1770}, {7070, 760}};
     static const TArray<FVector2D> Gate{{8840, 780}, {10400, 930}, {11800, 30}};
     static const TArray<FVector2D> Radio{{9300, 800}, {10300, 200}, {10300, -2120}, {9400, -3490}};
-    static const TArray<FVector> Home{{11450, 1190, 0}, {10250, 1050, 0}, {6700, 790, 0}, {5720, 2080, 0},
-                                      {1650, 2080, 0},  {460, 590, 0},    {-335, 650, 0}};
+    static const TArray<FVector> Home{{12280, 260, 0},  {12300, 895, 0}, {11240, 895, 0},
+                                      {10250, 1050, 0}, {6700, 790, 0},  {5720, 2080, 0},
+                                      {1650, 2080, 0},  {460, 590, 0},   {-335, 650, 0}};
     switch (Step)
     {
     case EStep::Offer:
@@ -256,7 +257,7 @@ void APortDriveCheck::Tick(float D)
     case EStep::Replay:
         if (Frames == 45)
             Photo(TEXT("04-garage"));
-        if (Frames > 55)
+        if (Frames > 55 && Walk(PC, G, FVector(-335, 1200, 0), 80))
             Press(PC, EKeys::R);
         if (G->Scene == EScene::Offer)
         {
@@ -265,7 +266,7 @@ void APortDriveCheck::Tick(float D)
                 Fail(TEXT("restart state"));
                 return;
             }
-            UE_LOG(LogTemp, Display, TEXT("PORT boss ending, unlocked workshop and reset passed"));
+            UE_LOG(LogTemp, Display, TEXT("PORT boss ending, entered workshop and reset passed"));
             ++Run;
             Cancelled = false;
             Next(PC, EStep::Offer);

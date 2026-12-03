@@ -98,7 +98,8 @@ void APortHUD::DrawHUD()
             DrawTexture(Portraits, (X + 7) * S, ArtY * S, PortraitSize * S, PortraitSize * S, (Index % 2) * .5f + .002f,
                         (Index / 2) * .5f + .002f, .496f, .496f, FLinearColor::White, BLEND_Opaque);
         }
-        Text(Line.Who, X + Column, Y + 12, 1.25, Yellow);
+        const bool PhoneCall = (G->Scene == EScene::Offer && G->Page == 0) || G->Scene == EScene::Unlock;
+        Text(PhoneCall ? TEXT("IGA LIS    /    TELEFON DO KLIENTKI") : Line.Who, X + Column, Y + 12, 1.25, Yellow);
         for (int i = 0; i < Lines.Num(); ++i)
             Text(Lines[i], X + Column, Y + 44 + i * 29, 1.72, White);
         const bool Choice = G->Scene == EScene::Korda || G->Scene == EScene::Radio;
@@ -187,7 +188,7 @@ void APortHUD::DrawHUD()
     }
     if (G->Scene == EScene::Ledger && G->Page >= 1)
     {
-        const float X = W - 337;
+        const float X = (W - 307) / 2;
         Rect(X, 130, 307, 142, FLinearColor(.9, .83, .65, .98));
         Text(TEXT("ZAKŁAD PORTOWY   /   HALA 03"), X + 15, 143, .96, Ink);
         Text(TEXT("LISTA WYPŁAT"), X + 15, 165, 1.45, Ink);
