@@ -91,7 +91,8 @@ def build(ue, actors, world, mesh, word, point):
     # The old timetable stands away from the children's shelter.
     mesh("Old stop post", 1300, 775, 0, 22, 22, 250, "steel", True)
     mesh("Timetable case", 1300, 775, 138, 155, 20, 116, "navy")
-    sign("Timetable", 1300, 761, 165, 27, -90)
+    sign("Timetable", 1300, 761, 230, 27, -90)
+    sign("TimetableRoute", 1300, 761, 190, 16, -90)
     mesh("Stop socket", -1650, 390, 1, 42, 42, 17, "steel")
     board = movable(mesh("Route six placard", 2530, -378, 115, 64, 6, 55, "yellow"), "EwaBoard")
     for dy, yaw in ((5, 90), (-5, -90)):
@@ -122,8 +123,10 @@ def verify(ue, actors):
     for tag in MOVING:
         matches = [actor for actor in scene if actor.actor_has_tag(tag)]
         assert len(matches) == 1 and matches[0].root_component.mobility == ue.ComponentMobility.MOVABLE, tag
-    expected = {"Sign.Copy", "Sign.OldBank", "Sign.Flat", "Sign.Bakery", "Sign.BakeryCopy", "Sign.Timetable"}
+    expected = {"Sign.Copy", "Sign.OldBank", "Sign.Flat", "Sign.Bakery", "Sign.BakeryCopy",
+                "Sign.Timetable", "Sign.TimetableRoute"}
     keys = set()
+    timetable_signs = {}
     for actor in scene:
         if isinstance(actor, ue.TextRenderActor):
             value = actor.get_component_by_class(ue.TextRenderComponent).get_editor_property("text")
@@ -131,4 +134,15 @@ def verify(ue, actors):
                 table, key = ue.TextLibrary.string_table_id_and_key_from_text(value)
                 assert str(table) == "Port.Rehearsal" and key in expected, key
                 keys.add(key)
+                if key in {"Sign.Timetable", "Sign.TimetableRoute"}:
+                    timetable_signs.setdefault(key, []).append(actor)
     assert keys == expected
+    board_bottom, board_top = 138, 254
+    for sign_key in ("Sign.Timetable", "Sign.TimetableRoute"):
+        assert len(timetable_signs.get(sign_key, [])) == 1, sign_key
+        sign = timetable_signs[sign_key][0]
+        bounds = sign.get_component_by_class(ue.TextRenderComponent).get_text_local_size()
+        bottom = sign.get_actor_location().z - bounds.z
+        top = sign.get_actor_location().z
+        assert bounds.y <= 155 and bottom >= board_bottom and top <= board_top, (
+            sign_key, bounds.y, bottom, top)
