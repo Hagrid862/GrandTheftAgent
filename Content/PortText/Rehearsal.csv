@@ -38,3 +38,10 @@ Sign.Bakery,BAKERY,PIEKARNIA
 Sign.BakeryCopy,BAKERY · DRILL,PIEKARNIA · ĆWICZENIA
 Sign.Timetable,SCHOOL BUS,AUTOBUS SZKOLNY
 Sign.TimetableRoute,Route 6 · 7:40,Linia 6 · 7:40
+Setup.Unavailable,The scene markers are invalid. Your save is preserved.,Błędne znaczniki sceny. Zapis pozostał bez zmian.
+Setup.Return,[Q] Return to the port,[Q] Wróć do portu
+Goal.ReturnShelter,Take Lena to the sheltered bus stop by the bakery.,Odprowadź Lenę na zadaszony przystanek przy piekarni.
+Goal.DoneShelter,The bus is at the sheltered stop. You can stay and explore.,Autobus podjechał pod zadaszony przystanek. Możesz zostać i zwiedzić oba brzegi.
+Use.Shelter,[E] Guide Lena to the sheltered bus stop,[E] Odprowadź Lenę na zadaszony przystanek
+Stop.Shelter,The bakery awning will keep us dry while we wait.,Pod daszkiem piekarni nie zmokniemy podczas czekania.
+Stop.ShelterTomorrow,I'll bring the bus under it tomorrow.,Jutro podjadę autobusem pod ten daszek.

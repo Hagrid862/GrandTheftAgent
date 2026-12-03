@@ -13,6 +13,7 @@ class ARehearsalCheck : public AActor
     void Tick(float DeltaSeconds) override;
   private:
     int32 Waypoint = 0;
+    int32 ShelterLineIndex = 0;
     float Age = 0;
     TSet<FKey> Held;
     ERehearsalStep CheckpointStep = ERehearsalStep::Flat;
@@ -20,4 +21,5 @@ class ARehearsalCheck : public AActor
     bool bContinueFromCheckpoint = false;
     bool bConfigurationValid = true;
     bool bRecoveryVerified = false;
+    bool bShelterVariantVerified = false;
 };

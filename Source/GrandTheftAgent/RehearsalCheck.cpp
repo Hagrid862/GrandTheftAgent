@@ -54,9 +54,12 @@ void ARehearsalCheck::Tick(float D)
     auto ValidEnd = [&]{
         return Game->Progress.Step == ERehearsalStep::Done && Game->HasBusArrived() && !Game->bSaveWarning &&
                Game->Progress.Choice == ExpectedChoice &&
+               (!FParse::Param(FCommandLine::Get(), TEXT("EwaRemoveBoard")) ||
+                FCString::Strcmp(Game->Objective(), TEXT("Goal.DoneShelter")) == 0) &&
                Game->Maja->IsHidden() == !Mic &&
                (!Game->Board || FVector::Dist2D(Game->Board->GetActorLocation(), Game->Socket) < 70) &&
-               (!FParse::Param(FCommandLine::Get(), TEXT("EwaRemoveBoard")) || Game->bBoardMissing) &&
+               (!FParse::Param(FCommandLine::Get(), TEXT("EwaRemoveBoard")) ||
+                (Game->bBoardMissing && Game->bBoardAttachmentsRemoved && bShelterVariantVerified)) &&
                (!FParse::Param(FCommandLine::Get(), TEXT("EwaMoveAnchors")) || Game->bRelocatedAnchor) &&
                (!FParse::Param(FCommandLine::Get(), TEXT("EwaReplaceBoard")) || Game->bReplacedAnchor);
     };
@@ -105,6 +108,20 @@ void ARehearsalCheck::Tick(float D)
         Finish(true);
         return;
     }
+    if (Game->bBoardMissing && Game->Progress.Step == ERehearsalStep::Return && Game->Scene == ERehearsalScene::None &&
+        !bShelterVariantVerified)
+    {
+        if (FCString::Strcmp(Game->Objective(), TEXT("Goal.ReturnShelter")) != 0 || Game->Board)
+        {
+            Finish(false);
+            return;
+        }
+        if (Game->Prompt() && FCString::Strcmp(Game->Prompt(), TEXT("Use.Shelter")) == 0)
+        {
+            bShelterVariantVerified = true;
+            UE_LOG(LogTemp, Display, TEXT("EWA_TEST SHELTER_VARIANT PASS objective=Goal.ReturnShelter action=Use.Shelter"));
+        }
+    }
     auto Key = [&](FKey Button, bool Down)
     {
         if (Held.Contains(Button) == Down) return;
@@ -115,8 +132,16 @@ void ARehearsalCheck::Tick(float D)
     if (Game->Scene != ERehearsalScene::None)
     {
         if (Game->Line().IsEmpty() || Game->Line().Contains(TEXT("MISSING STRING TABLE"))) { Finish(false); return; }
+        if (Game->bBoardMissing && Game->Scene == ERehearsalScene::Install)
+        {
+            const TCHAR *ExpectedLine = ShelterLineIndex == 0 ? TEXT("Stop.Shelter") : TEXT("Stop.ShelterTomorrow");
+            const auto ExpectedText = ARehearsalGame::Text(ExpectedLine);
+            if (Game->Line() != ExpectedText) { Finish(false); return; }
+        }
         const FKey Button = Game->Choosing() && Mic ? EKeys::F : EKeys::E;
         Key(Button, true); Key(Button, false);
+        if (Game->bBoardMissing && Game->Scene == ERehearsalScene::Install)
+            ++ShelterLineIndex;
         return;
     }
     if (Game->Progress.Step == ERehearsalStep::Done)

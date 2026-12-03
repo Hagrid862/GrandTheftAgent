@@ -6,7 +6,7 @@ void ARehearsalHUD::DrawHUD()
 {
     Super::DrawHUD();
     const auto* Game = GetWorld()->GetAuthGameMode<ARehearsalGame>();
-    if (!Canvas || !Game || !Game->bReady)
+    if (!Canvas || !Game || (!Game->bReady && !Game->bSetupFailed))
         return;
     const float S = FMath::Clamp(Canvas->SizeX / 1280.f, .65f, 1.6f);
     const float X = 24 * S, W = Canvas->SizeX - X * 2;
@@ -14,6 +14,13 @@ void ARehearsalHUD::DrawHUD()
     const FLinearColor Gold(1, .78f, .43f);
     auto Text = [&](const TCHAR* Key) { return ARehearsalGame::Text(Key); };
     DrawRect(Panel, X, X, W, 78 * S);
+    if (Game->bSetupFailed)
+    {
+        DrawText(Text(TEXT("Setup.Unavailable")), FLinearColor::White, X + 14*S, X + 8*S,
+                 GEngine->GetSmallFont(), S);
+        DrawText(Text(TEXT("Setup.Return")), Gold, X + 14*S, X + 42*S, GEngine->GetSmallFont(), S);
+        return;
+    }
     DrawText(Text(Game->Objective()), FLinearColor::White, X + 14*S, X + 10*S, GEngine->GetMediumFont(), S);
     DrawText(Text(TEXT("Controls")), Gold, X + 14*S, X + 44*S, GEngine->GetSmallFont(), S);
     if (Game->bSaveWarning)

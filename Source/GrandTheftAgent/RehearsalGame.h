@@ -35,8 +35,8 @@ class ARehearsalGame : public AGameModeBase
     static const FVector Flat, Bakery, Socket, Timetable, Start;
     FRehearsalProgress Progress;
     ERehearsalScene Scene = ERehearsalScene::None;
-    bool bReady = false, bVoice = true, bSaveWarning = false;
-    bool bBoardMissing = false, bRelocatedAnchor = false, bReplacedAnchor = false;
+    bool bReady = false, bVoice = true, bSaveWarning = false, bSetupFailed = false;
+    bool bBoardMissing = false, bBoardAttachmentsRemoved = false, bRelocatedAnchor = false, bReplacedAnchor = false;
     UPROPERTY() TObjectPtr<APortPerson> Ewa;
     UPROPERTY() TObjectPtr<APortPerson> Maja;
     UPROPERTY() TObjectPtr<APortPerson> Lena;

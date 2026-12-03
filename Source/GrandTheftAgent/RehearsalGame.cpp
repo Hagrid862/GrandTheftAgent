@@ -19,14 +19,16 @@ namespace
 constexpr double Reach = 185;
 const FVector MajaChair(-2750, -611, 101), LenaBakery(2350, -443, 70), LenaStop(-1560, 365, 70);
 constexpr double BusStopX = -1550;
+constexpr double BusShelterY = 486;
 constexpr FPortScriptLine Room[] = {{TEXT("Pawel"), TEXT("Room.Radio")}, {TEXT("Maja"), TEXT("Room.Socks")}};
 constexpr FPortScriptLine Quiet[] = {{TEXT("Ewa"), TEXT("Quiet.Pause")}, {TEXT("Pawel"), TEXT("Quiet.Leave")}};
 constexpr FPortScriptLine Mic[] = {{TEXT("Maja"), TEXT("Mic.Room")}, {TEXT("Pawel"), TEXT("Mic.Heard")}};
 constexpr FPortScriptLine Children[] = {{TEXT("Lena"), TEXT("Bakery.Rain")}, {TEXT("Driver"), TEXT("Bakery.Board")},
                                {TEXT("Lena"), TEXT("Bakery.Carry")}};
 constexpr FPortScriptLine Mount[] = {{TEXT("Lena"), TEXT("Stop.Here")}, {TEXT("Driver"), TEXT("Stop.Tomorrow")}};
+constexpr FPortScriptLine Shelter[] = {{TEXT("Lena"), TEXT("Stop.Shelter")}, {TEXT("Driver"), TEXT("Stop.ShelterTomorrow")}};
 constexpr FPortScriptLine Detour[] = {{TEXT("Timetable"), TEXT("Timetable.Entry")}};
-TConstArrayView<FPortScriptLine> Lines(ERehearsalScene Scene)
+TConstArrayView<FPortScriptLine> Lines(ERehearsalScene Scene, bool bBoardMissing = false)
 {
     switch (Scene)
     {
@@ -34,7 +36,7 @@ TConstArrayView<FPortScriptLine> Lines(ERehearsalScene Scene)
     case ERehearsalScene::Private: return MakeArrayView(Quiet);
     case ERehearsalScene::OnMic: return MakeArrayView(Mic);
     case ERehearsalScene::Children: return MakeArrayView(Children);
-    case ERehearsalScene::Install: return MakeArrayView(Mount);
+    case ERehearsalScene::Install: return bBoardMissing ? MakeArrayView(Shelter) : MakeArrayView(Mount);
     case ERehearsalScene::Timetable: return MakeArrayView(Detour);
     default: return {};
     }
@@ -125,6 +127,7 @@ void ARehearsalGame::Tick(float D)
                         "Fix the level tags. The save and all actors were left unchanged."),
                    Curtains.Num(), Boards.Num(), Buses.Num(), int32(Progress.Step), int32(Progress.Choice));
             bProtectSave = bSaveWarning = true;
+            bSetupFailed = true;
             SetActorTickEnabled(false);
             return;
         }
@@ -133,14 +136,25 @@ void ARehearsalGame::Tick(float D)
             UE_LOG(LogTemp, Error, TEXT("REHEARSAL required actor missing. step=%d choice=%d. Save retained."),
                    int32(Progress.Step), int32(Progress.Choice));
             bProtectSave = bSaveWarning = true;
+            bSetupFailed = true;
             SetActorTickEnabled(false);
             return;
         }
 #if !UE_BUILD_SHIPPING
         if (bRemoveBoard && Boards.Num() == 1)
         {
-            Boards[0]->Destroy();
-            Boards.Reset();
+            TArray<AActor *> AttachedActors;
+            Boards[0]->GetAttachedActors(AttachedActors);
+            int32 DestroyedAttachments = 0;
+            for (AActor *Attached : AttachedActors)
+                DestroyedAttachments += Attached->Destroy() ? 1 : 0;
+            const bool bBoardRemoved = Boards[0]->Destroy();
+            bBoardAttachmentsRemoved = AttachedActors.Num() == 3 && DestroyedAttachments == AttachedActors.Num() &&
+                                       bBoardRemoved;
+            if (bBoardRemoved)
+                Boards.Reset();
+            UE_LOG(LogTemp, Display, TEXT("EWA_TEST BOARD_REMOVAL children=%d complete=%d"), AttachedActors.Num(),
+                   bBoardAttachmentsRemoved);
         }
         if (bMoveAnchors)
         {
@@ -209,6 +223,8 @@ void ARehearsalGame::Tick(float D)
     {
         FVector P = Bus->GetActorLocation();
         P.X = FMath::Min(BusStopX, P.X + 550 * D);
+        if (bBoardMissing)
+            P.Y = FMath::FInterpConstantTo(P.Y, BusShelterY, D, 550);
         Bus->SetActorLocation(P);
     }
 }
@@ -229,7 +245,8 @@ bool ARehearsalGame::Near(FVector P) const
 }
 bool ARehearsalGame::HasBusArrived() const
 {
-    return Bus && FMath::IsNearlyEqual(Bus->GetActorLocation().X, BusStopX, 1.);
+    return Bus && FMath::IsNearlyEqual(Bus->GetActorLocation().X, BusStopX, 1.) &&
+           (!bBoardMissing || FMath::IsNearlyEqual(Bus->GetActorLocation().Y, BusShelterY, 1.));
 }
 bool ARehearsalGame::Choosing() const
 {
@@ -250,7 +267,8 @@ const TCHAR *ARehearsalGame::Objective() const
     {
     case ERehearsalStep::Flat: return TEXT("Goal.Flat");
     case ERehearsalStep::Bakery: return TEXT("Goal.Bakery");
-    case ERehearsalStep::Return: return TEXT("Goal.Return");
+    case ERehearsalStep::Return: return bBoardMissing ? TEXT("Goal.ReturnShelter") : TEXT("Goal.Return");
+    case ERehearsalStep::Done: return bBoardMissing ? TEXT("Goal.DoneShelter") : TEXT("Goal.Done");
     default: return TEXT("Goal.Done");
     }
 }
@@ -262,7 +280,7 @@ const TCHAR *ARehearsalGame::Prompt() const
         {
         case ERehearsalStep::Flat: return TEXT("Use.Curtain");
         case ERehearsalStep::Bakery: return TEXT("Use.Children");
-        case ERehearsalStep::Return: return TEXT("Use.Board");
+        case ERehearsalStep::Return: return bBoardMissing ? TEXT("Use.Shelter") : TEXT("Use.Board");
         default: break;
         }
     }
@@ -274,13 +292,13 @@ FString ARehearsalGame::Line() const
         return Text(TEXT("Replay.Question"));
     if (Scene == ERehearsalScene::None)
         return {};
-    return Text(Lines(Scene)[Page].Key);
+    return Text(Lines(Scene, bBoardMissing)[Page].Key);
 }
 FString ARehearsalGame::Speaker() const
 {
     if (Scene == ERehearsalScene::Replay || Scene == ERehearsalScene::None)
         return {};
-    return Text(*(TEXT("Who.") + FString(Lines(Scene)[Page].Who)));
+    return Text(*(TEXT("Who.") + FString(Lines(Scene, bBoardMissing)[Page].Who)));
 }
 void ARehearsalGame::Speak()
 {
@@ -316,7 +334,9 @@ void ARehearsalGame::Arrange(bool bResuming)
     if (Board)
         Board->SetActorLocation(Step == ERehearsalStep::Done ? FVector(Socket.X, Socket.Y, 115) : BoardAtBakery);
     if (Step != ERehearsalStep::Done || bResuming)
-        Bus->SetActorLocation(bResuming && Step == ERehearsalStep::Done ? FVector(BusStopX, ParkedBus.Y, ParkedBus.Z) : ParkedBus);
+        Bus->SetActorLocation(bResuming && Step == ERehearsalStep::Done
+                                  ? FVector(BusStopX, bBoardMissing ? BusShelterY : ParkedBus.Y, ParkedBus.Z)
+                                  : ParkedBus);
     if (bResuming)
     {
         const FVector Position = Step == ERehearsalStep::Return ? Bakery + FVector(0, 150, 0) :
@@ -422,7 +442,7 @@ void ARehearsalGame::Replay()
 }
 void ARehearsalGame::SwitchEpisode()
 {
-    if (bReady && Scene == ERehearsalScene::None)
+    if (bSetupFailed || (bReady && Scene == ERehearsalScene::None))
         UGameplayStatics::OpenLevel(this, TEXT("/Game/Port/L_Quayside"));
 }
 void ARehearsalGame::Language()
