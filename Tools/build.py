@@ -8,6 +8,7 @@ import hashlib
 import json
 import os
 import plistlib
+from port_package_log import MissingContent, check_content
 import shutil
 from pathlib import Path
 import signal
@@ -75,7 +76,10 @@ def stage(name, command, folder, env, timeout, marker=None):
         except BaseException:
             stop(process)
             raise
-    if code or (marker and marker not in log.read_text(errors="replace")):
+    output = log.read_text(errors="replace") if marker or Path(command[0]).name == "GrandTheftAgent" else ""
+    if Path(command[0]).name == "GrandTheftAgent":
+        check_content(log, output)
+    if code or (marker and marker not in output):
         raise RuntimeError(f"{name} failed ({code}). See {log}")
     return log
 
@@ -86,6 +90,15 @@ def check_package(executable, folder, env, drive_test):
           "Bringing World /Game/Port/L_Quayside.L_Quayside up for play")
     if not drive_test:
         return
+    missing = "/Game/Port/L_GroblaObjectives_Missing"
+    try:
+        stage("missing-district", common + [f"-ExecCmds=open {missing},quit"], folder, env, 60,
+              "Bringing World /Game/Port/L_Quayside.L_Quayside up for play")
+    except MissingContent as error:
+        if error.asset != missing:
+            raise
+    else:
+        raise RuntimeError("The package check accepted an absent district")
     info = plistlib.loads((executable.parents[1] / "Info.plist").read_bytes())
     # The sandboxed .app can write screenshots in its own container.
     cache = Path.home() / "Library/Containers" / info["CFBundleIdentifier"] / "Data/Library/Caches"
