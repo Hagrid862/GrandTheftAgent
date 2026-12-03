@@ -118,10 +118,12 @@ void APortDriveCheck::TickDistrict(APlayerController *PC, APortGame *Game)
                                                    {7070, 760},    {5850, 1770},  {5270, 2120},  {1410, 2070},
                                                    {1700, 5000},   {1700, 9100},  {2050, 9650},  {11000, 9650},
                                                    {11900, 9220},  {11900, 6500}, {11900, 3150}};
-    static const TArray<FVector2D> VanLoopRoute{{11900, 390},  {11780, 390},  {10400, 930},  {8840, 780},
-                                                {7070, 760},   {5850, 1770},  {5270, 2120},  {1410, 2070},
-                                                {1700, 5000},  {1700, 9100},  {2050, 9650},  {11000, 9650},
-                                                {11900, 9220}, {11900, 6500}, {11900, 3150}};
+    // Follow the painted bend around Korda's parked sedan, then pass between the gate posts.
+    static const TArray<FVector2D> VanLoopRoute{{11900, 2860}, {13020, 1450}, {12950, 230}, {12400, 0},
+                                                {11100, 0}, {10400, 740}, {8840, 780}, {7070, 760},
+                                                {5850, 1770}, {5270, 2120}, {1410, 2070}, {1700, 5000},
+                                                {1700, 9100}, {2050, 9650}, {11000, 9650}, {11900, 9220},
+                                                {11900, 6500}, {11900, 3150}};
     static const TArray<FVector> WalkToVan{{11900, 390, 0}, {10400, 930, 0}, {10300, 200, 0}, {10300, -2120, 0}};
     static const TArray<FVector> WalkWindowToPort{{11900, 9700, 0}, Port};
     static const TArray<FVector> WalkGroblaToPort{{11900, 9220, 0}};
