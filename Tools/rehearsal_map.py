@@ -125,6 +125,15 @@ def verify(ue, actors):
     for tag in MOVING:
         matches = [actor for actor in scene if actor.actor_has_tag(tag)]
         assert len(matches) == 1 and matches[0].root_component.mobility == ue.ComponentMobility.MOVABLE, tag
+        if tag == "EwaBoard":
+            parts = matches[0].get_attached_actors()
+            numbers = [part.get_component_by_class(ue.TextRenderComponent).get_editor_property("text")
+                       for part in parts if isinstance(part, ue.TextRenderActor)]
+            assert (len(parts) == 3 and len(numbers) == 2 and
+                    all(ue.TextLibrary.text_is_culture_invariant(number) and str(number) == "6"
+                        for number in numbers) and
+                    sum(isinstance(part, ue.StaticMeshActor) for part in parts) == 1), (
+                "EwaBoard must identify the route 6 placard with its two numbers and handle")
     expected = {"Sign.Copy", "Sign.OldBank", "Sign.Flat", "Sign.Bakery", "Sign.BakeryCopy",
                 "Sign.Timetable", "Sign.TimetableRoute"}
     keys = set()
