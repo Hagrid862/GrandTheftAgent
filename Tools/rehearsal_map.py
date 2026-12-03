@@ -1,4 +1,6 @@
 """Generate the two streets in Ewa's opening using Waterline's meshes and materials."""
+import csv
+from pathlib import Path
 
 MOVING = ("EwaCurtain", "EwaBoard", "EwaBus")
 
@@ -91,8 +93,8 @@ def build(ue, actors, world, mesh, word, point):
     # The old timetable stands away from the children's shelter.
     mesh("Old stop post", 1300, 775, 0, 22, 22, 250, "steel", True)
     mesh("Timetable case", 1300, 775, 138, 155, 20, 116, "navy")
-    sign("Timetable", 1300, 761, 230, 27, -90)
-    sign("TimetableRoute", 1300, 761, 190, 16, -90)
+    sign("Timetable", 1300, 761, 208, 17, -90)
+    sign("TimetableRoute", 1300, 761, 163, 16, -90)
     mesh("Stop socket", -1650, 390, 1, 42, 42, 17, "steel")
     board = movable(mesh("Route six placard", 2530, -378, 115, 64, 6, 55, "yellow"), "EwaBoard")
     for dy, yaw in ((5, 90), (-5, -90)):
@@ -138,11 +140,20 @@ def verify(ue, actors):
                     timetable_signs.setdefault(key, []).append(actor)
     assert keys == expected
     board_bottom, board_top = 138, 254
+    content = Path(ue.Paths.convert_relative_path_to_full(ue.Paths.project_content_dir()))
+    with (content / "PortText/Rehearsal.csv").open(encoding="utf-8-sig", newline="") as stream:
+        rows = {row["Key"]: row for row in csv.DictReader(stream)}
     for sign_key in ("Sign.Timetable", "Sign.TimetableRoute"):
         assert len(timetable_signs.get(sign_key, [])) == 1, sign_key
         sign = timetable_signs[sign_key][0]
-        bounds = sign.get_component_by_class(ue.TextRenderComponent).get_text_local_size()
-        bottom = sign.get_actor_location().z - bounds.z
-        top = sign.get_actor_location().z
-        assert bounds.y <= 155 and bottom >= board_bottom and top <= board_top, (
-            sign_key, bounds.y, bottom, top)
+        component = sign.get_component_by_class(ue.TextRenderComponent)
+        probe = ue.new_object(ue.TextRenderComponent)
+        probe.set_font(component.get_editor_property("font"))
+        probe.set_world_size(component.get_editor_property("world_size"))
+        bottom = sign.get_actor_location().z
+        for language in ("SourceString", "pl"):
+            probe.set_text(ue.TextLibrary.make_invariant_text(rows[sign_key][language]))
+            bounds = probe.get_text_local_size()
+            top = bottom + bounds.z
+            assert 0 < bounds.y <= 155 and board_bottom <= bottom < top <= board_top, (
+                sign_key, language, bounds.y, bottom, top)
