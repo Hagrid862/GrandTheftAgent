@@ -52,23 +52,47 @@ def stop(process):
     signal_group(signal.SIGKILL)
     process.wait(timeout=5)
 
-def stage(name, command, folder, env, timeout, marker=None):
+def stage(name, command, folder, env, timeout, marker=None, expected_missing=None):
     print(name, flush=True)
     log = folder / (name + ".log")
-    with log.open("wb") as stream:
-        process = subprocess.Popen(command, cwd=ROOT, env=env, stdout=stream, stderr=subprocess.STDOUT,
-                                   start_new_session=True)
-        try:
-            code = process.wait(timeout=timeout)
-        except BaseException:
-            stop(process)
-            raise
-    output = log.read_text(errors="replace") if marker or Path(command[0]).name == "GrandTheftAgent" else ""
-    if Path(command[0]).name == "GrandTheftAgent":
-        check_content(log, output)
-    if code or (marker and marker not in output):
-        raise RuntimeError(f"{name} failed ({code}). See {log}")
-    return log
+    started = time.monotonic()
+    report = {"status": "failed", "timeout_seconds": timeout}
+    try:
+        with log.open("wb") as stream:
+            process = subprocess.Popen(command, cwd=ROOT, env=env, stdout=stream, stderr=subprocess.STDOUT,
+                                       start_new_session=True)
+            try:
+                code = process.wait(timeout=timeout)
+            except BaseException:
+                stop(process)
+                raise
+        report["exit_code"] = code
+        packaged_game = Path(command[0]).name == "GrandTheftAgent"
+        output = log.read_text(errors="replace") if marker or packaged_game else ""
+        if packaged_game:
+            try:
+                check_content(log, output)
+            except MissingContent as error:
+                if error.asset != expected_missing:
+                    raise
+                report["rejected_asset"] = error.asset
+            else:
+                if expected_missing:
+                    raise RuntimeError(f"{name} accepted missing asset {expected_missing}. See {log}")
+        if code or (marker and marker not in output):
+            raise RuntimeError(f"{name} failed ({code}). See {log}")
+        report["status"] = "passed"
+        return log
+    except KeyboardInterrupt:
+        report["status"] = "interrupted"
+        raise
+    except subprocess.TimeoutExpired:
+        report["status"] = "timed-out"
+        raise
+    finally:
+        report["seconds"] = round(time.monotonic() - started, 3)
+        (folder / (name + ".stage.json")).write_text(json.dumps(report) + "\n")
+
 
 def check_package(executable, folder, env, drive_test):
     common = [executable, "-RenderOffScreen", "-windowed", "-ResX=1280", "-ResY=800",
@@ -78,14 +102,8 @@ def check_package(executable, folder, env, drive_test):
     if not drive_test:
         return
     missing = "/Game/Port/L_GroblaObjectives_Missing"
-    try:
-        stage("missing-district", common + [f"-ExecCmds=open {missing},quit"], folder, env, 60,
-              "Bringing World /Game/Port/L_Quayside.L_Quayside up for play")
-    except MissingContent as error:
-        if error.asset != missing:
-            raise
-    else:
-        raise RuntimeError("The package check accepted an absent district")
+    stage("missing-district", common + [f"-ExecCmds=open {missing},quit"], folder, env, 60,
+          "Bringing World /Game/Port/L_Quayside.L_Quayside up for play", expected_missing=missing)
     info = plistlib.loads((executable.parents[1] / "Info.plist").read_bytes())
     # The sandboxed .app can write screenshots in its own container.
     cache = Path.home() / "Library/Containers" / info["CFBundleIdentifier"] / "Data/Library/Caches"
@@ -213,6 +231,12 @@ def main():
     version = json.loads((ENGINE / "Build/Build.version").read_text())
     record = dict(revision=git("rev-parse","HEAD"), changes=git("status","--short"), engine=version,
                   platform="Mac", configuration="Development", status="running")
+    record["arguments"] = sys.argv[1:]
+    record["skipped"] = {name: "option not selected" for name, enabled in (
+        ("Waterline gameplay", args.drive_test), ("Ewa gameplay", args.ewa_test),
+        ("bridge performance", args.profile), ("district performance", args.district_profile)) if not enabled}
+    if args.prepare:
+        record["skipped"]["game package"] = "editor preparation only"
     manifest = folder / "result.json"
     manifest.write_text(json.dumps(record, indent=2))
     editor = ENGINE / "Binaries/Mac/UnrealEditor-Cmd"
