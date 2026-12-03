@@ -42,15 +42,15 @@ def make_grobla_objectives(marker_blueprint):
     generated_class = marker_blueprint.generated_class()
     assert generated_class, MISSION_MARKER_BLUEPRINT
     objectives = (
-        ("Grobla.Window", "Grobla.Window", 11200, 10210),
-        ("Grobla.Door", "Grobla.Door", 4100, 14590),
+        ("Appeals window marker", "Grobla.Window", 11200, 10210),
+        ("Basia doorstep marker", "Grobla.Door", 4100, 14590),
     )
     instance_ids = set()
     for label, objective_id, x, y in objectives:
         marker = actors.spawn_actor_from_class(generated_class, point(x, y, 190), ue.Rotator())
         assert marker, label
         marker.set_actor_label(label)
-        marker.set_editor_property("instance_id", ue.Name(label))
+        marker.set_editor_property("instance_id", ue.Name(objective_id))
         marker.set_actor_scale3d(ue.Vector(.18, .18, .65))
         instance_ids.add(str(marker.get_editor_property("instance_id")))
     assert instance_ids == {"Grobla.Window", "Grobla.Door"}
@@ -399,18 +399,52 @@ def make_port():
         comp.set_intensity(intensity)
         comp.set_cast_shadows(shadow)
 
+def mission_sites():
+    base = ue.PortMissionInstance
+    by_id = {}
+    for actor in actors.get_all_level_actors():
+        if not isinstance(actor, base):
+            continue
+        key = str(actor.get_editor_property("instance_id")).casefold()
+        if not key or key == "none":
+            raise ValueError(f"Unassigned mission ID: {actor.get_path_name()}")
+        if key in by_id:
+            raise ValueError(f"Duplicate mission ID {key}: {by_id[key].get_path_name()}, {actor.get_path_name()}")
+        by_id[key] = actor
+    assert set(by_id) == {"grobla.window", "grobla.door"}, sorted(by_id)
+    return by_id
+
+
+def verify_mission_sites():
+    sites = mission_sites()
+    assert len({a.get_class().get_path_name() for a in sites.values()}) == 1
+    # Two packages can each contribute an actor carrying the same ID.
+    # Place the conflicting instance in the persistent level for this check only.
+    window = sites["grobla.window"]
+    duplicate = actors.spawn_actor_from_class(window.get_class(), ue.Vector(0, 0, 100), ue.Rotator())
+    assert duplicate
+    duplicate.set_editor_property("instance_id", window.get_editor_property("instance_id"))
+    try:
+        try:
+            mission_sites()
+        except ValueError as exc:
+            if not str(exc).startswith("Duplicate mission ID grobla.window:"):
+                raise
+            ue.log("PORT_DUPLICATE_ID_REJECTED " + str(exc))
+        else:
+            raise AssertionError("Duplicating an active mission ID passed verification")
+    finally:
+        assert actors.destroy_actor(duplicate)
+    assert mission_sites().keys() == sites.keys()
+
+
 def verify():
     filename = ue.Paths.project_content_dir() + "Port/L_Quayside.umap"
     world = ue.EditorLoadingAndSavingUtils.load_map(filename)
     assert world, filename
     levels = {lvl.get_outermost().get_name() for lvl in ue.EditorLevelUtils.get_levels(world)}
     assert levels == {MAP, ROOT + "/L_Grobla", ROOT + "/L_GroblaObjectives"}, levels
-    mission_markers = [a for a in actors.get_all_level_actors()
-                       if a.get_class().get_path_name().endswith("BP_GroblaMissionMarker_C")]
-    assert len(mission_markers) == 2, [a.get_actor_label() for a in mission_markers]
-    mission_ids = {str(a.get_editor_property("instance_id")) for a in mission_markers}
-    assert mission_ids == {"Grobla.Window", "Grobla.Door"}, mission_ids
-    assert len({a.get_class().get_path_name() for a in mission_markers}) == 1
+    verify_mission_sites()
     labels = [a.get_actor_label() for a in actors.get_all_level_actors()]
     for label in ("Ferry gate lintel", "Warehouse 03", "Warsztat Lis shutter", "Radio Rysa outside broadcast van",
                   "MOST SOLNY", "MOST WAGI", "Basia door B14", "Grobla appeals office"):

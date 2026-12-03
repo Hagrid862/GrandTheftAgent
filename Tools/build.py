@@ -216,7 +216,13 @@ def main():
                           "-unattended", "-nosound", "-stdout", "-FullStdOutLogOutput"],
                           folder, env, 600, "DISTRICT_PROFILE PASS")
         record["status"] = "passed"
-    except (OSError, ValueError, RuntimeError, subprocess.SubprocessError, KeyboardInterrupt) as exc:
+    except KeyboardInterrupt:
+        record.update(status="interrupted", error="Build interrupted")
+        return 130
+    except subprocess.TimeoutExpired as exc:
+        record.update(status="timed-out", error=str(exc))
+        return 1
+    except (OSError, ValueError, RuntimeError, subprocess.SubprocessError) as exc:
         record.update(status="failed", error=str(exc))
         return 1
     finally:
@@ -225,4 +231,8 @@ def main():
     return 0
 
 if __name__ == "__main__":
+    def interrupt_build(_signal, _frame):
+        raise KeyboardInterrupt
+
+    signal.signal(signal.SIGTERM, interrupt_build)
     sys.exit(main())
