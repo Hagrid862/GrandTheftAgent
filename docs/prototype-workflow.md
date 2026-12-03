@@ -22,7 +22,7 @@ The quay marker is an original fixture made for this repository. Tools/import_tr
 
     python Tools/import_trial/make_marker.py /absolute/path/to/fixture
 
-The arm64 macOS wheel SHA-256 is 75f306ce22e7f020021bee53810343bd21d8fbd8e48c060bcbf3b7dfb61caac5. The scene uses metres, Z up, a mesh-only FBX and unit conversion. Set PORT_IMPORT_TRIAL to the fixture directory. Run Tools/import_trial/check_import.py using UnrealEditor-Cmd -run=pythonscript on the disposable project. Set PORT_IMPORT_REOPEN=1 for a second invocation. The test reimports into the same mesh, saves /Game/ImportTrial/L_Marker and reopens it. This map belongs to the trial checkout. Only /Game/Port/L_Quayside is on the game's cook list.
+The arm64 macOS wheel SHA-256 is 75f306ce22e7f020021bee53810343bd21d8fbd8e48c060bcbf3b7dfb61caac5. The scene uses metres, Z up, a mesh-only FBX and unit conversion. Set PORT_IMPORT_TRIAL to the fixture directory. Run Tools/import_trial/check_import.py using UnrealEditor-Cmd -run=pythonscript on the disposable project. Set PORT_IMPORT_REOPEN=1 for a second invocation. The test reimports into the same mesh, saves /Game/ImportTrial/L_Marker and reopens it. This map belongs to the trial checkout. `Config/DefaultGame.ini` lists `/Game/Port/L_Quayside` and `/Game/Port/L_Rehearsal` in `MapsToCook` and always cooks `/Game/Port` through `DirectoriesToAlwaysCook`. The trial map is outside that cook directory.
 
 For future imported assets, record the author or generator, source revision, original file, license or permission, export settings, and destination package alongside the asset. Retain the source used for reimport.
 
