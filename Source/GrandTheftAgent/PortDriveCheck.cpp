@@ -161,6 +161,10 @@ void APortDriveCheck::ReportBridge()
 void APortDriveCheck::Tick(float D)
 {
     Super::Tick(D);
+#if !UE_BUILD_SHIPPING
+    if (DistrictMedia.Enabled && !CheckDistrictMediaStartup(FPlatformTime::Seconds()))
+        return;
+#endif
     Age += D;
     ++Frames;
     auto *G = GetWorld()->GetAuthGameMode<APortGame>();

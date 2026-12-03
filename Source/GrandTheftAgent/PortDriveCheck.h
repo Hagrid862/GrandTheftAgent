@@ -113,6 +113,37 @@ class APortDriveCheck : public AActor
         int32 FirstObjects[2]{};
         double FirstMiB[2]{};
     } District;
+#if !UE_BUILD_SHIPPING
+    struct FDistrictMediaOutput
+    {
+        FString Path, Window;
+        double Deadline = 0;
+        bool bAudio = false;
+    };
+    struct FDistrictMediaWindow
+    {
+        FString Name;
+        bool bStarted = false, bStopped = false, bAudioReady = false, bReady = false, bSawTransition = false;
+        int32 FramesRequested = 0, FramesReady = 0;
+    };
+    struct
+    {
+        bool Requested = false, Enabled = false, StartupLogged = false, RecordingAudio = false;
+        bool AudioWritePending = false;
+        bool WarmupFinished = false;
+        int32 ActiveWindow = INDEX_NONE, FrameIndex = 0;
+        double StartupDeadline = 0, WindowStart = 0, LastFrame = 0, WarmupDeadline = 0, NextOutputCheck = 0;
+        FString RunId, ScreenDirectory, AudioName;
+        FVector LastPosition = FVector::ZeroVector;
+        FDistrictMediaWindow Drive, WalkReturn;
+        TArray<FDistrictMediaOutput> PendingOutputs;
+    } DistrictMedia;
+    void StartDistrictMediaWindow(int32 Window, const FVector &Position, double Now);
+    void StopDistrictMediaWindow(const FVector &Position, double Now);
+    bool CheckDistrictMediaStartup(double Now);
+    void TickDistrictMedia(const FVector &Position, bool Driving, double Now);
+    void FailDistrictMedia(const TCHAR *Reason);
+#endif
     void DistrictStateChanged(UWorld *World, const ULevelStreaming *Stream, ULevel *LoadedLevel,
                               ELevelStreamingState Before, ELevelStreamingState After);
     void TickDistrict(APlayerController *PC, APortGame *Game);
