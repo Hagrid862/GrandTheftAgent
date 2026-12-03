@@ -1,7 +1,6 @@
 #!/usr/bin/env python3
 """Build a fresh macOS package and exercise the default map in the packaged process."""
 import argparse
-import csv
 import datetime
 import fcntl
 import hashlib
@@ -16,6 +15,7 @@ import subprocess
 import sys
 import tempfile
 import time
+from port_data import validate_root
 
 ROOT = Path(__file__).resolve().parents[1]
 PROJECT = ROOT / "GrandTheftAgent.uproject"
@@ -26,21 +26,7 @@ def git(*args):
     return subprocess.check_output(["git", "-C", ROOT, *args], text=True).strip()
 
 def check_text_tables():
-    for name in ("Dialog", "UI", "Signs", "Rehearsal"):
-        path = ROOT / "Content/PortText" / f"{name}.csv"
-        with path.open(encoding="utf-8-sig", newline="") as stream:
-            rows = csv.DictReader(stream)
-            if rows.fieldnames != ["Key", "SourceString", "pl"]:
-                raise ValueError(f"{path}: expected Key,SourceString,pl")
-            keys = set()
-            for row in rows:
-                if None in row or not all((value or "").strip() for value in row.values()):
-                    raise ValueError(f"{path}:{rows.line_num}: missing text or extra column")
-                if row["Key"] in keys:
-                    raise ValueError(f"{path}:{rows.line_num}: duplicate key {row['Key']}")
-                keys.add(row["Key"])
-            if not keys:
-                raise ValueError(f"{path}: empty table")
+    validate_root(ROOT)
 
 def stop(process):
     # A launcher can exit before a child that ignores TERM. Signal the whole
