@@ -12,11 +12,39 @@ import sys
 import tempfile
 import time
 import uuid
+import wave
 
 TOOLS = Path(__file__).resolve().parent
 ROOT = TOOLS.parent
 sys.path.insert(0, str(TOOLS))
 import build
+
+WAV_DURATION_TOLERANCE_SECONDS = 0.25
+
+
+def wav_properties(path):
+    with wave.open(str(path), "rb") as reader:
+        channels = reader.getnchannels()
+        sample_rate = reader.getframerate()
+        sample_width = reader.getsampwidth()
+        frames = reader.getnframes()
+        compression = reader.getcomptype()
+        nonzero = False
+        sample_data_bytes = 0
+        while True:
+            samples = reader.readframes(262144)
+            if not samples:
+                break
+            sample_data_bytes += len(samples)
+            nonzero |= any(samples)
+    expected_data_bytes = frames * channels * sample_width
+    if (compression != "NONE" or channels != 2 or frames <= 0 or sample_rate <= 0 or sample_width <= 0 or
+            sample_data_bytes != expected_data_bytes):
+        raise ValueError(f"Expected nonempty stereo PCM WAV: {path}")
+    duration = frames / sample_rate
+    return {"channels": channels, "sample_rate": sample_rate, "sample_width_bytes": sample_width,
+            "sample_frames": frames, "sample_data_bytes": sample_data_bytes,
+            "duration_seconds": duration, "nonzero_samples": nonzero}
 
 def sha256_file(path):
     digest = hashlib.sha256()
@@ -68,7 +96,16 @@ def media_evidence(log, capture, run_folder, container_data, launch_time_ns):
     text = log.read_text(errors="replace") if log.is_file() else ""
     run_ids = re.findall(r"DISTRICT_MEDIA (?:STARTUP|COMPLETE) run=([0-9A-Fa-f]{32})", text)
     run_id = run_ids[-1] if run_ids else ""
-    evidence = {"run_id": run_id, "artifacts": [], "errors": []}
+    evidence = {"run_id": run_id, "artifacts": [], "errors": [], "selected_audio_devices": []}
+    evidence["selected_audio_devices"] = list(dict.fromkeys(
+        re.findall(r"Using Audio Hardware Device (.+)$", text, re.MULTILINE)))
+    offline_lines = [line for line in text.splitlines() if re.search(
+        r"NonRealtimeAudioRenderer|-NonRealtimeAudio\b|-DeterministicAudio\b|"
+        r"\b(?:non.?realtime|deterministic)\s+audio\s+(?:device|renderer|render mode)\b|"
+        r"\baudio\s+(?:device|renderer|render mode)\b.{0,50}\b(?:non.?realtime|deterministic)\b",
+        line, re.IGNORECASE)]
+    if offline_lines:
+        evidence["errors"].append("Offline audio mode reported: " + " | ".join(offline_lines))
     if not run_id:
         evidence["errors"].append("No DISTRICT_MEDIA run ID was logged")
         return evidence
@@ -82,6 +119,9 @@ def media_evidence(log, capture, run_folder, container_data, launch_time_ns):
     audio_dirs = re.findall(r"DISTRICT_MEDIA STARTUP .* audio_dir=(.*)$", text, re.MULTILINE)
     stops = re.findall(r"DISTRICT_MEDIA AUDIO_STOP run=([0-9A-Fa-f]{32}) window=(drive|walk_return) .* file=(.*)$",
                        text, re.MULTILINE)
+    elapsed = {window: float(seconds) for logged_run, window, seconds in re.findall(
+        r"DISTRICT_MEDIA WINDOW_STOP run=([0-9A-Fa-f]{32}) window=(drive|walk_return) elapsed_s=([0-9.]+)", text)
+        if logged_run == run_id}
     expected_names = {"drive": f"PortDistrictMedia_{run_id}_cycle0_drive.wav",
                       "walk_return": f"PortDistrictMedia_{run_id}_cycle0_walk_return.wav"}
     if audio_dirs:
@@ -109,9 +149,28 @@ def media_evidence(log, capture, run_folder, container_data, launch_time_ns):
                 audio_output.mkdir(parents=True, exist_ok=True)
                 target = audio_output / expected_names[window]
                 target.write_bytes(source.read_bytes())
+                try:
+                    wav = wav_properties(target)
+                    game_elapsed = elapsed.get(window)
+                    if game_elapsed is None:
+                        evidence["errors"].append(f"Game did not log elapsed time for {window}")
+                    else:
+                        difference = abs(wav["duration_seconds"] - game_elapsed)
+                        wav["game_elapsed_seconds"] = game_elapsed
+                        wav["duration_error_seconds"] = difference
+                        if difference > WAV_DURATION_TOLERANCE_SECONDS:
+                            evidence["errors"].append(
+                                f"{window} WAV duration differs from game time by {difference:.3f}s "
+                                f"(limit {WAV_DURATION_TOLERANCE_SECONDS:.2f}s)")
+                    if not wav["nonzero_samples"]:
+                        evidence["errors"].append(f"{window} WAV contains only zero-valued PCM samples")
+                except (OSError, EOFError, wave.Error, ValueError) as exc:
+                    wav = {"verification_error": str(exc)}
+                    evidence["errors"].append(f"Invalid {window} WAV: {exc}")
                 evidence["artifacts"].append({"kind": "master-wav", "window": window,
                                               "path": str(target.relative_to(run_folder)),
-                                              "bytes": target.stat().st_size, "sha256": sha256_file(target)})
+                                              "bytes": target.stat().st_size, "sha256": sha256_file(target),
+                                              **wav})
             if set(found) != {"drive", "walk_return"}:
                 evidence["errors"].append("Expected one current-run master WAV for each window")
     else:
@@ -142,15 +201,17 @@ def media_evidence(log, capture, run_folder, container_data, launch_time_ns):
 
 def run_media(executable, run_folder, env, cache, container_data):
     cache.mkdir(parents=True, exist_ok=True)
-    report = {"status": "running", "timeout_seconds": 300}
+    report = {"status": "running", "timeout_seconds": 300, "audio_render_mode": "realtime system default",
+              "app_volume_override": "au.DisableAppVolume=1 (process only)",
+              "wav_duration_tolerance_seconds": WAV_DURATION_TOLERANCE_SECONDS}
     with tempfile.TemporaryDirectory(prefix="DistrictMediaQA-", dir=cache) as temp:
         capture = Path(temp)
         settings = isolated_settings(capture)
         screens = capture / "screens"
         screens.mkdir()
-        command = [executable, "-PortDistrictProfile", "-PortDistrictMedia", "-LLM", "-NonRealtimeAudio",
+        command = [executable, "-PortDistrictProfile", "-PortDistrictMedia", "-LLM",
                    "-RenderOffScreen", "-NoVSync", "-windowed", "-ResX=1280", "-ResY=800",
-                   "-ExecCmds=au.NeverMuteNonRealtimeAudioDevices 1,t.MaxFPS 0", "-unattended", "-stdout",
+                   "-ExecCmds=au.DisableAppVolume 1,t.MaxFPS 0", "-unattended", "-stdout",
                    "-FullStdOutLogOutput", *settings, f'-PortScreens="{screens}"']
         launch_time_ns = time.time_ns()
         log = run_folder / "district-media.log"
