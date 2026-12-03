@@ -153,6 +153,8 @@ Iga odwiedza trzy stoliki. Opiekunka nocna może dyżurować, lecz nie dopłaci 
 
 Czwarta czterdzieści. Wera czeka w dawnym szybie windy towarowej. Z powodu cofki górna nitka toru stoi. Gracz wybiera drogę na posiedzenie. Furgon mieści pudło dowodów i jednego świadka. Leona łatwiej zabrać z Targu, Alę z portu. Drugi świadek łączy się z ustalonego punktu. Jeśli gracz wróci po rozmówcę po drodze, komisja czeka przy następnym przystanku fabuły.
 
+Przy dolnej stacji zapala się ostatnia niebieska kreska na słupie. Głos z megafonu prosi kierowców o zjazd z dolnej jezdni. W bocznym lustrze Iga widzi, że pusta dotąd ulica odbija reklamy aż po krawężnik. Leon, jeśli jedzie z nią, poznaje dawną pętlę po łuku szyn pod wodą. Ala pamięta suchą bramę kasową. Każde z nich podaje nazwę zanim gracz dojedzie do skrętu. Można zostawić auto na wyższej rampie i zanieść pudło do windy pieszo albo objechać zalany odcinek serpentyną. W pierwszym wariancie pasażer osłania zeznania własnym płaszczem. W drugim gracz słyszy przez radio, jak Basia przed komisją sama tłumaczy pomyłkę czytnika. Po obu drogach gracz wnosi ten sam komplet dowodów. Woda podnosi się w tej jednej scenie po przekroczeniu znaku na słupie.
+
 Przed wejściem Iga wybiera, który dokument położy na wierzchu. Kwit G-014 kieruje pierwsze pytanie do Basi. Koperta z podpisem Igi otwiera od ojca. Nagranie Ali otwiera od wypłat. Jeśli oryginał przejął Korda, komisja przyjmie kalkę i ustne zeznanie Ali. Jeśli oryginał jest w radiu, Rysa wnosi go w plombowanej torbie. Wera głośno wymienia źródło. Każdy wariant dopuszcza trzy rozstrzygnięcia.
 
 **Wera:** „Kto będzie odpowiadał, jeśli jutro drzwi nadal powiedzą, że tam nikogo nie ma?”

@@ -25,6 +25,10 @@ Install Unreal Engine 5.9.0 (Epic Games Launcher build 60738873), Xcode 27.2 (27
 
     python3 Tools/build.py --drive-test --profile
 
+Na Macu pierwsza sesja otwiera okno 1280 × 800. Jeśli starsza wersja zapamiętała pełny ekran i aplikacja zatrzymuje się przed pojawieniem się portu, możesz wymusić okno dla jednego uruchomienia. Zastąp ścieżkę własnym położeniem pakietu.
+
+    open "/ścieżka/do/GrandTheftAgent.app" --args -windowed -ResX=1280 -ResY=800
+
 Each run creates a directory under Artifacts. Its result.json names the revision and the packaged app. Open the app in Finder to play. The drive log follows both endings in the standalone app. It also resolves the housing appeal after each ending, drives both bridges and saves eight screenshots. The separate real-time profile checks both district packages for independent edits and measures two traversals of the same route. The human playtest uses a separate [session brief](docs/prototype-session.md).
 
 For just the packaged startup check, omit --drive-test and --profile. Use --cold for a separate, initially empty Unreal derived data cache. To edit the generated level, prepare the project before opening GrandTheftAgent.uproject.

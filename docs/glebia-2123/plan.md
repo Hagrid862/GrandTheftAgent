@@ -66,6 +66,14 @@ Po trzy nowe osoby na roboczy układ i na powtórkę po dopracowaniu. Co najmnie
 
 Co najmniej dwie osoby z trzech mają samodzielnie odnaleźć klatkę i okienko, ukończyć odwołanie, wskazać drugą drogę oraz wyjaśnić, co władza operatora w ramach koncesji oznacza dla Basi. Dwie powinny z własnej inicjatywy pojechać dalej lub spróbować innego wyboru. Po utracie stanowiska przed poznaniem sceny można powtórzyć sesję. Po odkryciu trasy potrzebny jest nowy uczestnik. Jeśli dwa wyniki wskazują różne miejsca utknięcia, zapisujemy oba i ponawiamy próbę przed zwiększaniem zakresu. Dotychczasowy protokół M1 pozostaje w [#15](https://github.com/Hagrid862/GrandTheftAgent/issues/15).
 
+### Karta obserwatora dla #19, #20 i #22
+
+Na początku powiedz tylko „Zagraj do chwili, w której uznasz, że sprawa Basi jest załatwiona. Możesz po drodze robić inne rzeczy”. Zegar rusza przy pierwszym ruchu Igi na Grobli. Zanotuj wybraną przeprawę, pierwszy punkt rozpoznany z ulicy, miejsce zawrócenia i chwilę, w której gracz ponownie trafił do okienka. Osobno zaznacz użycie Tab i prośbę o pomoc. Po zakończeniu pozwól graczowi pokazać, dokąd chce pojechać.
+
+Przy próbie sterowania poproś o zaparkowanie przy wagowni, wyjście na chodnik i powrót innym mostem. Jeśli furgon stanie zbyt blisko ściany, zapisz, czy gracz odczyta podpowiedź, poprawi pozycję i sam wysiądzie. Próg dla klawiatury i myszy to dwa samodzielne manewry na trzy osoby, każdy w najwyżej dwóch podejściach. Zapisz pierwszą przyczynę przerwania manewru słowami gracza. Przy zmianie urządzenia próbę trzeba powtórzyć.
+
+Osobie korzystającej głównie z napisów zaproponuj, by przygotowała dźwięk do gry tak, jak lubi. Obserwuj, czy sama znajduje wyciszenie głosu. Przy drzwiach zapisz, czy odczyta oba numery, a przy okienku, czy rozpozna status G-014. Do raportu wpisz ustawienie, cytat i wynik oddzielnie. Puste pole oznacza brak obserwacji.
+
 ## Kolejka od prototypu do premiery
 
 Numery poniżej odpowiadają istniejącym zgłoszeniom GitHuba. Każdy próg oznacza decyzję o następnym wydatku pracy. Wcześniejszy projekt literacki służy do prób i kosztorysu. Nagrania całej obsady oraz produkcja finalnych dzielnic zaczynają się po przyjęciu przejścia roboczego.
