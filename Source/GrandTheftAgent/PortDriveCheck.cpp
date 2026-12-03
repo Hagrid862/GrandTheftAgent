@@ -10,6 +10,9 @@
 
 APortDriveCheck::APortDriveCheck()
 {
+    bProfile = FParse::Param(FCommandLine::Get(), TEXT("PortBridgeProfile"));
+    if (bProfile)
+        Run = 2;
     PrimaryActorTick.bCanEverTick = true;
     PrimaryActorTick.TickGroup = TG_PostPhysics;
 }
@@ -85,6 +88,44 @@ bool APortDriveCheck::Drive(APlayerController *PC, APortGame *G, const TArray<FV
     Key(PC, EKeys::D, !Brake && Err > 3);
     return Brake && G->Van->Stopped();
 }
+void APortDriveCheck::SampleBridge(const FVector &Position, float Speed)
+{
+    const double Now = FPlatformTime::Seconds();
+    if (LastFrameTime != 0)
+    {
+        const double Ms = (Now - LastFrameTime) * 1000;
+        FrameTimes.Add(Ms);
+        if (Position.Y >= 5700 && Position.Y <= 8500)
+        {
+            double &Peak = Position.X < 6800 ? SolnyMaxMs : WagiMaxMs;
+            Peak = FMath::Max(Peak, Ms);
+            double &CrossingTime = Position.X < 6800 ? SolnySeconds : WagiSeconds;
+            CrossingTime += Ms / 1000.;
+            MaxBridgeSpeed = FMath::Max(MaxBridgeSpeed, FMath::Abs(double(Speed)) * .036);
+        }
+    }
+    LastFrameTime = Now;
+    if (Frames % 30 == 1)
+        PeakMiB = FMath::Max(PeakMiB, double(FPlatformMemory::GetStats().UsedPhysical) / (1024 * 1024));
+}
+void APortDriveCheck::ReportBridge()
+{
+    FrameTimes.Sort();
+    if (FrameTimes.IsEmpty())
+        return;
+    auto Q = [&](double Fraction) { return FrameTimes[FMath::CeilToInt(Fraction * FrameTimes.Num()) - 1]; };
+    UE_LOG(LogTemp, Display,
+           TEXT("GROBLA_PROFILE pass=%d frames=%d p50_ms=%.2f p95_ms=%.2f p99_ms=%.2f max_ms=%.2f solny_max_ms=%.2f "
+                "wagi_max_ms=%.2f rss_mib=%.0f"),
+           ++ProfilePass, FrameTimes.Num(), Q(.50), Q(.95), Q(.99), FrameTimes.Last(), SolnyMaxMs, WagiMaxMs, PeakMiB);
+    UE_LOG(LogTemp, Display, TEXT("GROBLA_CROSSINGS pass=%d solny_s=%.2f wagi_s=%.2f top_kmh=%.1f"), ProfilePass,
+           SolnySeconds, WagiSeconds, MaxBridgeSpeed);
+    SolnySeconds = WagiSeconds = MaxBridgeSpeed = 0;
+    FrameTimes.Reset();
+    LastFrameTime = 0;
+    SolnyMaxMs = WagiMaxMs = PeakMiB = 0;
+}
+
 void APortDriveCheck::Tick(float D)
 {
     Super::Tick(D);
@@ -94,7 +135,7 @@ void APortDriveCheck::Tick(float D)
     auto *PC = GetWorld()->GetFirstPlayerController();
     if (!G || !PC || !G->Iga || !GEngine->GameViewport)
         return;
-    if (Age > 43)
+    if (Age > 68)
     {
         Fail(TEXT("step deadline"));
         return;
@@ -124,7 +165,7 @@ void APortDriveCheck::Tick(float D)
     case EStep::BoardAgain:
         if (G->Driving())
         {
-            Next(PC, Step == EStep::Board ? EStep::ToAla : EStep::ToContact);
+            Next(PC, Run == 2 ? EStep::BridgeTour : Step == EStep::Board ? EStep::ToAla : EStep::ToContact);
             break;
         }
         if (Walk(PC, G, G->Van->GetActorLocation(), 265))
@@ -258,30 +299,136 @@ void APortDriveCheck::Tick(float D)
         if (Frames == 45)
             Photo(TEXT("04-garage"));
         if (Frames > 55 && Walk(PC, G, FVector(-335, 1200, 0), 80))
-            Press(PC, EKeys::R);
-        if (G->Scene == EScene::Offer)
-        {
-            if (!G->Shutter->GetActorEnableCollision() || G->HasBook())
-            {
-                Fail(TEXT("restart state"));
-                return;
-            }
-            UE_LOG(LogTemp, Display, TEXT("PORT boss ending, entered workshop and reset passed"));
-            ++Run;
-            Cancelled = false;
-            Next(PC, EStep::Offer);
-        }
+            Next(PC, EStep::ToWindow);
         break;
     case EStep::Done:
         if (Frames == 40)
             Photo(TEXT("05-broadcast"));
-        if (Frames > 75)
+        if (Frames > 55)
+            Next(PC, EStep::ToWindow);
+        break;
+    case EStep::ToWindow: {
+        static const TArray<FVector> Solny{{-335, 430, 0},  {665, 430, 0},    {1700, 2100, 0},
+                                           {1700, 9600, 0}, {11200, 9600, 0}, APortGame::Window};
+        static const TArray<FVector> Wagi{{9180, -3910, 0}, {10300, -3900, 0}, {10600, -1700, 0},
+                                          {12950, 340, 0},  {13000, 2300, 0},  {11900, 3500, 0},
+                                          {11900, 9500, 0}, {11200, 9800, 0},  APortGame::Window};
+        const auto &Route = Run ? Wagi : Solny;
+        if (Walk(PC, G, Route[Point], 95) && ++Point == Route.Num())
+            Next(PC, EStep::AtWindow);
+        break;
+    }
+    case EStep::AtWindow:
+        if (G->Talking() && G->Scene != (Run ? EScene::OfficeRadio : EScene::OfficeKeys))
         {
-            UE_LOG(LogTemp, Display, TEXT("PORT radio ending, locked workshop and live transmitter passed"));
-            UE_LOG(LogTemp, Display, TEXT("PORT_STORY_TEST PASS"));
-            SetActorTickEnabled(false);
-            FPlatformMisc::RequestExitWithStatus(false, 0, TEXT("Story checked"));
+            Fail(TEXT("wrong branch at window"));
+            return;
+        }
+        Press(PC, EKeys::E);
+        if (G->Appeal == EAppeal::Address)
+            Next(PC, EStep::ToDoor);
+        break;
+    case EStep::ToDoor:
+    case EStep::ToFile: {
+        static const TArray<FVector> ToDoor{
+            {11200, 9770, 0}, {11900, 9770, 0}, {11900, 13400, 0}, {4100, 13400, 0}, APortGame::Door};
+        static const TArray<FVector> ToFile{
+            {4100, 13400, 0}, {11900, 13400, 0}, {11900, 9750, 0}, {11200, 9750, 0}, APortGame::Window};
+        const bool GoingToDoor = Step == EStep::ToDoor;
+        const auto &Route = GoingToDoor ? ToDoor : ToFile;
+        if (Walk(PC, G, Route[Point], 100) && ++Point == Route.Num())
+            Next(PC, GoingToDoor ? EStep::AtDoor : EStep::AtFile);
+        break;
+    }
+    case EStep::AtDoor:
+        if (Run == 1 && Frames == 1)
+        {
+            SavedVan = G->Van->GetActorTransform();
+            G->Van->SetActorLocation(APortGame::Door + FVector(0, 104, 0));
+        }
+        if (Run == 1 && G->Scene == EScene::Plate && Frames == 26)
+        {
+            if (PC->GetViewTarget() != G->Iga)
+            {
+                Fail(TEXT("camera inside parked van"));
+                return;
+            }
+            UE_LOG(LogTemp, Display, TEXT("GROBLA obstructed reader used shoulder camera"));
+        }
+        if (Run == 0 && Frames == 12)
+            Photo(TEXT("06-address"));
+        Press(PC, EKeys::E);
+        if (G->Appeal == EAppeal::Submit)
+        {
+            if (Run == 1)
+                G->Van->SetActorTransform(SavedVan);
+            Next(PC, EStep::ToFile);
         }
         break;
+    case EStep::AtFile:
+        Press(PC, EKeys::E);
+        if (G->Appeal == EAppeal::Filed && Frames > 135)
+        {
+            if (G->Talking() || !G->ReceiptDisplay || G->ReceiptDisplay->IsHidden() ||
+                G->Shutter->GetActorEnableCollision() != bool(Run))
+            {
+                Fail(TEXT("receipt or prologue consequence"));
+                return;
+            }
+            UE_LOG(LogTemp, Display, TEXT("GROBLA receipt G-014, ledger branch %d preserved"), Run);
+            if (Run == 0)
+                Photo(TEXT("07-receipt"));
+            Next(PC, EStep::NewRun);
+        }
+        break;
+    case EStep::NewRun:
+        if (Frames > 20)
+            Press(PC, EKeys::R);
+        if (G->Scene == EScene::Offer)
+        {
+            if (!G->Shutter->GetActorEnableCollision() || G->HasBook() || G->Appeal != EAppeal::Window)
+            {
+                Fail(TEXT("restart state"));
+                return;
+            }
+            if (!bProfile)
+                ++Run;
+            Cancelled = false;
+            Next(PC, EStep::Offer);
+        }
+        break;
+    case EStep::BridgeTour: {
+        static const TArray<FVector2D> Route{{1510, 2070},  {1700, 5000},  {1700, 9100},  {2050, 9650},
+                                             {11000, 9650}, {11900, 9220}, {11900, 6500}, {11900, 3400}};
+        if (bProfile)
+            SampleBridge(G->Van->GetActorLocation(), G->Van->Speed);
+        if (!bProfile && Point == 2 && !Held.Contains(EKeys::Tab))
+            Key(PC, EKeys::Tab, true);
+        if (Point == 2 && G->Van->GetActorLocation().Y > 6800 && !SawMap)
+        {
+            Photo(TEXT("08-bridges"));
+            SawMap = true;
+        }
+        if (Point == 3)
+            Key(PC, EKeys::Tab, false);
+        if (Drive(PC, G, Route))
+        {
+            if (bProfile)
+            {
+                ReportBridge();
+                if (ProfilePass == 1)
+                {
+                    Next(PC, EStep::NewRun);
+                    break;
+                }
+                UE_LOG(LogTemp, Display, TEXT("GROBLA_PROFILE PASS"));
+            }
+            UE_LOG(LogTemp, Display, TEXT("GROBLA both bridges driven"));
+            UE_LOG(LogTemp, Display, TEXT("PORT_STORY_TEST PASS"));
+            SetActorTickEnabled(false);
+            FPlatformMisc::RequestExitWithStatus(false, 0, TEXT("Glebia checked"));
+        }
+        break;
+    }
     }
 }

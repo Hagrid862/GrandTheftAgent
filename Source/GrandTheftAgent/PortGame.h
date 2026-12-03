@@ -23,7 +23,18 @@ enum class EScene
     Ledger,
     Korda,
     Radio,
-    Unlock
+    Unlock,
+    OfficeKeys,
+    OfficeRadio,
+    Plate,
+    Submit
+};
+enum class EAppeal
+{
+    Window,
+    Address,
+    Submit,
+    Filed
 };
 struct FSpokenLine
 {
@@ -68,7 +79,17 @@ class APortGame : public AGameModeBase
     UPROPERTY() TObjectPtr<APortVan> Van;
     UPROPERTY() TObjectPtr<AActor> Shutter;
     UPROPERTY() TObjectPtr<AActor> OnAirLamp;
-    static const FVector Garage;
+    UPROPERTY() TObjectPtr<AActor> ReceiptDisplay;
+    static const FVector Garage, Window, Door;
+    EAppeal Appeal = EAppeal::Window;
+    bool InGroblaMission() const
+    {
+        return Chapter == EChapter::Home || Chapter == EChapter::OnAir;
+    }
+    FVector AppealTarget() const
+    {
+        return Appeal == EAppeal::Address ? Door : Window;
+    }
 
   private:
     void BeginScene(EScene Which);

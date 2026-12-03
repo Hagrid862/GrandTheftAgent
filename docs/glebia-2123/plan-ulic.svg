@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 490" role="img" aria-label="Plan odcinka grywalnego w jednej skali. Północ jest w górę." font-family="system-ui,sans-serif">
+  <defs>
+    <pattern id="grid" width="21" height="21" patternUnits="userSpaceOnUse">
+      <path d="M21 0H0V21" fill="none" stroke="#264149" stroke-width=".6"/>
+    </pattern>
+    <pattern id="proj" width="10" height="10" patternUnits="userSpaceOnUse">
+      <path d="M0 10L10 0" stroke="#53616d" stroke-width=".9"/>
+    </pattern>
+  </defs>
+  <rect width="760" height="490" rx="14" fill="#122027"/>
+  <rect width="760" height="490" rx="14" fill="url(#grid)"/>
+  <rect x="52.04" y="65.03" width="259.92" height="357.5" fill="#353837"/>
+  <rect x="311.96" y="65.03" width="63.84" height="357.5" fill="#22556a"/>
+  <rect x="375.8" y="65.03" width="214.32" height="357.5" fill="#253f41"/>
+  <path d="M182.0 410.22 L182.0 377.62 L229.42 347.98 L229.42 262.93 L199.33 230.1 L199.33 179.94 L182.0 116.33" fill="none" stroke="#15232a" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M182.0 410.22 L182.0 377.62 L229.42 347.98 L229.42 262.93 L199.33 230.1 L199.33 179.94 L182.0 116.33" fill="none" stroke="#98a8a8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M182.0 377.62 L102.66 347.52 L102.66 177.66 L182.0 116.33" fill="none" stroke="#15232a" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M182.0 377.62 L102.66 347.52 L102.66 177.66 L182.0 116.33" fill="none" stroke="#98a8a8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M229.42 345.24 L487.52 345.24 L487.52 112.68 L246.98 112.68 L215.06 87.14 L182.0 112.68" fill="none" stroke="#15232a" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M229.42 345.24 L487.52 345.24 L487.52 112.68 L246.98 112.68 L215.06 87.14 L182.0 112.68" fill="none" stroke="#98a8a8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M400.88 345.24 L400.88 112.68" fill="none" stroke="#15232a" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M400.88 345.24 L400.88 112.68" fill="none" stroke="#98a8a8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M311.96 112.68L375.8 112.68" fill="none" stroke="#73dbd8" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M311.96 345.24L375.8 345.24" fill="none" stroke="#f0b76c" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="197.39" cy="391.64" r="11" fill="#102329" stroke="#e9c88d" stroke-width="2"/>
+  <text x="197.39" y="395.64" text-anchor="middle" fill="#fcdfb3" font-size="12" font-weight="720">W</text>
+  <text x="197.39" y="424.64" text-anchor="middle" fill="#f6ead7" font-size="14" font-weight="610">Warsztat</text>
+  <circle cx="187.81" cy="223.72" r="11" fill="#102329" stroke="#e9c88d" stroke-width="2"/>
+  <text x="187.81" y="227.72" text-anchor="middle" fill="#fcdfb3" font-size="12" font-weight="720">A</text>
+  <text x="215.81" y="212.72" text-anchor="middle" fill="#f6ead7" font-size="14" font-weight="610">Hala 03</text>
+  <circle cx="190.89" cy="115.42" r="11" fill="#102329" stroke="#e9c88d" stroke-width="2"/>
+  <text x="190.89" y="119.42" text-anchor="middle" fill="#fcdfb3" font-size="12" font-weight="720">7</text>
+  <text x="197.89" y="97.42" text-anchor="middle" fill="#f6ead7" font-size="14" font-weight="610">Brama 7</text>
+  <circle cx="107.9" cy="170.14" r="11" fill="#102329" stroke="#e9c88d" stroke-width="2"/>
+  <text x="107.9" y="174.14" text-anchor="middle" fill="#fcdfb3" font-size="12" font-weight="720">R</text>
+  <text x="107.9" y="198.14" text-anchor="middle" fill="#f6ead7" font-size="14" font-weight="610">Radio Rysa</text>
+  <circle cx="414.79" cy="128.64" r="11" fill="#102329" stroke="#e9c88d" stroke-width="2"/>
+  <text x="414.79" y="132.64" text-anchor="middle" fill="#fcdfb3" font-size="12" font-weight="720">O</text>
+  <text x="416.79" y="109.64" text-anchor="middle" fill="#f6ead7" font-size="14" font-weight="610">Wagownia</text>
+  <circle cx="514.65" cy="290.52" r="11" fill="#102329" stroke="#e9c88d" stroke-width="2"/>
+  <text x="514.65" y="294.52" text-anchor="middle" fill="#fcdfb3" font-size="12" font-weight="720">B</text>
+  <text x="526.65" y="319.52" text-anchor="middle" fill="#f6ead7" font-size="14" font-weight="610">Drzwi B-14</text>
+  <text x="350" y="100" text-anchor="middle" fill="#dfe6e2" font-size="12" font-weight="500">7 · Wagi</text>
+  <text x="346" y="372" text-anchor="middle" fill="#dfe6e2" font-size="12" font-weight="500">LIS · Solny</text>
+  <text x="130" y="53" text-anchor="middle" fill="#f0bc70" font-size="16" font-weight="650">BASEN SIEDEM</text>
+  <text x="495" y="53" text-anchor="middle" fill="#7be0d5" font-size="16" font-weight="650">GROBLA</text>
+  <path d="M65 452h114m-114 -4v8m114 -8v8" fill="none" stroke="#c7d6d5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="122" y="477" text-anchor="middle" fill="#dfe6e2" font-size="12" font-weight="500">50 m</text>
+  <text x="705" y="45" text-anchor="middle" fill="#dfe6e2" font-size="18" font-weight="500">↑ N</text>
+</svg>

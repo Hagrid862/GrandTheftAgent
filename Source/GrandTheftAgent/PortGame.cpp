@@ -38,10 +38,39 @@ const L Radio[] = {
     {TEXT("IGA"), TEXT("Najpierw powiedz, kiedy umarł. Potem przeczytaj, ile wczoraj wziął.")},
     {TEXT("RYSA"), TEXT("Potrzebuję oryginału. Po ostatnim sprostowaniu już mi nie wierzą. Wchodzimy?")}};
 const L Unlock[] = {{TEXT("IGA"), TEXT("Pani Basiu? Już otwarte. Nie, proszę nie dziękować.")}};
+const L AtWindowKeys[] = {
+    {TEXT("BASIA"),
+     TEXT("Dzwoniłam do warsztatu. Dobrze, że odebrałaś. Wagownia twierdzi, że moje piętro stoi puste.")},
+    {TEXT("IGA"), TEXT("Pani auto jest na mojej liście. Na pani liście za chwilę też będzie porządek.")},
+    {TEXT("BASIA"),
+     TEXT("Przejdź pod różowy zegar. Na wprost masz moje drzwi. Odczytaj starą tabliczkę, tę pod czytnikiem.")}};
+const L AtWindowRadio[] = {
+    {TEXT("BASIA"), TEXT("Słyszałam cię w radiu. Z nazwiskiem ojca mieliście rację. Mojego nie podawaj.")},
+    {TEXT("IGA"), TEXT("Tylko do odwołania. Co mam sprawdzić?")},
+    {TEXT("BASIA"),
+     TEXT("Przejdź pod różowy zegar. Na wprost masz moje drzwi. Odczytaj starą tabliczkę, tę pod czytnikiem.")}};
+const L AtDoor[] = {
+    {TEXT("IGA"), TEXT("Na blasze jest B-14. Na czytniku B-41. Pani Basiu, od kiedy pani tu mieszka?")},
+    {TEXT("BASIA"), TEXT("Od trzydziestu lat. Czterdziestka jedynka to pusta suszarnia. Nawet zamka tam nie ma.")},
+    {TEXT("IGA"), TEXT("Wpiszę oba numery. Dołączę imienny rachunek za hamulce. Podpisze go pani sama.")}};
+const L AtSubmit[] = {
+    {TEXT("BASIA"), TEXT("Rachunek podpiszę. Zgadzam się na okazanie w okienku. Na antenę go nie daję.")},
+    {TEXT("WAGOWNIA"),
+     TEXT("Odczyt biometryczny wskazuje pusty lokal B-41. Koncesja utrzymuje odmowę do czasu rozpatrzenia odwołania.")},
+    {TEXT("IGA"), TEXT("To przyjmij odwołanie. Wydrukuj numer, chcę go dać do ręki właścicielce.")},
+    {TEXT("BASIA"), TEXT("G-014. Schowam go z kluczem. Wreszcie mam po co wrócić rano.")}};
 TConstArrayView<L> Script(EScene S)
 {
     switch (S)
     {
+    case EScene::OfficeKeys:
+        return MakeArrayView(AtWindowKeys);
+    case EScene::OfficeRadio:
+        return MakeArrayView(AtWindowRadio);
+    case EScene::Plate:
+        return MakeArrayView(AtDoor);
+    case EScene::Submit:
+        return MakeArrayView(AtSubmit);
     case EScene::Offer:
         return MakeArrayView(Offer);
     case EScene::Ledger:
@@ -58,6 +87,7 @@ TConstArrayView<L> Script(EScene S)
 }
 } // namespace
 const FVector APortGame::Garage(-335, 675, 99);
+const FVector APortGame::Window(11200, 10210, 99), APortGame::Door(4100, 14590, 99);
 APortGame::APortGame()
 {
     PrimaryActorTick.bCanEverTick = true;
@@ -94,12 +124,16 @@ void APortGame::Tick(float Delta)
             Shutter = *It;
             ShutterClosed = It->GetActorLocation();
         }
+        if (It->ActorHasTag(TEXT("GroblaReceipt")))
+            ReceiptDisplay = *It;
         if (It->ActorHasTag(TEXT("PortOnAir")))
             OnAirLamp = *It;
     }
     ResetMission();
+    UE_LOG(LogTemp, Display, TEXT("GLEBIA ready_s=%.3f"), FPlatformTime::Seconds() - GStartTime);
 #if !UE_BUILD_SHIPPING
-    if (FParse::Param(FCommandLine::Get(), TEXT("PortDriveTest")))
+    if (FParse::Param(FCommandLine::Get(), TEXT("PortDriveTest")) ||
+        FParse::Param(FCommandLine::Get(), TEXT("PortBridgeProfile")))
         GetWorld()->SpawnActor<APortDriveCheck>();
 #endif
 }
@@ -147,6 +181,40 @@ void APortGame::BeginScene(EScene Which)
 {
     Scene = Which;
     Page = 0;
+    if (InGroblaMission())
+    {
+        const FVector Site = AppealTarget() + FVector(0, 104, 50);
+        Iga->Face(Site);
+        FCollisionQueryParams Sight;
+        Sight.AddIgnoredActor(Iga);
+        FVector Eye = Site;
+        for (const FVector &Offset : {FVector(-205, -450, 72), FVector(205, -450, 72), FVector(0, -265, 260)})
+        {
+            FHitResult Hit;
+            if (!GetWorld()->LineTraceSingleByChannel(Hit, Site, Site + Offset, ECC_Camera, Sight))
+            {
+                Eye = Site + Offset;
+                break;
+            }
+            const FVector Candidate = Site + Offset.GetSafeNormal() * FMath::Max(0., Hit.Distance - 12.);
+            if (FVector::DistSquared(Candidate, Site) > FVector::DistSquared(Eye, Site))
+                Eye = Candidate;
+        }
+        const bool Occluded = GetWorld()->OverlapBlockingTestByChannel(Site, FQuat::Identity, ECC_Camera,
+                                                                       FCollisionShape::MakeSphere(9), Sight);
+        if (Occluded || FVector::DistSquared(Eye, Site) < FMath::Square(90.))
+        {
+            // Keep the pawn's collision-tested shoulder camera when a parked car covers the reader.
+            Iga->ResetView((Site - Iga->GetActorLocation()).Rotation().Yaw);
+        }
+        else
+        {
+            Shot->SetActorLocationAndRotation(Eye, (Site - Eye).Rotation());
+            GetWorld()->GetFirstPlayerController()->SetViewTargetWithBlend(Shot, .22f);
+        }
+        PresentLine();
+        return;
+    }
     auto *Other = Which == EScene::Ledger ? Ala.Get() : Which == EScene::Radio ? Rysa.Get() : Korda.Get();
     const FVector A = Iga->GetActorLocation(), B = Which == EScene::Unlock ? Garage : Other->GetActorLocation();
     const FVector Across = Which == EScene::Unlock ? FVector(1, 0, 0) : (B - A).GetSafeNormal2D();
@@ -192,6 +260,18 @@ void APortGame::FinishScene()
     ReturnCamera();
     switch (Was)
     {
+    case EScene::OfficeKeys:
+    case EScene::OfficeRadio:
+        Appeal = EAppeal::Address;
+        break;
+    case EScene::Plate:
+        Appeal = EAppeal::Submit;
+        break;
+    case EScene::Submit:
+        Appeal = EAppeal::Filed;
+        if (ReceiptDisplay)
+            ReceiptDisplay->SetActorHiddenInGame(false);
+        break;
     case EScene::Offer:
         Chapter = EChapter::Ledger;
         Korda->SetActorLocation(Gate);
@@ -247,6 +327,14 @@ void APortGame::Interact()
             ++Page;
             PresentLine();
         }
+        return;
+    }
+    if (InGroblaMission() && Appeal != EAppeal::Filed && Near(AppealTarget(), 275))
+    {
+        if (Appeal == EAppeal::Window)
+            BeginScene(Chapter == EChapter::Home ? EScene::OfficeKeys : EScene::OfficeRadio);
+        else
+            BeginScene(Appeal == EAppeal::Address ? EScene::Plate : EScene::Submit);
         return;
     }
     if (Chapter == EChapter::Keys && Near(Garage, 285))
@@ -324,6 +412,7 @@ void APortGame::ResetMission()
     auto *PC = GetWorld()->GetFirstPlayerController();
     Scene = EScene::None;
     Chapter = EChapter::Offer;
+    Appeal = EAppeal::Window;
     Page = 0;
     Iga->SetActorHiddenInGame(false);
     Iga->SetActorEnableCollision(true);
@@ -346,10 +435,26 @@ void APortGame::ResetMission()
     }
     if (OnAirLamp)
         OnAirLamp->SetActorHiddenInGame(true);
+    if (ReceiptDisplay)
+        ReceiptDisplay->SetActorHiddenInGame(true);
     BeginScene(EScene::Offer);
 }
 FString APortGame::Objective() const
 {
+    if (InGroblaMission())
+    {
+        switch (Appeal)
+        {
+        case EAppeal::Window:
+            return TEXT("Jedź do wagowni na Grobli");
+        case EAppeal::Address:
+            return TEXT("Sprawdź drzwi pod zegarem");
+        case EAppeal::Submit:
+            return TEXT("Złóż odwołanie w wagowni");
+        case EAppeal::Filed:
+            return TEXT("Basia ma kwit G-014");
+        }
+    }
     switch (Chapter)
     {
     case EChapter::Offer:
@@ -372,6 +477,12 @@ FString APortGame::Prompt() const
         return {};
     if (Driving())
         return Van->Stopped() ? TEXT("F   Wysiądź") : TEXT("Spacja   Hamulec");
+    if (InGroblaMission() && Appeal != EAppeal::Filed && Near(AppealTarget(), 275))
+    {
+        if (Appeal == EAppeal::Window)
+            return TEXT("E   Odbierz domofon");
+        return Appeal == EAppeal::Address ? TEXT("E   Porównaj tabliczki") : TEXT("E   Złóż odwołanie");
+    }
     if (Chapter == EChapter::Keys && Near(Garage, 285))
         return TEXT("E   Otwórz warsztat");
     if (auto *P = Contact(); P && Near(P->GetActorLocation(), 290))

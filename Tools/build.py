@@ -3,6 +3,7 @@
 import argparse
 import datetime
 import fcntl
+import hashlib
 import json
 import os
 import plistlib
@@ -74,19 +75,42 @@ def check_package(executable, folder, env, drive_test):
         capture = Path(temp)
         try:
             stage("drive", common + ["-PortDriveTest", "-UseFixedTimeStep", "-FPS=60",
-                  f'-PortScreens="{capture}"'], folder, env, 240, "PORT_STORY_TEST PASS")
+                  f'-PortScreens="{capture}"'], folder, env, 420, "PORT_STORY_TEST PASS")
         finally:
             for picture in capture.glob("*.png"):
                 shutil.copyfile(picture, folder / picture.name)
-    expected = ["01-korda", "02-drive", "03-ledger", "04-garage", "05-broadcast"]
+    expected = ["01-korda", "02-drive", "03-ledger", "04-garage", "05-broadcast", "06-address", "07-receipt", "08-bridges"]
     for name in expected:
         screenshot = folder / (name + ".png")
         if not screenshot.is_file() or screenshot.stat().st_size == 0:
             raise RuntimeError(f"Missing packaged screenshot: {screenshot}")
 
 
+def check_district_edits(recipe, folder, env):
+    maps = {zone: ROOT / "Content/Port" / name for zone,name in
+            (("port","L_Quayside.umap"),("grobla","L_Grobla.umap"))}
+    def hashes():
+        return {zone:hashlib.sha256(path.read_bytes()).hexdigest() for zone,path in maps.items()}
+    original = hashes()
+    trial = [f"-script={ROOT}/Tools/district_trial.py" if str(arg).startswith("-script=") else arg for arg in recipe]
+    with tempfile.TemporaryDirectory(prefix="glebia-map-copies-") as tmp:
+        for path in maps.values():
+            shutil.copyfile(path, Path(tmp)/path.name)
+        for zone in maps:
+            try:
+                stage("edit-"+zone, trial, folder, {**env, "PORT_DISTRICT_TRIAL":zone}, 300, "DISTRICT_EDIT_VERIFIED")
+                modified = {key for key, digest in hashes().items() if digest != original[key]}
+                if modified != {zone}:
+                    raise RuntimeError(f"Editing {zone} changed {modified}")
+            finally:
+                for path in maps.values():
+                    shutil.copyfile(Path(tmp)/path.name, path)
+        assert hashes() == original
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--profile", action="store_true", help="test independent district edits and measure two real-time drives")
     parser.add_argument("--prepare", action="store_true", help="build editor and regenerate/reopen the level only")
     parser.add_argument("--drive-test", action="store_true", help="play the crime episode through both endings and restart")
     parser.add_argument("--cold", action="store_true", help="use a new isolated Unreal derived data cache")
@@ -127,6 +151,8 @@ def main():
         # Reopening only checks actors and tags and needs no GPU.
         check_recipe = [arg for arg in recipe if arg not in ("-AllowCommandletRendering", "-RenderOffScreen")]
         stage("reopen-map", check_recipe + ["-NullRHI"], folder, {**env, "PORT_MAP_VERIFY":"1"}, 600, "PORT_MAP_VERIFIED")
+        if args.profile:
+            check_district_edits(check_recipe + ["-NullRHI"], folder, env)
         if not args.prepare:
             archive = folder / "package"
             # UAT parses additional cooker options a second time. A temporary
@@ -145,6 +171,10 @@ def main():
             executable = matches[0]
             record["app"] = str(executable.parents[2])
             check_package(executable, folder, env, args.drive_test)
+            if args.profile:
+                stage("bridge-profile", [executable, "-PortBridgeProfile", "-windowed", "-ResX=1280", "-ResY=800",
+                      "-RenderOffScreen", "-NoVSync", "-ExecCmds=t.MaxFPS 0", "-unattended", "-nosound",
+                      "-stdout", "-FullStdOutLogOutput"], folder, env, 180, "GROBLA_PROFILE PASS")
         record["status"] = "passed"
     except (OSError, RuntimeError, subprocess.SubprocessError, KeyboardInterrupt) as exc:
         record.update(status="failed", error=str(exc))

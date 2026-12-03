@@ -29,11 +29,29 @@ class APortDriveCheck : public AActor
         Return,
         Open,
         Replay,
-        Done
+        Done,
+        ToWindow,
+        AtWindow,
+        ToDoor,
+        AtDoor,
+        ToFile,
+        AtFile,
+        NewRun,
+        BridgeTour
     };
     EStep Step = EStep::Offer;
     int32 Run = 0, Point = 0, Frames = 0;
     float Age = 0;
+    bool bProfile = false;
+    int32 ProfilePass = 0;
+    double LastFrameTime = 0, PeakMiB = 0;
+    double SolnyMaxMs = 0, WagiMaxMs = 0;
+    double SolnySeconds = 0, WagiSeconds = 0, MaxBridgeSpeed = 0;
+    TArray<double> FrameTimes;
+    void SampleBridge(const FVector &Position, float Speed);
+    void ReportBridge();
+    FTransform SavedVan;
+    bool SawMap = false;
     bool AwaitingCancel = false, Cancelled = false, TriedMovingExit = false, SawEvidence = false;
     TSet<FKey> Held;
     void Key(APlayerController *PC, FKey Button, bool Down);
