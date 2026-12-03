@@ -242,11 +242,11 @@ P046,Jazda próbna,Test Drive,side,P12,18,G056
 P047,Garaż ojca,Dad's Garage,side,P12,11,G056
 P048,Za linią brzegową,Past the Shoreline,side,P12,9,G056
 U01.01,Czwarte bez balkonu,"Fourth Floor, No Balcony",side,U01,50,G008
-U01.02,Niebieska noga,The Blue Leg,side,U01,60,G008
+U01.02,Niebieska noga,The Blue Leg,side,U01,30,G008
 U01.03,Klawisz do środka,Keys Facing In,side,U01,55,G008
 U01.04,Kto ma szóstkę?,Who Has Number Six?,side,U01,65,G008
 U01.05,Biega po ścianie,Running Up the Wall,side,U01,55,G008
-U01.06,Za szkłem,Behind Glass,side,U01,60,G008
+U01.06,Za szkłem,Behind Glass,side,U01,40,G008
 U01.07,Dach jedzie pierwszy,The Roof Goes First,side,U01,70,G008
 U01.08,Po ciemnej stronie szafy,The Dark Side of the Wardrobe,side,U01,55,G008
 U01.09,Ostatnie pół godziny,The Last Half Hour,side,U01,65,G008
@@ -335,9 +335,9 @@ U10.01,Prawe ramię nie świeci,Her Right Arm Is Out,side,U10,50,G041
 U10.02,Stąd ją widać,You Can See Her from Here,side,U10,55,G041
 U10.03,Czepek z gwiazdą,The Cap with the Star,side,U10,60,G041
 U10.04,Kawa na lustrze,Coffee in the Mirror,side,U10,65,G041
-U10.05,Ktoś tam śpi,Someone Sleeps There,side,U10,55,G041
+U10.05,Ktoś tam śpi,Someone Sleeps There,side,U10,25,G041
 U10.06,Ruch z pamięci,The Dive She Remembers,side,U10,60,G041
-U10.07,Siedem pięter bez morza,Seven Floors from the Sea,side,U10,60,G041
+U10.07,Siedem pięter bez morza,Seven Floors from the Sea,side,U10,40,G041
 U10.08,Szklana fala,The Glass Wave,side,U10,60,G041
 U10.09,Noc bez skoku,The Night She Didn't Jump,side,U10,65,G041
 U10.10,Może pani zejść,You Can Step Down,side,U10,65,G041
@@ -362,6 +362,10 @@ U12.06,Trzecia na słuchawce,A Third Voice on the Line,side,U12,55,G046
 U12.07,Kto lubi listopad,Who Likes November?,side,U12,60,G046
 U12.08,Jego kubek,His Coffee Mug,side,U12,55,G046
 U12.09,Pod jednym szyldem,Under One Sign,side,U12,65,G046
+U13.01,Prawe drzwi,Passenger Side,side,U13,15,G034
+U13.02,Przodem do wyjścia,Face the Exit,side,U13,30,G034
+U13.03,Pomniejszono o,Amount Withheld,side,U13,25,G034
+U13.04,Kto bierze klucze?,Who Gets the Keys?,side,U13,30,G034
 R01.01,Pusty kajak,Empty Kayak,side,R01,45,G035
 R01.02,Noc na dolnym pokładzie,Below Deck at Night,side,R01,75,G035
 R01.03,Dwa wołania,Two Calls,side,R01,50,G035
@@ -378,8 +382,8 @@ R02.06,Wiosło do wynajęcia,Paddle for Hire,side,R02,65,G035
 R02.07,Woda dla publiczności,Crowd on the Water,side,R02,60,G035
 R02.08,Drużyna z ławki,The Bench Team,side,R02,60,G035
 R03.01,Okienko na wodę,Waterside Window,side,R03,45,G035
-R03.02,Pies bez rubryki,No Box for the Dog,side,R03,75,G035
-R03.03,Poprawka w podaniu,A Note in the Margin,side,R03,50,G035
+R03.02,Pies bez rubryki,No Box for the Dog,side,R03,40,G035
+R03.03,Poprawka w podaniu,A Note in the Margin,side,R03,30,G035
 R03.04,Granica się kołysze,The Border Sways,side,R03,70,G035
 R03.05,Gdzie kończy się głos,End of the Signal,side,R03,55,G035
 R03.06,Wspólny bankiet,A Banquet for Both,side,R03,65,G035
@@ -404,8 +408,8 @@ R05.05,Czek bez podpisu,Unsigned Check,side,R05,55,G050
 R05.06,Zasłona do połowy,Curtains Half Drawn,side,R05,65,G050
 R05.07,Paczka bez rzeczy,Nothing in the Box,side,R05,45,G050
 R05.08,Wieczór bez obsługi,An Evening off Duty,side,R05,75,G050
-R05.09,Widok na zaplecze,Backstage View,side,R05,55,G050
-R05.10,Półgodziny niczego,Half an Hour of Nothing,side,R05,65,G050
+R05.09,Widok na zaplecze,Backstage View,side,R05,35,G050
+R05.10,Półgodziny niczego,Half an Hour of Nothing,side,R05,40,G050
 R05.11,Pierwszy nocleg portiera,The Porter's First Night,side,R05,60,G050
 R06.01,Drzwi do góry nogami,A Door Upside Down,side,R06,45,G050
 R06.02,Rynek dwustronny,Market on Both Sides,side,R06,75,G050
@@ -486,3 +490,7 @@ R13.01,Jeszcze jeden stempel,One More Postmark,side,R13,40,G035
 R13.02,Adres pod wodą,Address Underwater,side,R13,55,G035
 R13.03,Dwa miejsca przy stole,Table for Two,side,R13,30,G035
 R13.04,Ostatnia poczta,The Last Mail Run,side,R13,50,G035
+R14.01,Ustąp jesiotrowi,Yield to the Sturgeon,side,R14,20,G056
+R14.02,Przez kasę,Through the Tollbooth,side,R14,25,G056
+R14.03,Na zielone,On Green,side,R14,30,G056
+R14.04,Ostatni kurs jesiotra,The Sturgeon's Last Run,side,R14,25,G056

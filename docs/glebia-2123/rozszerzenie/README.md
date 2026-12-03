@@ -4,7 +4,7 @@ Iga kradnie holownik, bo chce wreszcie pracować na swoim. Pod koniec listopada 
 
 ## Ile trwa jedna historia
 
-Projektujemy **100 godzin do napisów** i **250 godzin dobrowolnych misji**. To zakładany czas pierwszego przejścia w zwykłym tempie. W ośmiu rozdziałach są 194 misje główne. Kolejne 293 misje tworzą 37 pobocznych historii. Grywalny pakiet na Maca opowiada wcześniejszą historię o Idze Lis. Czasy poniżej dotyczą scenariusza o Idze Majewskiej.
+Projektujemy **100 godzin do napisów** i **250 godzin dobrowolnych misji**. To zakładany czas pierwszego przejścia w zwykłym tempie. W ośmiu rozdziałach są 194 misje główne. Kolejne 301 misji tworzy 39 pobocznych historii. Grywalny pakiet na Maca opowiada wcześniejszą historię o Idze Lis. Czasy poniżej dotyczą scenariusza o Idze Majewskiej.
 
 | Rozdział | Liczba misji | Czas G | Czas nowych misji N | Razem | Od początku |
 | --- | ---: | ---: | ---: | ---: | ---: |
@@ -47,6 +47,8 @@ Przy powrocie do Brzegowa po paru godzinach przerwy wystarczy wejść na slip. N
 Na Starym Targu czworo kierowców ma jedno auto i pieniądze na jeden start. W finale U02 gracz oddaje kierownicę Dominice, wraca do boksu i stamtąd decyduje, kiedy wezwać ją na zmianę opon. Kilka ulic dalej w U05 Bruno chce zostać przy chorym partnerze. Iga pomaga wybrać na przesłuchaniu osobę, która pojedzie w trasę zamiast niego. Na pożegnalnej płycie można potem usłyszeć wybraną podczas próby wersję piosenki. [Historie na Starym Targu](poboczne-miasto.md)
 
 Za falochronem latarniczka Jolanta dostała pocztówkę od byłej żony siedem lat po jej wysłaniu. Nocą Iga rusza za dźwiękiem stempla z pocztowej amfibii. Ktoś wciąż odbiera pieniądze za listy doręczane pod wodę. Zanim zdecyduje o przyszłości ostatniej trasy, gracz może zanieść naczynia do domu, w którym dwie kobiety wreszcie usiadły przy jednym stole. [Listy na dno, R13](poboczne-region.md#r13)
+
+Weronika dostaje zaproszenie na uroczystość w mieście tego samego dnia, kiedy jej dawny partner pokazuje Idze odcinek emerytury. Ona ma dostać medal za noc powodzi. Jemu za ten sam dyżur wciąż potrącają pieniądze. W porcie Mazura dwie zawodniczki wystawiają puchar, który przeleżał siedem lat w bagażniku. Tym razem do startu staje także Iga. Obie historie mają po cztery odcinki i po 100 minut. Miejsce w budżecie dały im krótsze sceny przy przeprowadzce, próbach neonu, okienku odpraw i w hotelu. [Wóz numer cztery](woz-numer-cztery.md) · [Falstart](falstart.md)
 
 ## Co rodzeństwo wie o sobie
 

@@ -1,6 +1,6 @@
 # Na pusto. Historie regionalne
 
-Iga może spędzić poza śródmieściem 120 godzin w 13 seriach. Każdy odcinek ma własny finał i zostawia zmianę, którą można zobaczyć przy powrocie. Nazwiska i miejsca poniżej dotyczą nowych postaci i punktów na obrzeżach rejonów znanych z kampanii.
+Iga może spędzić poza śródmieściem 120 godzin w 14 seriach. Każdy odcinek ma własny finał i zostawia zmianę, którą można zobaczyć przy powrocie. Nazwiska i miejsca poniżej dotyczą nowych postaci i punktów na obrzeżach rejonów znanych z kampanii.
 
 ## Dostęp i zapis
 
@@ -16,9 +16,9 @@ Minuty oznaczają cel dla pierwszego przejścia, z rozmowami podczas działania 
 | --- | --- | --- | ---: | ---: |
 | R01 | Falochron | G035 | 7 | 420 |
 | R02 | Falochron | G035 | 8 | 480 |
-| R03 | Falochron | G035 | 9 | 500 |
+| R03 | Falochron | G035 | 9 | 445 |
 | R04 | Wyspy Solne | G049 | 10 | 600 |
-| R05 | Wyspy Solne | G050 | 11 | 605 |
+| R05 | Wyspy Solne | G050 | 11 | 560 |
 | R06 | Wyspy Solne | G050 | 12 | 720 |
 | R07 | Kolej Nadbrzeżna | G051 | 13 | 780 |
 | R08 | Kolej Nadbrzeżna | G051 | 14 | 810 |
@@ -27,7 +27,8 @@ Minuty oznaczają cel dla pierwszego przejścia, z rozmowami podczas działania 
 | R11 | Baza paliwowa | G056 | 10 | 600 |
 | R12 | Baza paliwowa | G056 | 12 | 720 |
 | R13 | Falochron | G035 | 4 | 175 |
-| **Razem** | | | **124** | **7200** |
+| R14 | Baza paliwowa | G056 | 4 | 100 |
+| **Razem** | | | **128** | **7200** |
 
 ## R01. Zmiana ratunkowa / Rescue Shift
 
@@ -65,8 +66,8 @@ Od G035. Przy zewnętrznej galerii falochronu Natan Żur prowadzi punkt styku dw
 | ID | PL | en-US | min | Przebieg i skutek |
 | --- | --- | --- | ---: | --- |
 | R03.01 | Okienko na wodę | Waterside Window | 45 | Iga z Lidią sprawdza jakie sprawy da się załatwić bez schodzenia z łodzi. Natan myli sygnał pasażera z prośbą o rozładunek. Iga prowadzi pierwszą kolejkę według spraw odczytywanych z kart pokładowych. Przy oknie lądują odrębne oznaczenia dla osób i towarów. |
-| R03.02 | Pies bez rubryki | No Box for the Dog | 75 | Przewoźnik Renat prosi Igę o przyjęcie psa Bursztyna na kurs pokazowy. Jedna strona zapisuje go jako pasażera, druga jako bagaż. Gracz rozpoznaje reakcje psa na ruch pokładu, proponuje stanowisko i z Renatem sprawdza je podczas przeprawy. Przy przeprawie pojawia się osobna ławka dla opiekunów zwierząt. |
-| R03.03 | Poprawka w podaniu | A Note in the Margin | 50 | Lidia potrzebuje pomocy w odczytaniu podania od sprzedawczyni Inki. Tłumacz przy słupie bierze nazwę deseru za typ przesyłki. Iga rozstawia próbki dla urzędników, którzy wybierają opis po degustacji. Na liście zleceń zostaje skrócony słownik wyrobów z obu stron. |
+| R03.02 | Pies bez rubryki | No Box for the Dog | 40 | Jedna koncesja zapisuje psa Bursztyna jako pasażera, druga jako bagaż. Na kursie próbnym gracz wchodzi z Renatem na pokład, gdy odchodzi ostatni wózek bagażowy. Bursztyn kładzie się przy nodze opiekuna. Iga sprawdza przy wysiadaniu, czy dziecko z walizką minie ich bez schodzenia na mokrą kładkę. Obok tego przejścia staje ławka dla osób podróżujących ze zwierzęciem. |
+| R03.03 | Poprawka w podaniu | A Note in the Margin | 30 | Tłumacz przy słupie bierze nazwę deseru Inki za typ przesyłki. Lidia ma przed sobą dwa formularze i jedną blachę ciasta. Iga dzieli blachę przy okienku. Jeden kawałek daje urzędniczce, a drugi sprzedaje na próbę pierwszemu klientowi za granicą. Na podstawie kwitu z tej transakcji Inka poprawia hasło w słowniku wyrobów. |
 | R03.04 | Granica się kołysze | The Border Sways | 70 | Natan zleca Idze próbę stanowisk na dwóch ruchomych pontonach. Podczas zmiany ustawienia jedna strona mieści dwa okienka, a druga gubi dojście dla pieszych. Iga sprawdza ruch jako petentka i przenosi stanowisko na wspólną kładkę. Obie strony pracują odtąd przy jednym przejściu dla pieszych. |
 | R03.05 | Gdzie kończy się głos | End of the Signal | 55 | Lidia robi z Igą obchód z dwoma odbiornikami. Dzieci z wycieczki odpowiadają testowym kodem, przez co zasięg wygląda na większy. Iga rozpoznaje grupę po kolejności odpowiedzi i przeprowadza otwarty test z publicznością. Na słupach wiszą proste tablice z nazwą punktu i kanałem. |
 | R03.06 | Wspólny bankiet | A Banquet for Both | 65 | Inka prosi Igę o poprowadzenie kolacji na granicy dwóch koncesji. Część gości ma zaproszenia na godziny odczytane według różnych zasad zmiany. Iga przestawia stoły do wydawania mniejszych porcji i prowadzi obie tury w jednej kuchni. Natan przyjmuje wspólny zapis godzin w zaproszeniach i rozkładach. |
@@ -105,8 +106,8 @@ Od G050. Obok sanatorium stoi dawny prom z kajutami próbnymi. Projektantka Sara
 | R05.06 | Zasłona do połowy | Curtains Half Drawn | 65 | Sara urządza próbę jadalni, gdzie goście widzą tylko dłonie sąsiadów. W połowie serwisu pracowniczka Ada podaje potrawę, której goście nie potrafią zamówić bez gestu. Iga pokazuje dobrowolne odsłonięcie stołu i doręcza zamówienia z dwóch stron sali. Najbardziej otwarta część staje się stołem dla rodziny Ady po zmianie. |
 | R05.07 | Paczka bez rzeczy | Nothing in the Box | 45 | Iga pomaga pakowaczowi Zenonowi odgrywać wręczanie drogich prezentów. Klientka chce zachować tylko moment rozwiązywania paczki. Gracz projektuje opakowanie wielokrotnego obiegu i daje Zenonowi poprowadzić próbę z klientką. Stanowisko hotelowe wynajmuje opakowania bez wyceny zawartości. |
 | R05.08 | Wieczór bez obsługi | An Evening off Duty | 75 | Anton prowadzi Igę po zapleczu przed bankietem, który goście mają rzekomo obsłużyć sami. Odkrywają, że sala zakłada drugą ekipę gotową do sprzątania w trakcie. Iga odgrywa z gośćmi próbę od zajęcia stołu po zamknięcie kuchni, gdy pracownicy siadają do własnej kolacji. Ostatni klient podpisuje rzeczywistą listę obowiązków. |
-| R05.09 | Widok na zaplecze | Backstage View | 55 | Sara pokazuje Idze mechanizm odsłaniania sztucznych widoków z okien. Kurtyna zacięła się na prawdziwym zapleczu, którego układ Damian chce narysować. Iga prowadzi go przez stanowiska z pozwoleniem pracowników, po czym z Sarą instaluje jego szkic w jednej kajucie. Zamieszkujący ją goście widzą także nazwiska obsady. |
-| R05.10 | Półgodziny niczego | Half an Hour of Nothing | 65 | Hotel zatrudnia Igę do opracowania usługi bez ustalonego programu. Pierwsza grupa zaczyna gorączkowo wypełniać puste formularze. Iga prowadzi spacer próbny przez różne formy towarzystwa i usuwa z wejścia zegar odliczający. Na drzwiach sali zostaje znak wejścia o dowolnej porze. |
+| R05.09 | Widok na zaplecze | Backstage View | 35 | Hotelowa kurtyna zacięła się na widoku prawdziwego zaplecza. Damian zdążył naszkicować jedną zmianę. Gracz przechodzi z gotowym rysunkiem wśród pracowników. Jedna osoba pozwala pokazać twarz, druga tylko ręce. Iga z Sarą montuje za zgodą załogi jeden podpisany szkic w kajucie, w której wcześniej udawano widok morza. |
+| R05.10 | Półgodziny niczego | Half an Hour of Nothing | 40 | Hotel chce sprzedawać wolne popołudnie bez programu. Iga trafia na koniec takiego spaceru. Pod drzwiami ostatniej sali goście gorączkowo wypełniają puste rubryki. Gracz sam wybiera, czy zdjąć odliczający zegar, czy wyprowadzić grupę na otwarty pokład. Przy następnym wejściu jedna osoba zostaje sama, dwie umawiają się na spacer. Goście mogą wejść do sali o dowolnej porze. |
 | R05.11 | Pierwszy nocleg portiera | The Porter's First Night | 60 | Sara prosi Igę, by przejęła recepcję, kiedy Anton po raz pierwszy nocuje w hotelu. Goście dalej wzywają go z przyzwyczajenia. Iga przeprowadza wieczorny dyżur z Adą i załatwia ostatnią prośbę, gdy Anton dochodzi do końca własnej kolacji. Hotel przeznacza dwie kajuty na noclegi obsady. |
 
 ## R06. Atlas pod wodą / Atlas of the Drowned Towns
@@ -245,6 +246,10 @@ Od G035. Latarniczka Jolanta dostała pocztówkę od byłej żony siedem lat po 
 | R13.02 | Adres pod wodą | Address Underwater | 55 | Henryk wpuszcza Igę na poranny obchód. Na ekranie wszystkie doręczenia mają podpis. Przy zanurzonym oknie Iga opuszcza kamerę i rozpoznaje kształt odbiorcy. To jej własna twarz. Kiedy wsiadała, pokładowa kamera pobrała ją jako podpis ostatniej osoby widzianej przy okienku. Na następnym pustym przystanku terminal kwituje doręczenie tą samą twarzą. Operator dostaje pieniądze za każdy pokwitowany adres. Gracz przenosi dwie torby przez dachy do rodzin, które naprawdę tam mieszkają. Na ostatnim przystanku jedna z kobiet sama wpisuje imię swojej dziewczyny na zwrotce. Henryk rozpoznaje nadawczynię pocztówki i daje Jolancie aktualny adres. |
 | R13.03 | Dwa miejsca przy stole | Table for Two | 30 | Iga wiezie Jolantę pod wskazany adres i zostaje przy radiu. Z sąsiedniego pomostu obserwuje stół na dwie osoby. Kobiety siadają po przeciwnych stronach. Kiedy Jolanta prosi przez radio o naczynia, gracz sam niesie je na górę i słyszy tylko koniec rozmowy. „Przez siedem lat mogłaś zadzwonić”. „Dzwoniłam. Kazałaś mi napisać”. W czasie spotkania operator przybija do łodzi Henryka ogłoszenie o wycofaniu jej jeszcze przed wieczornym kursem. |
 | R13.04 | Ostatnia poczta | The Last Mail Run | 50 | Henryk oddaje Idze ster, kiedy dźwig unosi już pustą sortownię w porcie. Gracz płynie pod jej przesuwającym się cieniem, odbiera płócienne worki z podestu i decyduje, gdzie pójdą listy. Na falochronie mieszkańcy sami podejmą worki i poprowadzą własny kurs za składkę. W urzędzie dowodem prawdziwych doręczeń można wywalczyć płatną trasę Henryka. Wtedy urząd przejmie imienną listę ocalałych adresów. Iga prowadzi pierwszy rejs. Przy workach na następny kurs mieszkanka wpisuje się kredą na zmianę albo Henryk podpisuje płatny grafik, a urzędniczka zabiera imienną listę. Gdy Iga wróci do latarni, w kuchni znajdzie dwie szklanki z niedopitą herbatą. |
+
+## R14. Falstart / False Start
+
+Od G056. Na starej przeprawie Mazur znowu stawia lampę startową. Pierwszą próbę urządził tu siedem lat temu. Zwyciężczyni do dzisiaj nie ma, puchar leży w bagażniku jednej z zawodniczek. [Cztery odcinki na ślizgaczach](falstart.md)
 
 ## Jak uniknąć zapychaczy
 

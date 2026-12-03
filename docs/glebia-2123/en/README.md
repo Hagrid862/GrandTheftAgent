@@ -8,7 +8,7 @@ To give the tug more range, Iga enters a night race with a power pack at stake. 
 
 Iga's brother Maks has made a promise of his own. He collected 180 for every worker he signed up for six months at sea. He told them the fare home was paid. When he finally reads them the fine print, they learn that anyone who quits loses the return ticket. Twenty-nine people on the barge *Wanda* want to go home. Seventeen want to take the job. All 46 are owed two weeks' pay. Once dispatcher Elżbieta Kłos has the footage and the list of workers who want to leave, she cancels the stop. On Friday, the ferry goes straight past the waiting families. By Saturday, Iga has time for one tow.
 
-The eight chapters contain 194 main missions. The target is 100 hours to reach one ending, plus 250 hours for 293 optional missions in the same career. That includes 24 hours for the original main missions and 76 for the new jobs between them. The 48 short side missions account for 10 hours. The city and coastal storylines each account for another 120. These are writing and level-design estimates. [Campaign design and pacing](../rozszerzenie/README.md) · [All mission titles and target minutes](missions.csv)
+The eight chapters contain 194 main missions. The target is 100 hours to reach one ending, plus 250 hours for 301 optional missions across 39 storylines in the same career. That includes 24 hours for the original main missions and 76 for the new jobs between them. The 48 short side missions account for 10 hours. The city and coastal storylines each account for another 120. These are writing and level-design estimates. [Campaign design and pacing](../rozszerzenie/README.md) · [All mission titles and target minutes](missions.csv)
 
 ## Chapters
 
@@ -78,6 +78,7 @@ Each row opens a complete storyline. Equipment comes with the job. The player ca
 | U10 | Dziewczyna z neonu | The Girl in Neon | G041 |
 | U11 | Dziewiąty tor | Lane Nine | G056 |
 | U12 | Randki pod syreną | Dates at the Shift Siren | G046 |
+| U13 | Wóz numer cztery | Unit Four | G034 |
 | R01 | Zmiana ratunkowa | Rescue Shift | G035 |
 | R02 | Liga odbić | Rebound League | G035 |
 | R03 | Biuro dwóch brzegów | Two Shores Office | G035 |
@@ -91,3 +92,10 @@ Each row opens a complete storyline. Equipment comes with the job. The player ca
 | R11 | Puchar objazdu | Detour Cup | G056 |
 | R12 | Rzeczy do słuchania | Things to Listen To | G056 |
 | R13 | Listy na dno | Return to Surface | G035 |
+| R14 | Falstart | False Start | G056 |
+
+In *Unit Four*, Weronika gets an invitation to accept a medal for the night of the flood. Her old patrol partner brings Iga his latest pension slip. He's still paying the penalty for leaving the register unguarded that same night. He wants his money back and has promised his grandson he'll be at the school play. Iga can take the patrol car to the ceremony without him or put the keys in the hands of the old shift. [Unit Four](../rozszerzenie/woz-numer-cztery.md)
+
+In *False Start*, a premature blast of Mazur's advertising streamers ruined a race seven years ago. The trophy is still in Teresa's trunk. Her old rival now coaches Teresa's daughter. This time Iga has her own boat on the starting line. Her appearance fee buys either a lamp and a handrail for the landing or a boat that stays at the club after Mazur's buyer takes the others away. [False Start](../rozszerzenie/falstart.md)
+
+In G057, Marta shows Iga a room with a balcony in the port Mazur sails to. If Iga looks through the photos, she recognizes the place when the landlord calls in G084. Marta tells her to rent it to the next person in line. When Iga reaches for Mazur's offer to take it off the table, Marta stops her. "I can find another room. I'd like us to pick the job together." [The floating garage](../kampania/05-wyspy-solne.md) · [The call before departure](../kampania/07-dwie-tygodniowki.md)

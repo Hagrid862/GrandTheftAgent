@@ -53,3 +53,11 @@ Elżbieta oferuje wypłaty całej załodze i zgodę na dwa postoje. W zamian chc
 ### G084. Zamknięcie zmiany
 
 Gracz zamyka nabrzeże na czas manewru. Trzy drogi do wyjścia wskazują różne osoby. Ula daje numer publicznej przystani, inspektorka oddaje klucz do firmowego sektora, Mazur stawia na stole swoją kopertę. Można je wszystkie obejrzeć i potem spokojnie wrócić do miasta. Sobotnie popołudnie zaczyna się dopiero po osobistym wezwaniu załogi na odprawę.
+
+Przy stole dzwoni telefon Marty. Właścicielka pokoju z balkonem ma drugą chętną. Może jeszcze poczekać, aż Marta dowie się, dokąd płynie. Gracz przycisza pracujący obok głośnik. Jeśli w G057 Iga obejrzała balkon, od razu poznaje zdjęcie na ekranie. W drugim przebiegu Marta pokazuje jej balkon po raz pierwszy.
+
+"To mam pani trzymać?" Głos z telefonu słychać teraz wyraźnie.
+
+"Niech ją pani wpuści", mówi Marta i odkłada telefon.
+
+Iga pyta, czy w takim razie może zabrać ze stołu kopertę Mazura. Marta przytrzymuje ją dłonią. "Pokój mogę znaleźć następny. Robotę chciałabym wybrać razem z tobą". Zsuwa kopertę między pozostałe oferty. Gracz wzywa ludzi na odprawę, kiedy sam skończy oglądać warunki.

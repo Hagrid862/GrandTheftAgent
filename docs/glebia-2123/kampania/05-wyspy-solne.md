@@ -40,6 +40,8 @@ Osa zabiera Igę do bazy paliwowej, gdzie dawny tunel dla aut kończy się gara�
 
 Gracz podczas próby zamienia się między autem obserwującym ładunek z grobli a łodzią przy pontonie na wyznaczonym postoju. Na koniec Mazur daje Idze podejść do własnej kasy. Może sprawdzić, ile z frachtu zostaje armatorowi po opłaceniu obsady i ile dałby jej jeden kontrakt. Marta zabiera ze stołu dwa firmowe breloki. Jeden wiesza nad pustym siedzeniem Igi.
 
+W drodze z garażu Marta pokazuje Idze na telefonie zdjęcie pokoju w porcie, do którego pływa Mazur. "Co tu kosztuje tyle pieniędzy?" Iga może przesunąć zdjęcie. Na drugim widać nieduży balkon i dwie koszule suszące się na wietrze. "U mnie koszula wisi dwa dni, a potem i tak śmierdzi paliwem", mówi Marta. Właścicielka trzyma pokój dla niej do soboty. Marta pozwala obejrzeć resztę zdjęć albo chowa telefon, kiedy Iga odda jej go po pierwszym. W obu wersjach zapamiętuje godzinę umówionej rozmowy.
+
 ### G058. Własne miejsce
 
 Po powrocie na „Wandę” Iga pomaga ludziom z próbnej zmiany przygotować kabiny. Pasażerowie z Wysp wracają zwykłym promem. Marta na prośbę Agnieszki montuje uchwyt na zdjęcie syna. Iga może posiedzieć z Maksem w jego ciasnej kajucie. Na biurku szkoła pilotów potwierdza przyjęcie pierwszej raty. Kolejna będzie wymagalna po wypłynięciu „Gryfa”.

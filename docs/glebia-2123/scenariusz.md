@@ -1,6 +1,6 @@
 # Na pusto
 
-Listopad 2123 roku. W Brzegowie Iga Majewska i Marta Wójcik kradną na wizji mały czerwony holownik. Chcą żyć z własnych przepraw. Kilka tygodni później redakcja, która zarobiła na ich ucieczce, sprzedaje armatorowi nagranie ich pierwszego przystanku. Brat Igi zostaje na barce z ludźmi, których sam zwerbował. Dwudziestu dziewięciu chce zejść, siedemnastu chce płynąć. Tego wieczoru obie grupy potrzebują tej samej kradzionej łodzi.
+W zalanym Brzegowie w 2123 roku grasz Igą Majewską, która na co dzień odbiera ludziom auta i łodzie za długi. Na transmitowanej aukcji kradniesz z Martą holownik, żeby otworzyć własną przeprawę. Twój brat Maks zwerbował załogę pływającej stoczni. Zarobił na każdym podpisie i obiecał ludziom powrót do domu, choć wiedział, że przy rezygnacji stracą bilet. Kiedy Żegluga Północna odwołuje ostatni postój, masz czas na jeden hol. Możesz oddać własną łódź w zamian za wypłaty i dwa postoje, wysadzić ludzi na oczach kamer i ryzykować ich zarobkiem albo odpłynąć z Martą po prywatny fracht. W porcie czekają rodziny, a część załogi naprawdę chce płynąć dalej do pracy.
 
 W ośmiu rozdziałach projektujemy **100 godzin do jednego zakończenia i 250 godzin pobocznych historii**. Misje G001–G096 prowadzą przez najważniejsze wydarzenia. Pomiędzy nimi Iga wykonuje nowe zlecenia oznaczone literą N. Gracz pozostaje Igą także wtedy, gdy oddaje kierownicę komuś innemu. Finał wybiera podczas G094. [Pełna kolejność, nowe historie i czasy misji](rozszerzenie/README.md) · [Grywalny obecnie prototyp na Maca](proba-macos.md)
 
