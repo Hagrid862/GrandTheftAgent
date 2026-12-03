@@ -94,7 +94,7 @@ void APortDriveCheck::Tick(float Delta)
             return;
         }
         Point = 0;
-        Photographed = false;
+        bTriedMovingHandoff = false;
         Enter(Run < 2 ? EStep::Route : EStep::Collision);
     }
     else if (Step == EStep::Route)
@@ -122,14 +122,14 @@ void APortDriveCheck::Tick(float Delta)
                                                          FMath::RadiansToDegrees(FMath::Atan2(To.Y, To.X)));
         const bool Braking = Last && Van->InBay();
         Key(PC, EKeys::SpaceBar, Braking);
-        Key(PC, EKeys::W, !Braking);
-        Key(PC, EKeys::A, !Braking && Error < -3);
-        Key(PC, EKeys::D, !Braking && Error > 3);
-        if (Braking && !Van->Stopped() && !Photographed)
+        Key(PC, Run == 0 ? EKeys::W : EKeys::Up, !Braking);
+        Key(PC, Run == 0 ? EKeys::A : EKeys::Left, !Braking && Error < -3);
+        Key(PC, Run == 0 ? EKeys::D : EKeys::Right, !Braking && Error > 3);
+        if (Braking && !Van->Stopped() && !bTriedMovingHandoff)
         {
             // An attempted hand-off at road speed must leave the mission active.
             Key(PC, EKeys::E, true);
-            Photographed = true;
+            bTriedMovingHandoff = true;
         }
         else
             Key(PC, EKeys::E, false);
@@ -168,19 +168,26 @@ void APortDriveCheck::Tick(float Delta)
             return;
         }
         ++Run;
-        Enter(Run <= 2 ? EStep::Pickup : EStep::Finish);
+        Enter(Run <= 2 ? EStep::Pickup : (Run == 3 ? EStep::FreeRoam : EStep::Finish));
     }
     else if (Step == EStep::Collision)
     {
-        Key(PC, EKeys::W, true);
-        if (Age > 8 && !CheckedWall)
+        const bool Reverse = bCheckedWall && !bReversed;
+        Key(PC, EKeys::W, !Reverse);
+        Key(PC, EKeys::S, Reverse);
+        if (Reverse && Pos.X < 1800 && Van->Speed < -200)
+        {
+            bReversed = true;
+            UE_LOG(LogTemp, Display, TEXT("PORT reversed clear of warehouse"));
+        }
+        if (Age > 8 && !bCheckedWall)
         {
             if (Pos.X < 1800 || Pos.X > 2440 || FMath::Abs(Van->Speed) > 30)
             {
                 Fail(TEXT("warehouse collision"));
                 return;
             }
-            CheckedWall = true;
+            bCheckedWall = true;
             UE_LOG(LogTemp, Display, TEXT("PORT warehouse collision held at %.0f cm"), Pos.X);
         }
         if (Van->Delivery == EDelivery::Missed)
@@ -192,12 +199,27 @@ void APortDriveCheck::Tick(float Delta)
     }
     else if (Step == EStep::Missed && Age > .6f)
     {
-        if (!CheckedWall || Van->SecondsLeft != 0 || Van->BestMargin != Record)
+        if (!bCheckedWall || !bReversed || Van->SecondsLeft != 0 || Van->BestMargin != Record)
         {
             Fail(TEXT("timeout state"));
             return;
         }
         Enter(EStep::Restart);
+    }
+    else if (Step == EStep::FreeRoam)
+    {
+        Key(PC, EKeys::Up, true);
+        if (Pos.X > 1200)
+        {
+            Release(PC);
+            if (Van->Delivery != EDelivery::Pickup || Van->SecondsLeft != APortVan::SailingTime)
+            {
+                Fail(TEXT("exploration started the timer before pickup"));
+                return;
+            }
+            UE_LOG(LogTemp, Display, TEXT("PORT free exploration and manual retry"));
+            Enter(EStep::Restart);
+        }
     }
     else if (Step == EStep::Finish && Age > .5f)
     {

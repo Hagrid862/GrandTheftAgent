@@ -21,17 +21,27 @@ def git(*args):
     return subprocess.check_output(["git", "-C", ROOT, *args], text=True).strip()
 
 def stop(process):
+    # A launcher can exit before a child that ignores TERM. Signal the whole
+    # group again even when wait() has already reaped the launcher.
+    def signal_group(sig):
+        for retry in range(10):
+            try:
+                os.killpg(process.pid, sig)
+                return
+            except ProcessLookupError:
+                return
+            except PermissionError:
+                # Darwin can briefly return EPERM for a group of exiting zombies.
+                if retry == 9:
+                    raise
+                time.sleep(.05)
+    signal_group(signal.SIGTERM)
     try:
-        os.killpg(process.pid, signal.SIGTERM)
-        end = time.monotonic() + 5
-        while time.monotonic() < end:
-            process.poll()
-            os.killpg(process.pid, 0)
-            time.sleep(.1)
-        os.killpg(process.pid, signal.SIGKILL)
-    except ProcessLookupError:
+        process.wait(timeout=3)
+    except subprocess.TimeoutExpired:
         pass
-    process.wait()
+    signal_group(signal.SIGKILL)
+    process.wait(timeout=5)
 
 def stage(name, command, folder, env, timeout, marker=None):
     print(name, flush=True)

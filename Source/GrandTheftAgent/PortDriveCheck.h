@@ -27,6 +27,7 @@ class APortDriveCheck : public AActor
         Restart,
         Collision,
         Missed,
+        FreeRoam,
         Finish
     };
     EStep Step = EStep::Ready;
@@ -37,8 +38,9 @@ class APortDriveCheck : public AActor
     float TotalTime = 0;
     float Record = -1;
     FVector Origin;
-    bool Photographed = false;
-    bool CheckedWall = false;
+    bool bTriedMovingHandoff = false;
+    bool bCheckedWall = false;
+    bool bReversed = false;
     TSet<FKey> Held;
     void Key(APlayerController *PC, FKey Key, bool Down);
     void Release(APlayerController *PC);
