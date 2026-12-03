@@ -4,6 +4,8 @@
 #include "PortSpeech.h"
 #include "PortText.h"
 #include "Components/InputComponent.h"
+#include "Engine/StaticMeshActor.h"
+#include "Engine/StaticMesh.h"
 #include "EngineUtils.h"
 #include "Kismet/GameplayStatics.h"
 #include "Kismet/KismetSystemLibrary.h"
@@ -36,6 +38,23 @@ TConstArrayView<FPortScriptLine> Lines(ERehearsalScene Scene)
     default: return {};
     }
 }
+
+AStaticMeshActor *RecoveryAnchor(UWorld *World, const TCHAR *Tag, const FVector &Location, const FVector &Scale)
+{
+    auto *Actor = World->SpawnActor<AStaticMeshActor>(Location, FRotator::ZeroRotator);
+    auto *Cube = LoadObject<UStaticMesh>(nullptr, TEXT("/Engine/BasicShapes/Cube.Cube"));
+    if (!Actor || !Cube)
+    {
+        if (Actor)
+            Actor->Destroy();
+        return nullptr;
+    }
+    Actor->GetStaticMeshComponent()->SetStaticMesh(Cube);
+    Actor->GetStaticMeshComponent()->SetMobility(EComponentMobility::Movable);
+    Actor->SetActorScale3D(Scale);
+    Actor->Tags.Add(FName(Tag));
+    return Actor;
+}
 }
 
 ARehearsalGame::ARehearsalGame()
@@ -55,14 +74,63 @@ void ARehearsalGame::Tick(float D)
         Ewa = PC ? Cast<APortPerson>(PC->GetPawn()) : nullptr;
         if (!Ewa)
             return;
+        bProtectSave = !RehearsalSave::Load(Progress);
+        bSaveWarning = bProtectSave;
+#if !UE_BUILD_SHIPPING
+        if (FParse::Param(FCommandLine::Get(), TEXT("EwaRemoveBoard")))
+        {
+            for (TActorIterator<AActor> It(GetWorld()); It; ++It)
+                if (It->ActorHasTag(TEXT("EwaBoard")))
+                {
+                    It->Destroy();
+                    break;
+                }
+        }
+        const bool bMoveAnchors = FParse::Param(FCommandLine::Get(), TEXT("EwaMoveAnchors"));
+        const bool bReplaceBoard = FParse::Param(FCommandLine::Get(), TEXT("EwaReplaceBoard"));
+#endif
+        TArray<AActor *> Curtains, Boards, Buses;
         for (TActorIterator<AActor> It(GetWorld()); It; ++It)
         {
-            if (It->ActorHasTag(TEXT("EwaCurtain"))) Curtain = *It;
-            if (It->ActorHasTag(TEXT("EwaBoard"))) Board = *It;
-            if (It->ActorHasTag(TEXT("EwaBus"))) Bus = *It;
+#if !UE_BUILD_SHIPPING
+            if (bMoveAnchors && (It->ActorHasTag(TEXT("EwaCurtain")) || It->ActorHasTag(TEXT("EwaBoard")) ||
+                                 It->ActorHasTag(TEXT("EwaBus"))))
+            {
+                It->SetActorLocation(It->GetActorLocation() + FVector(80, 60, 0));
+                bRelocatedAnchor = true;
+            }
+            if (bReplaceBoard && It->ActorHasTag(TEXT("EwaBoard")))
+            {
+                auto *Replacement = LoadObject<UStaticMesh>(nullptr, TEXT("/Engine/BasicShapes/Sphere.Sphere"));
+                auto *MeshActor = Cast<AStaticMeshActor>(*It);
+                if (Replacement && MeshActor)
+                {
+                    MeshActor->GetStaticMeshComponent()->SetStaticMesh(Replacement);
+                    bReplacedAnchor = true;
+                }
+            }
+#endif
+            if (It->ActorHasTag(TEXT("EwaCurtain"))) Curtains.Add(*It);
+            if (It->ActorHasTag(TEXT("EwaBoard"))) Boards.Add(*It);
+            if (It->ActorHasTag(TEXT("EwaBus"))) Buses.Add(*It);
         }
-        if (!ensure(Curtain && Board && Bus))
+        auto ResolveAnchor = [&](TArray<AActor *> &Matches, const TCHAR *Tag, FVector Location, FVector Scale) -> AActor * {
+            if (Matches.Num() == 1)
+                return Matches[0];
+            for (AActor *Match : Matches)
+                Match->Destroy();
+            bRecoveredAnchor = true;
+            UE_LOG(LogTemp, Warning, TEXT("REHEARSAL anchor-recovery tag=%s cause=%s checkpoint=%d choice=%d"), Tag,
+                   Matches.IsEmpty() ? TEXT("missing") : TEXT("duplicate"), int32(Progress.Step), int32(Progress.Choice));
+            return RecoveryAnchor(GetWorld(), Tag, Location, Scale);
+        };
+        Curtain = ResolveAnchor(Curtains, TEXT("EwaCurtain"), FVector(-2750, -473, 131.5), FVector(4.08, .13, 2.15));
+        Board = ResolveAnchor(Boards, TEXT("EwaBoard"), FVector(2530, -378, 142.5), FVector(.64, .06, .55));
+        Bus = ResolveAnchor(Buses, TEXT("EwaBus"), FVector(-3430, 160, 123), FVector(5.8, 1.86, 1.52));
+        if (!Curtain || !Board || !Bus)
         {
+            UE_LOG(LogTemp, Error, TEXT("REHEARSAL required scene anchors could not be recovered; save retained"));
+            bSaveWarning = true;
             SetActorTickEnabled(false);
             return;
         }
@@ -81,8 +149,6 @@ void ARehearsalGame::Tick(float D)
         Lena = Person(LenaBakery, EPortRole::Child, .78, 80);
         Person({2190, -451, 61}, EPortRole::Korda, .66, 75);
         Person({2545, -485, 93}, EPortRole::Ala, 1, 115);
-        bProtectSave = !RehearsalSave::Load(Progress);
-        bSaveWarning = bProtectSave;
         bReady = true;
         Arrange(true);
 #if !UE_BUILD_SHIPPING

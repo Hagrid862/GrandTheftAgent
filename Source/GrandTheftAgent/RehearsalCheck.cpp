@@ -54,7 +54,10 @@ void ARehearsalCheck::Tick(float D)
     auto ValidEnd = [&]{
         return Game->Progress.Step == ERehearsalStep::Done && Game->HasBusArrived() && !Game->bSaveWarning &&
                Game->Progress.Choice == ExpectedChoice &&
-               Game->Maja->IsHidden() == !Mic && FVector::Dist2D(Game->Board->GetActorLocation(), Game->Socket) < 70;
+               Game->Maja->IsHidden() == !Mic && FVector::Dist2D(Game->Board->GetActorLocation(), Game->Socket) < 70 &&
+               (!FParse::Param(FCommandLine::Get(), TEXT("EwaRemoveBoard")) || Game->bRecoveredAnchor) &&
+               (!FParse::Param(FCommandLine::Get(), TEXT("EwaMoveAnchors")) || Game->bRelocatedAnchor) &&
+               (!FParse::Param(FCommandLine::Get(), TEXT("EwaReplaceBoard")) || Game->bReplacedAnchor);
     };
     if (!bConfigurationValid) { Finish(false); return; }
     if (FParse::Param(FCommandLine::Get(), TEXT("EwaResume"))) { Finish(ValidEnd()); return; }
