@@ -73,7 +73,6 @@ def media_evidence(log, capture, run_folder, container_data, launch_time_ns):
         evidence["errors"].append("No DISTRICT_MEDIA run ID was logged")
         return evidence
 
-    container_root = container_data.resolve()
     cache_dir = (container_data / "Library/Caches").resolve()
     screen_dir = (capture / "screens").resolve()
     if not screen_dir.is_relative_to(cache_dir):
@@ -87,8 +86,10 @@ def media_evidence(log, capture, run_folder, container_data, launch_time_ns):
                       "walk_return": f"PortDistrictMedia_{run_id}_cycle0_walk_return.wav"}
     if audio_dirs:
         audio_dir = Path(audio_dirs[-1]).resolve()
-        if not audio_dir.is_relative_to(container_root):
-            evidence["errors"].append("Logged master audio directory is outside this app container")
+        profile_dir = (capture / "profile").resolve()
+        expected_audio_dir = (profile_dir / "Saved/BouncedWavFiles").resolve()
+        if audio_dir != expected_audio_dir or not audio_dir.is_relative_to(profile_dir):
+            evidence["errors"].append("Logged master audio directory is outside this run's isolated profile")
         else:
             found = {}
             for logged_run, window, raw_path in stops:
