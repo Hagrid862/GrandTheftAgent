@@ -354,26 +354,17 @@ bool ARehearsalGame::BusWouldHitEwaAt(const FVector &BusLocation) const
 {
     if (!Bus || !Ewa)
         return false;
-    const auto *BusCollider = Cast<UPrimitiveComponent>(Bus->GetRootComponent());
-    const auto *PlayerCapsule = Cast<UCapsuleComponent>(Ewa->GetRootComponent());
-    if (!BusCollider || !PlayerCapsule)
-        return false;
+    auto *BusBody = CastChecked<UPrimitiveComponent>(Bus->GetRootComponent());
+    const auto *Capsule = Ewa->GetCapsuleComponent();
+    const FVector Position = Capsule->GetComponentLocation();
+    const FVector Translation = BusLocation - Bus->GetActorLocation();
+    if (Translation.IsNearlyZero())
+        return BusBody->OverlapComponent(Position, Capsule->GetComponentQuat(), Capsule->GetCollisionShape());
 
-    const FVector BusDelta = BusLocation - Bus->GetActorLocation();
-    const FVector PlayerLocation = Ewa->GetActorLocation();
-    const FVector Start = PlayerLocation - BusDelta;
-    FCollisionQueryParams Query(SCENE_QUERY_STAT(RehearsalBusYield), false);
-    for (TActorIterator<AActor> It(GetWorld()); It; ++It)
-    {
-        if (*It != Bus)
-            Query.AddIgnoredActor(*It);
-    }
-    if (BusDelta.IsNearlyZero())
-        return GetWorld()->OverlapBlockingTestByChannel(PlayerLocation, Ewa->GetActorQuat(), ECC_Pawn,
-                                                         PlayerCapsule->GetCollisionShape(), Query);
+    // Move the capsule in the bus's frame of reference to test the whole step.
     FHitResult Hit;
-    return GetWorld()->SweepSingleByChannel(Hit, Start, PlayerLocation, Ewa->GetActorQuat(), ECC_Pawn,
-                                             PlayerCapsule->GetCollisionShape(), Query);
+    return BusBody->SweepComponent(Hit, Position, Position - Translation, Capsule->GetComponentQuat(),
+                                   Capsule->GetCollisionShape());
 }
 bool ARehearsalGame::Choosing() const
 {
