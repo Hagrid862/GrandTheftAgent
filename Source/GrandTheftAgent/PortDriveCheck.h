@@ -82,11 +82,28 @@ class APortDriveCheck : public AActor
     void ReportBridge();
     struct
     {
-        bool Enabled = false, Returning = false;
+        enum class EPhase : uint8
+        {
+            WalkToPort,
+            WalkToVan,
+            EnterVan,
+            Drive,
+            SettleVehiclePort,
+            ExitVan,
+            WalkToGrobla,
+            SettlePort,
+            SettleGrobla
+        };
+        bool Enabled = false;
+        EPhase Phase = EPhase::WalkToPort;
+        bool SawVehicleLoaded = false, SawVehicleUnloaded = false, SawVehicleLevelObject = false;
         int32 Cycle = 0;
         TWeakObjectPtr<ULevelStreaming> Stream;
         TWeakObjectPtr<ULevel> LastVisibleLevel;
+        TWeakObjectPtr<ULevel> VehicleLoadedLevel;
         double TransitionStart = 0, TransitionMs = -1, SettleUntil = 0;
+        double MaxObservedTransitionMs = 0;
+        double VehiclePeakSpeedKmh = 0;
         int32 FirstObjects[2]{};
         double FirstMiB[2]{};
     } District;
