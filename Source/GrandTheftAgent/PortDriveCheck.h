@@ -1,14 +1,10 @@
 #pragma once
-
 #include "CoreMinimal.h"
 #include "GameFramework/Actor.h"
 #include "InputCoreTypes.h"
 #include "PortDriveCheck.generated.h"
-
-class APortVan;
 class APlayerController;
-
-// Spawned by -PortDriveTest in a Development build. It operates the player's keyboard bindings.
+class APortGame;
 UCLASS(NotBlueprintable, Transient)
 class APortDriveCheck : public AActor
 {
@@ -20,31 +16,31 @@ class APortDriveCheck : public AActor
   private:
     enum class EStep
     {
-        Ready,
-        Pickup,
-        Route,
-        Delivery,
-        Restart,
-        Collision,
-        Missed,
-        FreeRoam,
-        Finish
+        Offer,
+        Board,
+        ToAla,
+        Leave,
+        Meet,
+        Read,
+        BoardAgain,
+        ToContact,
+        LeaveAgain,
+        Decide,
+        Return,
+        Open,
+        Replay,
+        Done
     };
-    EStep Step = EStep::Ready;
-    int32 Run = 0;
-    int32 Point = 0;
-    int32 Frames = 0;
+    EStep Step = EStep::Offer;
+    int32 Run = 0, Point = 0, Frames = 0;
     float Age = 0;
-    float TotalTime = 0;
-    float Record = -1;
-    FVector Origin;
-    bool bTriedMovingHandoff = false;
-    bool bCheckedWall = false;
-    bool bReversed = false;
+    bool AwaitingCancel = false, Cancelled = false, TriedMovingExit = false, SawEvidence = false;
     TSet<FKey> Held;
-    void Key(APlayerController *PC, FKey Key, bool Down);
-    void Release(APlayerController *PC);
-    void Enter(EStep Next);
-    void Fail(const TCHAR *Reason);
+    void Key(APlayerController *PC, FKey Button, bool Down);
+    void Next(APlayerController *PC, EStep NextStep);
+    void Fail(const TCHAR *What);
     void Photo(const TCHAR *Name);
+    void Press(APlayerController *PC, FKey Button);
+    bool Walk(APlayerController *PC, APortGame *Game, FVector Target, float Radius);
+    bool Drive(APlayerController *PC, APortGame *Game, const TArray<FVector2D> &Route);
 };

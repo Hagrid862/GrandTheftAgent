@@ -1,27 +1,17 @@
-# Basen Siedem
+# Pierwsza sesja „Martwej zmiany”
 
-W porcie czeka furgon kina objazdowego. Kino na wyspie ma już początek filmu. Ostatnią szpulę trzeba dostarczyć na prom przy bramie 7. Gracz ma poczuć, że zna drogę lepiej po drugim kursie. Po każdej dostawie widzi zapas czasu i swój najlepszy wynik w tej sesji.
+Gracz poznaje Igę przy zamkniętym warsztacie. Korda proponuje jej klucze w zamian za księgę wypłat. W hali 03 Ala pokazuje wczorajszy wpis z nazwiskiem ojca Igi, osiem miesięcy po jego śmierci. Gracz może zawieźć księgę Kordzie albo do Radia Rysa. Odbiorcę wybiera w chwili przekazania oryginału. Po obu zakończeniach może zostać w porcie.
 
-## Pierwszy kurs
+## Próba z trzema osobami
 
-Gracz zaczyna za kierownicą przy dyspozytorni. Przed odbiorem może poznać sterowanie i obejrzeć port. Odbiór szpuli uruchamia zegar odpłynięcia. Szersze nabrzeże daje miejsce na rozpędzenie furgonu, a skrót między halami wymaga zmiany kierunku. Gracz może zawrócić, zmienić trasę i wrócić do celu. Przy bramie musi zwolnić, żeby przekazać szpulę załodze. Spóźnienie kończy kurs. Ponowienie jest dostępne w każdym momencie.
+Każda osoba zaczyna w nowym procesie. Zanotuj wersję gry i doświadczenie z grami na klawiaturze. Po uruchomieniu oddaj klawiaturę. Daj graczowi do dziesięciu minut na pierwsze przejście. Pomoc, o którą poprosi, zapisz razem z miejscem utknięcia.
 
-Kamera patrzy na port z góry i zachowuje kierunek świata. To krótka gra dla osób, które lubią wybierać drogę i poprawiać własny przejazd. Pierwsza wersja obejmuje jeden furgon, jeden załadunek, dwie drogi i jeden prom. Ruch uliczny i kolejne zlecenia czekają na wynik próby. Prace M1 obejmują jeden samodzielny build macOS i jedną rundę poprawek pierwszej sesji, przy limicie 0 zł nowych wydatków. Limit techniczny tej iteracji wynosi dwie godziny pracy i jedną poprawkę po oględzinach. Na decyzję po próbie przewidziany jest dzień rozegrania trzeciej ważnej sesji. Na pierwszą sesję z graczem rezerwujemy pięć minut i dodatkowe pięć na rozmowę.
+Obserwuj, czy gracz umie ruszyć z miejsca po rozmowie, znaleźć Alę, wysiąść i otworzyć księgę. Po spotkaniu z Alą zapytaj „Co cię zdziwiło w księdze? Co możesz teraz zrobić?”. Poczekaj z podpowiedzią o drugim odbiorcy. Zanotuj wybór i to, czy gracz sprawdził jego skutek w porcie. Po finale zapytaj, czego Iga się wyrzekła.
 
-## Uwagi z przeglądu koncepcji
-
-Trzy niezależne recenzje GPT-6.2 Astra dotyczyły stawki kursu, widoczności rozwidlenia i pierwszej interakcji. Stąd ostatnia szpula dla kina, dwie podpisane drogi widoczne na starcie, żółta brama z numerem 7, podpowiedź hamowania i rekord zapasu czasu. Po pierwszych przejazdach kamera została oddalona, a obie drogi dostały własną farbę na asfalcie.
-
-## Próba z graczami
-
-Hipoteza M1 jest taka, że nowy gracz po odbiorze szpuli sam rozpozna wybór drogi, dojedzie na prom i zechce wypróbować inny przejazd. Przed pierwszą próbą przygotuj trzy osoby spoza zespołu. Zapisz, czy grają w gry samochodowe i czy zwykle używają klawiatury. Każda osoba zaczyna w nowym procesie i dostaje do dwóch prób. Obserwator uruchamia aplikację, oddaje klawiaturę i milczy. Odtworzenie po awarii stanowiska wymaga nowej osoby, jeżeli zna już rozwidlenie.
-
-| Sesja | Build i doświadczenie | Czas do wyboru drogi | Odbiór, rozpoznane drogi, wynik | Pomoc lub utknięcie | Dobrowolny kolejny kurs i powód |
+| Sesja | Build, doświadczenie | Pierwsze utknięcie lub pomoc | Co gracz zrozumiał przy hali 03 | Wybór, zauważony skutek | Czy sam zaczął ponownie |
 | --- | --- | --- | --- | --- | --- |
 | 1 | | | | | |
 | 2 | | | | | |
 | 3 | | | | | |
 
-Do rozwinięcia pętli potrzeba co najmniej dwóch osób, które samodzielnie odbiorą szpulę, rozpoznają obie drogi i dostarczą film w maksymalnie dwóch próbach. Co najmniej dwie powinny po wyniku wybrać kolejny kurs. Po grze zapytaj, dlaczego wybrały daną trasę i czy chciałyby zagrać ponownie. Zapisz odpowiedź osobno od tego, co zrobiły. Jeśli dwie wskażą ten sam problem, popraw go i powtórz próbę na nowej grupie. Gdy po poprawce nadal brakuje chęci do kolejnego kursu, wróć do wyboru aktywności. Automatyczny przejazd nie wypełnia żadnego wiersza tej tabeli.
-
-Gra przechowuje rekord wyłącznie w pamięci procesu. Przy próbie użyj numerów sesji. Logi Development można znaleźć w katalogu użytkownika gry i usunąć po analizie. Nie przesyłaj logów uczestników do publicznego zgłoszenia bez sprawdzenia ich treści.
+Do rozwinięcia rozdziału potrzeba co najmniej dwóch osób, które bez podpowiedzi dojdą do jednego z finałów, wskażą obu odbiorców i wyjaśnią, co stało się z warsztatem. Jeśli dwie utkną w tym samym miejscu, popraw tę scenę i sprawdź ją z kolejnymi osobami. Wpisz do tabeli obserwacje z rozegranych sesji. Zgłoszenie #15 służy do zapisania wyniku i decyzji o dalszych pracach.

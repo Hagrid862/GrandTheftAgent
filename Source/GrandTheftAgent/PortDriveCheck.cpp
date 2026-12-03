@@ -1,10 +1,11 @@
 #include "PortDriveCheck.h"
+#include "PortGame.h"
+#include "PortPerson.h"
 #include "PortVan.h"
 #include "Engine/Engine.h"
 #include "Engine/GameViewportClient.h"
 #include "GameFramework/PlayerController.h"
 #include "InputKeyEventArgs.h"
-#include "Misc/Paths.h"
 #include "UnrealClient.h"
 
 APortDriveCheck::APortDriveCheck()
@@ -12,7 +13,6 @@ APortDriveCheck::APortDriveCheck()
     PrimaryActorTick.bCanEverTick = true;
     PrimaryActorTick.TickGroup = TG_PostPhysics;
 }
-
 void APortDriveCheck::Key(APlayerController *PC, FKey Button, bool Down)
 {
     if (Held.Contains(Button) == Down)
@@ -25,206 +25,261 @@ void APortDriveCheck::Key(APlayerController *PC, FKey Button, bool Down)
                                     Down ? IE_Pressed : IE_Released, Down ? 1.f : 0.f, false,
                                     FPlatformTime::Cycles64()));
 }
-
-void APortDriveCheck::Release(APlayerController *PC)
+void APortDriveCheck::Next(APlayerController *PC, EStep NewStep)
 {
-    for (const FKey &Button : Held.Array())
-        Key(PC, Button, false);
-}
-
-void APortDriveCheck::Enter(EStep Next)
-{
-    Step = Next;
+    for (FKey K : Held.Array())
+        Key(PC, K, false);
+    Step = NewStep;
     Age = 0;
     Frames = 0;
+    Point = 0;
+    UE_LOG(LogTemp, Display, TEXT("PORT test run=%d step=%d"), Run, int(Step));
 }
-
-void APortDriveCheck::Fail(const TCHAR *Reason)
+void APortDriveCheck::Fail(const TCHAR *What)
 {
-    UE_LOG(LogTemp, Error, TEXT("PORT_DRIVE_TEST FAIL run=%d point=%d step=%d %s"), Run, Point, (int32)Step, Reason);
-    FPlatformMisc::RequestExitWithStatus(false, 1, TEXT("PortDriveCheck failed"));
+    const auto P = GetWorld()->GetFirstPlayerController()->GetPawn()->GetActorLocation();
+    UE_LOG(LogTemp, Error, TEXT("PORT_STORY_TEST FAIL %s step=%d run=%d point=%d pos=%.0f,%.0f"), What, int(Step), Run,
+           Point, P.X, P.Y);
     SetActorTickEnabled(false);
+    FPlatformMisc::RequestExitWithStatus(false, 1, TEXT("Story check failed"));
 }
-
 void APortDriveCheck::Photo(const TCHAR *Name)
 {
     FString Dir;
     if (FParse::Value(FCommandLine::Get(), TEXT("PortScreens="), Dir))
         FScreenshotRequest::RequestScreenshot(FPaths::Combine(Dir, FString(Name) + TEXT(".png")), false, false);
 }
-
-void APortDriveCheck::Tick(float Delta)
+void APortDriveCheck::Press(APlayerController *PC, FKey K)
 {
-    Super::Tick(Delta);
-    Age += Delta;
-    TotalTime += Delta;
+    Key(PC, K, Frames % 14 == 1);
+}
+bool APortDriveCheck::Walk(APlayerController *PC, APortGame *G, FVector Target, float Radius)
+{
+    FVector To = Target - G->Iga->GetActorLocation();
+    const bool Reached = To.SizeSquared2D() < FMath::Square(Radius);
+    To = FRotator(0, G->Iga->ViewYaw(), 0).UnrotateVector(To).GetSafeNormal2D();
+    Key(PC, EKeys::LeftShift, !Reached);
+    Key(PC, EKeys::W, !Reached && To.X > .38);
+    Key(PC, EKeys::S, !Reached && To.X < -.38);
+    Key(PC, EKeys::D, !Reached && To.Y > .38);
+    Key(PC, EKeys::A, !Reached && To.Y < -.38);
+    return Reached;
+}
+bool APortDriveCheck::Drive(APlayerController *PC, APortGame *G, const TArray<FVector2D> &Route)
+{
+    const FVector P = G->Van->GetActorLocation();
+    FVector2D To = Route[Point] - FVector2D(P.X, P.Y);
+    const bool Last = Point == Route.Num() - 1;
+    if (!Last && To.Size() < 380)
+    {
+        ++Point;
+        return false;
+    }
+    const bool Brake = Last && To.Size() < 480;
+    const double Err =
+        FMath::FindDeltaAngleDegrees(G->Van->GetActorRotation().Yaw, FMath::RadiansToDegrees(FMath::Atan2(To.Y, To.X)));
+    Key(PC, EKeys::W, !Brake);
+    Key(PC, EKeys::SpaceBar, Brake);
+    Key(PC, EKeys::A, !Brake && Err < -3);
+    Key(PC, EKeys::D, !Brake && Err > 3);
+    return Brake && G->Van->Stopped();
+}
+void APortDriveCheck::Tick(float D)
+{
+    Super::Tick(D);
+    Age += D;
     ++Frames;
-    if (TotalTime > 145)
+    auto *G = GetWorld()->GetAuthGameMode<APortGame>();
+    auto *PC = GetWorld()->GetFirstPlayerController();
+    if (!G || !PC || !G->Iga || !GEngine->GameViewport)
+        return;
+    if (Age > 43)
     {
-        Fail(TEXT("scenario deadline"));
+        Fail(TEXT("step deadline"));
         return;
     }
-    APlayerController *PC = GetWorld()->GetFirstPlayerController();
-    APortVan *Van = PC ? Cast<APortVan>(PC->GetPawn()) : nullptr;
-    if (!Van || !GEngine->GameViewport)
-        return;
-    const FVector Pos = Van->GetActorLocation();
-    if (Step == EStep::Ready)
+    static const TArray<FVector2D> Shed{{1410, 2070}, {5270, 2120}, {5850, 1770}, {7070, 760}};
+    static const TArray<FVector2D> Gate{{8840, 780}, {10400, 930}, {11800, 30}};
+    static const TArray<FVector2D> Radio{{9300, 800}, {10300, 200}, {10300, -2120}, {9400, -3490}};
+    static const TArray<FVector> Home{{12100, 1350, 0}, {10250, 1050, 0}, {6700, 790, 0}, {5720, 2080, 0},
+                                      {1650, 2080, 0},  {460, 590, 0},    {-335, 650, 0}};
+    switch (Step)
     {
-        if (Frames == 20)
-            Photo(TEXT("01-dispatch"));
-        if (Age < 1.f)
-            return;
-        Origin = Pos;
-        if (!Van->InBay() || Van->Delivery != EDelivery::Pickup)
+    case EStep::Offer:
+        if (!G->Shutter || !G->OnAirLamp || G->Driving())
         {
-            Fail(TEXT("start bay"));
+            Fail(TEXT("initial world"));
             return;
         }
-        Enter(EStep::Pickup);
-    }
-    else if (Step == EStep::Pickup)
-    {
-        Key(PC, EKeys::E, Frames <= 2);
-        if (Frames < 5)
-            return;
-        if (Van->Delivery != EDelivery::Driving)
+        if (Run == 0 && Frames == 55)
+            Photo(TEXT("01-korda"));
+        if (Age > .95)
+            Press(PC, EKeys::E);
+        if (G->Chapter == EChapter::Ledger)
+            Next(PC, EStep::Board);
+        break;
+    case EStep::Board:
+    case EStep::BoardAgain:
+        if (G->Driving())
         {
-            Fail(TEXT("pickup through E"));
+            Next(PC, Step == EStep::Board ? EStep::ToAla : EStep::ToContact);
+            break;
+        }
+        if (Walk(PC, G, G->Van->GetActorLocation(), 265))
+            Press(PC, EKeys::F);
+        break;
+    case EStep::ToAla:
+        if (!G->Driving())
+        {
+            Fail(TEXT("exited moving van"));
             return;
         }
-        Point = 0;
-        bTriedMovingHandoff = false;
-        Enter(Run < 2 ? EStep::Route : EStep::Collision);
-    }
-    else if (Step == EStep::Route)
-    {
-        static const TArray<FVector2D> Short{{1450, 2080}, {5250, 2150}, {5830, 1850},
-                                             {6750, 805},  {9150, 805},  {11740, 0}};
-        static const TArray<FVector2D> Quay{{1300, -3450}, {3300, -3760}, {9200, -3760}, {10900, -1250}, {11740, 0}};
-        const auto &Path = Run == 0 ? Short : Quay;
-        if (Van->Delivery != EDelivery::Driving)
+        if (!TriedMovingExit && G->Van->Speed > 750)
         {
-            Fail(TEXT("lost delivery during route"));
-            return;
-        }
-        FVector2D To = Path[Point] - FVector2D(Pos.X, Pos.Y);
-        const bool Last = Point == Path.Num() - 1;
-        if (!Last && To.Size() < 405)
-        {
-            ++Point;
-            if (Point == 2)
-                Photo(Run == 0 ? TEXT("02-warehouses") : TEXT("04-quayside"));
-            UE_LOG(LogTemp, Display, TEXT("PORT waypoint route=%d point=%d pos=%.0f,%.0f"), Run, Point, Pos.X, Pos.Y);
-            return;
-        }
-        const float Error = FMath::FindDeltaAngleDegrees(Van->GetActorRotation().Yaw,
-                                                         FMath::RadiansToDegrees(FMath::Atan2(To.Y, To.X)));
-        const bool Braking = Last && Van->InBay();
-        Key(PC, EKeys::SpaceBar, Braking);
-        Key(PC, Run == 0 ? EKeys::W : EKeys::Up, !Braking);
-        Key(PC, Run == 0 ? EKeys::A : EKeys::Left, !Braking && Error < -3);
-        Key(PC, Run == 0 ? EKeys::D : EKeys::Right, !Braking && Error > 3);
-        if (Braking && !Van->Stopped() && !bTriedMovingHandoff)
-        {
-            // An attempted hand-off at road speed must leave the mission active.
-            Key(PC, EKeys::E, true);
-            bTriedMovingHandoff = true;
+            Key(PC, EKeys::F, true);
+            TriedMovingExit = true;
         }
         else
+            Key(PC, EKeys::F, false);
+        if (Run == 0 && Frames == 130)
+            Photo(TEXT("02-drive"));
+        if (Drive(PC, G, Shed))
+            Next(PC, EStep::Leave);
+        break;
+    case EStep::Leave:
+    case EStep::LeaveAgain:
+        if (G->Driving())
+            Press(PC, EKeys::F);
+        else
+            Next(PC, Step == EStep::Leave ? EStep::Meet : EStep::Decide);
+        break;
+    case EStep::Meet:
+        if (G->Talking())
+        {
+            Next(PC, EStep::Read);
+            break;
+        }
+        if (Walk(PC, G, G->Ala->GetActorLocation(), 200))
+            Press(PC, EKeys::E);
+        break;
+    case EStep::Read:
+        if (G->Page == 2 && !SawEvidence)
+        {
+            SawEvidence = true;
+            Photo(TEXT("03-ledger"));
+        }
+        Press(PC, EKeys::E);
+        if (G->Chapter == EChapter::Choose)
+        {
+            if (!SawEvidence || !G->HasBook())
+            {
+                Fail(TEXT("ledger clue"));
+                return;
+            }
+            Next(PC, EStep::BoardAgain);
+        }
+        break;
+    case EStep::ToContact:
+        if (Drive(PC, G, Run == 0 ? Gate : Radio))
+            Next(PC, EStep::LeaveAgain);
+        break;
+    case EStep::Decide: {
+        if (G->Chapter == EChapter::Keys)
+        {
+            if (!Cancelled || Run)
+            {
+                Fail(TEXT("unexpected keys"));
+                return;
+            }
+            Next(PC, EStep::Return);
+            break;
+        }
+        if (G->Chapter == EChapter::OnAir)
+        {
+            if (!Run || !Cancelled || G->OnAirLamp->IsHidden() || !G->Shutter->GetActorEnableCollision())
+            {
+                Fail(TEXT("radio consequence"));
+                return;
+            }
+            Next(PC, EStep::Done);
+            break;
+        }
+        if (AwaitingCancel)
+        {
+            Key(PC, EKeys::BackSpace, false);
+            if (G->Talking() || G->Chapter != EChapter::Choose || !G->HasBook())
+            {
+                Fail(TEXT("could not leave with book"));
+                return;
+            }
+            AwaitingCancel = false;
+            Cancelled = true;
+        }
+        if (!G->Talking())
+        {
+            if (Walk(PC, G, (Run == 0 ? G->Korda : G->Rysa)->GetActorLocation(), 200))
+                Press(PC, EKeys::E);
+        }
+        else if (!Cancelled && G->LastLine())
+        {
             Key(PC, EKeys::E, false);
-        if (Braking && Van->Stopped() && Frames > 1)
-        {
-            Release(PC);
-            Enter(EStep::Delivery);
+            Key(PC, EKeys::BackSpace, true);
+            AwaitingCancel = true;
         }
+        else
+        {
+            Key(PC, EKeys::BackSpace, false);
+            Press(PC, EKeys::E);
+        }
+        break;
     }
-    else if (Step == EStep::Delivery)
-    {
-        Key(PC, EKeys::E, Frames >= 3 && Frames <= 5);
-        if (Frames == 15)
-            Photo(TEXT("03-delivery"));
-        if (Age < .8f)
-            return;
-        if (Van->Delivery != EDelivery::Delivered || Van->BestMargin < Van->SecondsLeft)
+    case EStep::Return:
+        if (Walk(PC, G, Home[Point], Point == Home.Num() - 1 ? 145 : 95))
         {
-            Fail(TEXT("delivery result"));
-            return;
+            if (++Point == Home.Num())
+                Next(PC, EStep::Open);
         }
-        UE_LOG(LogTemp, Display, TEXT("PORT route %s passed in %.2fs"), Run == 0 ? TEXT("warehouses") : TEXT("quay"),
-               APortVan::SailingTime - Van->SecondsLeft);
-        Record = Van->BestMargin;
-        Enter(EStep::Restart);
-    }
-    else if (Step == EStep::Restart)
-    {
-        Key(PC, EKeys::R, Frames <= 2);
-        if (Frames < 6)
-            return;
-        if (Van->Delivery != EDelivery::Pickup || FVector::Dist(Pos, Origin) > 2.f || Van->Speed != 0 ||
-            Van->SecondsLeft != APortVan::SailingTime || Van->BestMargin != Record)
+        break;
+    case EStep::Open:
+        Press(PC, EKeys::E);
+        if (G->Chapter == EChapter::Home)
         {
-            Fail(TEXT("retry failed to restore start"));
-            return;
-        }
-        ++Run;
-        Enter(Run <= 2 ? EStep::Pickup : (Run == 3 ? EStep::FreeRoam : EStep::Finish));
-    }
-    else if (Step == EStep::Collision)
-    {
-        const bool Reverse = bCheckedWall && !bReversed;
-        Key(PC, EKeys::W, !Reverse);
-        Key(PC, EKeys::S, Reverse);
-        if (Reverse && Pos.X < 1800 && Van->Speed < -200)
-        {
-            bReversed = true;
-            UE_LOG(LogTemp, Display, TEXT("PORT reversed clear of warehouse"));
-        }
-        if (Age > 8 && !bCheckedWall)
-        {
-            if (Pos.X < 1800 || Pos.X > 2440 || FMath::Abs(Van->Speed) > 30)
+            if (G->Shutter->GetActorEnableCollision() || !G->OnAirLamp->IsHidden())
             {
-                Fail(TEXT("warehouse collision"));
+                Fail(TEXT("garage consequence"));
                 return;
             }
-            bCheckedWall = true;
-            UE_LOG(LogTemp, Display, TEXT("PORT warehouse collision held at %.0f cm"), Pos.X);
+            Next(PC, EStep::Replay);
         }
-        if (Van->Delivery == EDelivery::Missed)
+        break;
+    case EStep::Replay:
+        if (Frames == 45)
+            Photo(TEXT("04-garage"));
+        if (Frames > 55)
+            Press(PC, EKeys::R);
+        if (G->Scene == EScene::Offer)
         {
-            Release(PC);
-            Photo(TEXT("05-missed"));
-            Enter(EStep::Missed);
-        }
-    }
-    else if (Step == EStep::Missed && Age > .6f)
-    {
-        if (!bCheckedWall || !bReversed || Van->SecondsLeft != 0 || Van->BestMargin != Record)
-        {
-            Fail(TEXT("timeout state"));
-            return;
-        }
-        Enter(EStep::Restart);
-    }
-    else if (Step == EStep::FreeRoam)
-    {
-        Key(PC, EKeys::Up, true);
-        if (Pos.X > 1200)
-        {
-            Release(PC);
-            if (Van->Delivery != EDelivery::Pickup || Van->SecondsLeft != APortVan::SailingTime)
+            if (!G->Shutter->GetActorEnableCollision() || G->HasBook())
             {
-                Fail(TEXT("exploration started the timer before pickup"));
+                Fail(TEXT("restart state"));
                 return;
             }
-            UE_LOG(LogTemp, Display, TEXT("PORT free exploration and manual retry"));
-            Enter(EStep::Restart);
+            UE_LOG(LogTemp, Display, TEXT("PORT boss ending, unlocked workshop and reset passed"));
+            ++Run;
+            Cancelled = false;
+            Next(PC, EStep::Offer);
         }
-    }
-    else if (Step == EStep::Finish && Age > .5f)
-    {
-        UE_LOG(LogTemp, Display, TEXT("PORT_DRIVE_TEST PASS"));
-        FPlatformMisc::RequestExitWithStatus(false, 0, TEXT("PortDriveCheck complete"));
-        SetActorTickEnabled(false);
+        break;
+    case EStep::Done:
+        if (Frames == 40)
+            Photo(TEXT("05-broadcast"));
+        if (Frames > 75)
+        {
+            UE_LOG(LogTemp, Display, TEXT("PORT radio ending, locked workshop and live transmitter passed"));
+            UE_LOG(LogTemp, Display, TEXT("PORT_STORY_TEST PASS"));
+            SetActorTickEnabled(false);
+            FPlatformMisc::RequestExitWithStatus(false, 0, TEXT("Story checked"));
+        }
+        break;
     }
 }

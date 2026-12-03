@@ -74,11 +74,11 @@ def check_package(executable, folder, env, drive_test):
         capture = Path(temp)
         try:
             stage("drive", common + ["-PortDriveTest", "-UseFixedTimeStep", "-FPS=60",
-                  f'-PortScreens="{capture}"'], folder, env, 240, "PORT_DRIVE_TEST PASS")
+                  f'-PortScreens="{capture}"'], folder, env, 240, "PORT_STORY_TEST PASS")
         finally:
             for picture in capture.glob("*.png"):
                 shutil.copyfile(picture, folder / picture.name)
-    expected = ["01-dispatch", "02-warehouses", "03-delivery", "04-quayside", "05-missed"]
+    expected = ["01-korda", "02-drive", "03-ledger", "04-garage", "05-broadcast"]
     for name in expected:
         screenshot = folder / (name + ".png")
         if not screenshot.is_file() or screenshot.stat().st_size == 0:
@@ -88,7 +88,7 @@ def check_package(executable, folder, env, drive_test):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--prepare", action="store_true", help="build editor and regenerate/reopen the level only")
-    parser.add_argument("--drive-test", action="store_true", help="also drive both routes and test retries")
+    parser.add_argument("--drive-test", action="store_true", help="play the crime episode through both endings and restart")
     parser.add_argument("--cold", action="store_true", help="use a new isolated Unreal derived data cache")
     parser.add_argument("--artifacts", type=Path, default=ROOT / "Artifacts")
     args = parser.parse_args()
@@ -117,7 +117,7 @@ def main():
         stage("editor", [BATCH / "Mac/Build.sh", "GrandTheftAgentEditor", "Mac", "Development",
                          f"-Project={PROJECT}", "-NoUBA", "-WaitMutex"], folder, env, 1200)
         recipe = [editor, PROJECT, "-run=pythonscript", f"-script={ROOT}/Tools/port_map.py",
-                  "-NullRHI", "-unattended", "-nop4", "-nosplash", "-stdout", "-FullStdOutLogOutput"]
+                  "-AllowCommandletRendering", "-RenderOffScreen", "-unattended", "-nop4", "-nosplash", "-stdout", "-FullStdOutLogOutput"]
         session_args = [f"-UserDir={folder}/settings"]
         ddc = f"-DDC=(ZenLocal(Sandbox=Port{folder.name.replace('-', '')}))" if args.cold else ""
         if ddc:

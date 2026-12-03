@@ -1,6 +1,8 @@
 #include "PortVan.h"
 #include "Camera/CameraComponent.h"
 #include "Components/BoxComponent.h"
+#include "Components/AudioComponent.h"
+#include "Sound/SoundWave.h"
 #include "Components/InputComponent.h"
 #include "Components/StaticMeshComponent.h"
 #include "Engine/StaticMesh.h"
@@ -10,20 +12,17 @@
 #include "Materials/MaterialInterface.h"
 #include "UObject/ConstructorHelpers.h"
 
-namespace
-{
-constexpr float BayRadius = 670.f;
-const FVector Dispatch(-300, 10, 90);
-const FVector Ramp(11740, 0, 90);
-} // namespace
-
 APortVan::APortVan()
 {
     PrimaryActorTick.bCanEverTick = true;
-    Hull = CreateDefaultSubobject<UBoxComponent>(TEXT("Van collision"));
+    auto *Hull = CreateDefaultSubobject<UBoxComponent>(TEXT("Van collision"));
     Hull->SetBoxExtent(FVector(171, 87, 67));
     Hull->SetCollisionProfileName(TEXT("Pawn"));
     SetRootComponent(Hull);
+    Motor = CreateDefaultSubobject<UAudioComponent>(TEXT("Van engine"));
+    Motor->SetupAttachment(Hull);
+    Motor->bAutoActivate = false;
+    Motor->SetVolumeMultiplier(.32f);
 
     static ConstructorHelpers::FObjectFinder<UStaticMesh> Cube(TEXT("/Engine/BasicShapes/Cube"));
     static ConstructorHelpers::FObjectFinder<UStaticMesh> Cylinder(TEXT("/Engine/BasicShapes/Cylinder"));
@@ -58,18 +57,15 @@ APortVan::APortVan()
     }
     AddPart(TEXT("Roof band"), Cube.Object, Red, {-52, -56, 114}, {2.16, .19, .035});
     AddPart(TEXT("Front grille"), Cube.Object, Dark, {170, 0, -12}, {.06, .72, .16});
-    Reel = AddPart(TEXT("Film canister"), Cylinder.Object, Dark, {-55, 0, 121}, {.78, .78, .13});
-    Reel->SetVisibility(false);
-
-    auto *Arm = CreateDefaultSubobject<USpringArmComponent>(TEXT("Port camera arm"));
-    Arm->SetupAttachment(Hull);
-    Arm->SetUsingAbsoluteRotation(true);
-    Arm->SetRelativeRotation(FRotator(-55, 0, 0));
-    Arm->TargetArmLength = 5450;
-    Arm->TargetOffset = FVector(950, 0, 70);
-    Arm->bDoCollisionTest = false;
+    Boom = CreateDefaultSubobject<USpringArmComponent>(TEXT("Chase camera arm"));
+    Boom->SetupAttachment(Hull);
+    Boom->SetUsingAbsoluteRotation(true);
+    Boom->SetRelativeRotation(FRotator(-23, 0, 0));
+    Boom->TargetArmLength = 940;
+    Boom->TargetOffset = FVector(0, 0, 145);
+    Boom->ProbeSize = 11;
     auto *Camera = CreateDefaultSubobject<UCameraComponent>(TEXT("Port camera"));
-    Camera->SetupAttachment(Arm, USpringArmComponent::SocketName);
+    Camera->SetupAttachment(Boom, USpringArmComponent::SocketName);
     Camera->FieldOfView = 63;
 }
 
@@ -77,7 +73,7 @@ UStaticMeshComponent *APortVan::AddPart(const FString &Name, UStaticMesh *Mesh, 
                                         FVector Location, FVector Scale, FRotator Rotation)
 {
     auto *Part = CreateDefaultSubobject<UStaticMeshComponent>(FName(*Name));
-    Part->SetupAttachment(Hull);
+    Part->SetupAttachment(GetRootComponent());
     Part->SetStaticMesh(Mesh);
     if (Material)
         Part->SetMaterial(0, Material);
@@ -88,84 +84,35 @@ UStaticMeshComponent *APortVan::AddPart(const FString &Name, UStaticMesh *Mesh, 
     return Part;
 }
 
-void APortVan::BeginPlay()
+void APortVan::Park()
 {
-    Super::BeginPlay();
-    Start = GetActorTransform();
-    Restart();
+    Speed = 0;
+    Boom->SetWorldRotation(FRotator(-23, GetActorRotation().Yaw, 0));
 }
 
-void APortVan::SetupPlayerInputComponent(UInputComponent *Input)
+void APortVan::PossessedBy(AController *NewController)
 {
-    Super::SetupPlayerInputComponent(Input);
-    Input->BindKey(EKeys::E, IE_Pressed, this, &APortVan::Interact);
-    Input->BindKey(EKeys::R, IE_Pressed, this, &APortVan::Restart);
-    Input->BindKey(EKeys::Escape, IE_Pressed, this, &APortVan::QuitGame);
+    Super::PossessedBy(NewController);
+    if (!Motor->GetSound())
+        Motor->SetSound(LoadObject<USoundWave>(nullptr, TEXT("/Game/Port/S_VanMotor.S_VanMotor")));
+    Motor->SetPitchMultiplier(.9f);
+    Motor->Play();
 }
 
-FVector APortVan::Destination() const
+void APortVan::UnPossessed()
 {
-    return Delivery == EDelivery::Pickup ? Dispatch : Ramp;
-}
-
-bool APortVan::InBay() const
-{
-    return FVector::DistSquared2D(GetActorLocation(), Destination()) < FMath::Square(BayRadius);
-}
-
-void APortVan::Interact()
-{
-    if (!InBay() || !Stopped())
-        return;
-    if (Delivery == EDelivery::Pickup)
-    {
-        Delivery = EDelivery::Driving;
-        Reel->SetVisibility(true);
-        UE_LOG(LogTemp, Display, TEXT("PORT pickup"));
-    }
-    else if (Delivery == EDelivery::Driving)
-    {
-        Delivery = EDelivery::Delivered;
-        Speed = 0.f;
-        BestMargin = FMath::Max(BestMargin, SecondsLeft);
-        Reel->SetVisibility(false);
-        UE_LOG(LogTemp, Display, TEXT("PORT delivered margin=%.2f"), SecondsLeft);
-    }
-}
-
-void APortVan::Restart()
-{
-    SetActorTransform(Start, false, nullptr, ETeleportType::TeleportPhysics);
-    Delivery = EDelivery::Pickup;
-    Speed = 0.f;
-    SecondsLeft = SailingTime;
-    Reel->SetVisibility(false);
-}
-
-void APortVan::QuitGame()
-{
-    UKismetSystemLibrary::QuitGame(this, Cast<APlayerController>(GetController()), EQuitPreference::Quit, false);
+    Motor->Stop();
+    Super::UnPossessed();
 }
 
 void APortVan::Tick(float Delta)
 {
     Super::Tick(Delta);
-    if (Delivery == EDelivery::Delivered || Delivery == EDelivery::Missed)
-        return;
-    if (Delivery == EDelivery::Driving)
-    {
-        SecondsLeft = FMath::Max(0.f, SecondsLeft - Delta);
-        if (SecondsLeft == 0.f)
-        {
-            Delivery = EDelivery::Missed;
-            Speed = 0.f;
-            UE_LOG(LogTemp, Display, TEXT("PORT missed sailing"));
-            return;
-        }
-    }
     auto *PC = Cast<APlayerController>(GetController());
     if (!PC)
         return;
+    Boom->SetWorldRotation(
+        FMath::RInterpTo(Boom->GetComponentRotation(), FRotator(-23, GetActorRotation().Yaw, 0), Delta, 4.f));
     const auto Down = [PC](FKey First, FKey Second) { return PC->IsInputKeyDown(First) || PC->IsInputKeyDown(Second); };
     const float Throttle = int(Down(EKeys::W, EKeys::Up)) - int(Down(EKeys::S, EKeys::Down));
     const float Steering = int(Down(EKeys::D, EKeys::Right)) - int(Down(EKeys::A, EKeys::Left));
@@ -173,6 +120,7 @@ void APortVan::Tick(float Delta)
     // Keep sweeps and turning stable when the renderer drops a frame.
     for (float Time = FMath::Min(Delta, .25f); Time > KINDA_SMALL_NUMBER; Time -= 1.f / 60.f)
         Drive(FMath::Min(Time, 1.f / 60.f), Throttle, Steering, Brake);
+    Motor->SetPitchMultiplier(.9f + FMath::Abs(Speed) / 1050.f);
 }
 
 void APortVan::Drive(float Delta, float Throttle, float Steering, bool Brake)
