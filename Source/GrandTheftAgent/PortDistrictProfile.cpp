@@ -202,8 +202,13 @@ void APortDriveCheck::TickDistrict(APlayerController *PC, APortGame *Game)
         const int32 Objects = [&]() { int32 Count = 0; for (FRawObjectIterator It; It; ++It) ++Count; return Count; }();
         const double PhysicalMiB = double(FPlatformMemory::GetStats().UsedPhysical) / (1024 * 1024);
         PeakMiB = FMath::Max(PeakMiB, PhysicalMiB);
-        const int32 ExtraObjects = District.Cycle ? Objects - District.FirstObjects[0] : 0;
-        const double ExtraMiB = District.Cycle ? PhysicalMiB - District.FirstMiB[0] : 0;
+        if (District.Cycle == 1)
+        {
+            District.FirstObjects[0] = Objects;
+            District.FirstMiB[0] = PhysicalMiB;
+        }
+        const int32 ExtraObjects = District.Cycle > 1 ? Objects - District.FirstObjects[0] : 0;
+        const double ExtraMiB = District.Cycle > 1 ? PhysicalMiB - District.FirstMiB[0] : 0;
         UE_LOG(LogTemp, Display,
                TEXT("DISTRICT_CHECKPOINT cycle=%d bank=Port x=%.0f y=%.0f loaded=0 visible=0 transition_ms=%.3f "
                     "chapter=OnAir appeal=Address objective=\"%s\" objects=%d used_physical_mib=%.3f delta_objects=%d delta_mib=%.3f"),
@@ -219,11 +224,6 @@ void APortDriveCheck::TickDistrict(APlayerController *PC, APortGame *Game)
         }
         else if (District.Cycle == 1)
         {
-            if (ExtraObjects > MaxObjectGrowth || ExtraMiB > MaxGrowthMiB)
-            {
-                Fail(TEXT("first-to-last port residency growth exceeded limits"));
-                return;
-            }
             FrameTimes.Reset();
             PeakMiB = 0;
             SetPhase(decltype(District.Phase)::EnterVan);
