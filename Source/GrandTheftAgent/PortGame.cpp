@@ -161,12 +161,17 @@ void APortGame::Tick(float Delta)
         }
         if (!DistrictStreaming)
             UE_LOG(LogTemp, Error, TEXT("PORT missing streamed level /Game/Port/L_GroblaObjectives"));
+#if !UE_BUILD_SHIPPING
+        const bool bDistrictMediaTest = FParse::Param(FCommandLine::Get(), TEXT("PortDistrictMedia"));
+        if (bDistrictMediaTest)
+            bVoice = false;
+#endif
         ResetMission();
         UE_LOG(LogTemp, Display, TEXT("GLEBIA ready_s=%.3f"), FPlatformTime::Seconds() - GStartTime);
 #if !UE_BUILD_SHIPPING
         if (FParse::Param(FCommandLine::Get(), TEXT("PortDriveTest")) ||
             FParse::Param(FCommandLine::Get(), TEXT("PortBridgeProfile")) ||
-            FParse::Param(FCommandLine::Get(), TEXT("PortDistrictProfile")))
+            FParse::Param(FCommandLine::Get(), TEXT("PortDistrictProfile")) || bDistrictMediaTest)
             GetWorld()->SpawnActor<APortDriveCheck>();
         if (FParse::Param(FCommandLine::Get(), TEXT("EwaEntryTest")))
             GetWorld()->SpawnActor<AEwaEntryCheck>();

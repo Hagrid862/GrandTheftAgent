@@ -7,5 +7,7 @@ public class GrandTheftAgent : ModuleRules
         PCHUsage = PCHUsageMode.UseExplicitOrSharedPCHs;
         if (target.Platform == UnrealTargetPlatform.Mac) PublicFrameworks.Add("AVFoundation");
         PublicDependencyModuleNames.AddRange(new[] { "Core", "CoreUObject", "Engine", "InputCore" });
+        if (target.Configuration != UnrealTargetConfiguration.Shipping)
+            PrivateDependencyModuleNames.Add("AudioMixer");
     }
 }

@@ -49,6 +49,13 @@ The Waterline test plays the two endings in both languages and takes eight scree
 
 `--profile` verifies independent district edits and measures the two bridges. `--district-profile` opens two fresh sessions. In each, Iga takes the radio branch, reaches the address objective and crosses the district boundary by van and on foot. Each session includes a warm-up and three measured round trips. Player observations have their own forms for [Waterline](docs/prototype-session.md) and [Ewa](docs/brzegowo-2123/proba-ewy-macos.md).
 
+Run the packaged district checks without rebuilding. Choose either mode:
+
+    python3 Tools/check_district_continuity.py "/path/to/GrandTheftAgent.app" --artifacts Artifacts --mode media
+    python3 Tools/check_district_continuity.py "/path/to/GrandTheftAgent.app" --artifacts Artifacts --mode ewa
+
+Each command creates a new run directory with a manifest and stage logs. Media mode collects only that run's UUID-named master WAV files and game viewport frames. Ewa mode checks the outbound quiet and inbound microphone bridge checkpoints, continues each isolated profile and resumes its completed save. Use a packaged Development app on macOS. Listen to the WAV files and inspect the screenshots separately.
+
 Every packaged Mac Development QA launch adds `-LLM`, including startup, language checks, Waterline, Ewa, the missing-map check and both performance profiles. Diagnostic runs on the installed Unreal 5.9 build reported the tracker enabled with CSV and trace writers off. The performance measurements use this LLM tracking configuration, so compare them with runs made under the same settings. `result.json` records the requested flag, while packaged stage logs show the engine's observed runtime state.
 
 For a package and startup check, run `python3 Tools/build.py` with no options. Use --cold for a separate, initially empty Unreal derived data cache. To edit the generated level, prepare the project before opening GrandTheftAgent.uproject.

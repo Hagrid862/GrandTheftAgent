@@ -2,6 +2,28 @@
 
 Ta próba odpowiada na dwa pytania z [#24](https://github.com/Hagrid862/GrandTheftAgent/issues/24). Czy osoba, która pierwszy raz widzi oba brzegi, znajdzie dzieci poza wskazanym przystankiem? Czy po odejściu od celu wróci do ćwiczenia i rozpozna skutek własnej decyzji?
 
+## Przygotowanie hosta
+
+W Terminalu, w katalogu repozytorium, przygotuj osobny profil dla uczestnika. Zapisz wypisaną ścieżkę przy numerze sesji.
+
+```zsh
+APP="$PWD/Builds/Waterline.app"
+CACHE="$HOME/Library/Containers/com.YourCompany.GrandTheftAgent/Data/Library/Caches"
+PROFILE=""
+[[ -d "$APP" ]] && mkdir -p "$CACHE" && PROFILE="$(mktemp -d "$CACHE/EwaPlaytest-XXXXXXXX")" &&
+  printf '%s\n' '[/Script/Engine.GameUserSettings]' 'Version=5' > "$PROFILE/GameUserSettings.ini" &&
+  printf '%s\n' "$PROFILE"
+```
+
+Uruchom grę na przygotowanym profilu. Wybierz `-language=en` albo `-language=pl` zgodnie z językiem uczestnika.
+
+```zsh
+[[ -d "$APP" && -n "$PROFILE" && -s "$PROFILE/GameUserSettings.ini" ]] &&
+  open -n "$APP" --args -windowed -ResX=1280 -ResY=800 "-UserDir=$PROFILE" "-GameUserSettingsINI=$PROFILE/GameUserSettings.ini" -language=en
+```
+
+Naciśnij `Q` przy pierwszej rozmowie Igi. Oddaj sterowanie na początku odcinka Ewy, przed pierwszym wyborem, i przeczytaj zaproszenie z sekcji „Przebieg”. Po zamknięciu gry drugie polecenie ponownie otwiera tę samą sesję. Możesz wtedy sprawdzić decyzję Mai, znak i miejsce, w którym zatrzymał się autobus.
+
 ## Przygotowanie
 
 Zaproś trzy osoby, które dotąd nie grały w odcinek Ewy i nie widziały trasy. Wśród nich powinna być przynajmniej jedna osoba rzadko grająca na klawiaturze. Każda zaczyna od sceny otwarcia na osobnym, pustym profilu. Zanotuj rewizję pakietu, język, rozdzielczość i urządzenie. Na referencyjnym Macu użyj klawiatury, myszy i okna 1280 × 800. Do obserwacji wystarczy numer sesji. Zachowaj osobisty zapis osoby korzystającej na co dzień z komputera.
