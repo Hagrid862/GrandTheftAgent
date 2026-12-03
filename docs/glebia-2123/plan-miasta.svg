@@ -1,1 +1,65 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 490" role="img" aria-label="Plan pięciu dzielnic Głębi. Dwie zbudowane dzielnice połączone dwoma mostami, trzy projektowane na północy." font-family="system-ui,sans-serif"><defs><pattern id="grid" width="21" height="21" patternUnits="userSpaceOnUse"><path d="M21 0H0V21" fill="none" stroke="#264149" stroke-width=".6"/></pattern><pattern id="proj" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M0 10L10 0" stroke="#53616d" stroke-width=".9"/></pattern></defs><rect width="760" height="490" rx="14" fill="#122027"/><rect width="760" height="490" rx="14" fill="url(#grid)"/><path d="M352 490 Q384 401 353 324 T353 229 Q393 161 385 124" fill="none" stroke="#204859" stroke-width="51" stroke-linecap="round" stroke-linejoin="round" /><text x="356" y="475" text-anchor="middle" fill="#99c9d5" font-size="11" font-weight="500">KANAŁ</text><g data-zone="basen"><polygon points="58,301 230,285 310,329 302,450 88,461 47,410" fill="#3e3530" stroke="#f2b25e" stroke-width="2" /></g><g data-zone="grobla"><polygon points="427,288 662,282 713,338 678,456 438,457 405,410" fill="#214449" stroke="#62dfd4" stroke-width="2" /></g><g data-zone="targ"><polygon points="433,146 629,128 704,167 691,247 634,265 421,252" fill="#333441" stroke="#dc99bb" stroke-width="2" stroke-dasharray="6 4"/><polygon points="433,146 629,128 704,167 691,247 634,265 421,252" fill="url(#proj)" opacity=".55"/></g><g data-zone="podszybie"><polygon points="70,137 258,123 300,170 284,244 144,258 56,224" fill="#2e3946" stroke="#a7b9d1" stroke-width="2" stroke-dasharray="6 4"/><polygon points="70,137 258,123 300,170 284,244 144,258 56,224" fill="url(#proj)" opacity=".55"/></g><g data-zone="korona"><polygon points="286,28 459,22 516,66 483,113 313,112 262,77" fill="#393445" stroke="#c6abec" stroke-width="2" stroke-dasharray="6 4"/><polygon points="286,28 459,22 516,66 483,113 313,112 262,77" fill="url(#proj)" opacity=".55"/></g><path d="M181 289L176 252" fill="none" stroke="#a6aeb9" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 5" /><path d="M547 281L555 263" fill="none" stroke="#a6aeb9" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 5" /><path d="M279 162L325 140L439 166" fill="none" stroke="#a6aeb9" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 5" /><path d="M596 137L580 102L507 81" fill="none" stroke="#a6aeb9" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 5" /><path d="M215 133L229 88L263 73" fill="none" stroke="#a6aeb9" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 5" /><path d="M240 327L321 312L397 313L460 325" fill="none" stroke="#101d23" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" /><path d="M240 327L321 312L397 313L460 325" fill="none" stroke="#62dfd4" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" /><path d="M222 412L303 419L411 418L482 402" fill="none" stroke="#101d23" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" /><path d="M222 412L303 419L411 418L482 402" fill="none" stroke="#f2b25e" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" /><g data-zone="basen"><text x="177" y="364" text-anchor="middle" fill="#f2b25e" font-size="22" font-weight="720">Basen Siedem</text><text x="177" y="385" text-anchor="middle" fill="#dfe6e2" font-size="12" font-weight="500">Misje 01 · 04 · 06 · 08</text></g><g data-zone="grobla"><text x="543" y="359" text-anchor="middle" fill="#62dfd4" font-size="22" font-weight="720">Grobla</text><text x="543" y="380" text-anchor="middle" fill="#dfe6e2" font-size="12" font-weight="500">Misje 02 · 03 · 05 · 12</text></g><g data-zone="targ"><text x="562" y="202" text-anchor="middle" fill="#dc99bb" font-size="22" font-weight="720">Targ Cewek</text><text x="562" y="223" text-anchor="middle" fill="#dfe6e2" font-size="12" font-weight="500">Misje 03 · 06 · 08 · 10</text></g><g data-zone="podszybie"><text x="185" y="194" text-anchor="middle" fill="#a7b9d1" font-size="22" font-weight="720">Podszybie</text><text x="185" y="215" text-anchor="middle" fill="#dfe6e2" font-size="12" font-weight="500">Misje 04 · 07 · 11 · 12</text></g><g data-zone="korona"><text x="385" y="69" text-anchor="middle" fill="#c6abec" font-size="22" font-weight="720">Korona</text><text x="385" y="90" text-anchor="middle" fill="#dfe6e2" font-size="12" font-weight="500">Misje 09 · 11 · 12</text></g><text x="357" y="299" text-anchor="middle" fill="#80e7dc" font-size="13" font-weight="700">7 · Wagi</text><text x="356" y="441" text-anchor="middle" fill="#f3bf7b" font-size="13" font-weight="700">LIS · Solny</text><path d="M726 65V31M721 39L726 29L731 39" fill="none" stroke="#dbe7e3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /><text x="726" y="23" text-anchor="middle" fill="#dfe6e2" font-size="12" font-weight="500">N</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 490" role="img" aria-label="Plan pięciu dzielnic Głębi. Dwie zbudowane dzielnice połączone dwoma mostami, trzy projektowane na północy." font-family="system-ui,sans-serif">
+  <defs>
+    <pattern id="grid" width="21" height="21" patternUnits="userSpaceOnUse">
+      <path d="M21 0H0V21" fill="none" stroke="#264149" stroke-width=".6"/>
+    </pattern>
+    <pattern id="proj" width="10" height="10" patternUnits="userSpaceOnUse">
+      <path d="M0 10L10 0" stroke="#53616d" stroke-width=".9"/>
+    </pattern>
+  </defs>
+  <rect width="760" height="490" rx="14" fill="#122027"/>
+  <rect width="760" height="490" rx="14" fill="url(#grid)"/>
+  <path d="M352 490 Q384 401 353 324 T353 229 Q393 161 385 124" fill="none" stroke="#204859" stroke-width="51" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="356" y="475" text-anchor="middle" fill="#99c9d5" font-size="11" font-weight="500">KANAŁ</text>
+  <g data-zone="basen">
+    <polygon points="58,301 230,285 310,329 302,450 88,461 47,410" fill="#3e3530" stroke="#f2b25e" stroke-width="2"/>
+  </g>
+  <g data-zone="grobla">
+    <polygon points="427,288 662,282 713,338 678,456 438,457 405,410" fill="#214449" stroke="#62dfd4" stroke-width="2"/>
+  </g>
+  <g data-zone="targ">
+    <polygon points="433,146 629,128 704,167 691,247 634,265 421,252" fill="#333441" stroke="#dc99bb" stroke-width="2" stroke-dasharray="6 4"/>
+    <polygon points="433,146 629,128 704,167 691,247 634,265 421,252" fill="url(#proj)" opacity=".55"/>
+  </g>
+  <g data-zone="podszybie">
+    <polygon points="70,137 258,123 300,170 284,244 144,258 56,224" fill="#2e3946" stroke="#a7b9d1" stroke-width="2" stroke-dasharray="6 4"/>
+    <polygon points="70,137 258,123 300,170 284,244 144,258 56,224" fill="url(#proj)" opacity=".55"/>
+  </g>
+  <g data-zone="korona">
+    <polygon points="286,28 459,22 516,66 483,113 313,112 262,77" fill="#393445" stroke="#c6abec" stroke-width="2" stroke-dasharray="6 4"/>
+    <polygon points="286,28 459,22 516,66 483,113 313,112 262,77" fill="url(#proj)" opacity=".55"/>
+  </g>
+  <path d="M181 289L176 252" fill="none" stroke="#a6aeb9" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 5"/>
+  <path d="M547 281L555 263" fill="none" stroke="#a6aeb9" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 5"/>
+  <path d="M279 162L325 140L439 166" fill="none" stroke="#a6aeb9" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 5"/>
+  <path d="M596 137L580 102L507 81" fill="none" stroke="#a6aeb9" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 5"/>
+  <path d="M215 133L229 88L263 73" fill="none" stroke="#a6aeb9" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 5"/>
+  <path d="M240 327L321 312L397 313L460 325" fill="none" stroke="#101d23" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M240 327L321 312L397 313L460 325" fill="none" stroke="#62dfd4" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M222 412L303 419L411 418L482 402" fill="none" stroke="#101d23" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M222 412L303 419L411 418L482 402" fill="none" stroke="#f2b25e" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <g data-zone="basen">
+    <text x="177" y="364" text-anchor="middle" fill="#f2b25e" font-size="22" font-weight="720">Basen Siedem</text>
+    <text x="177" y="385" text-anchor="middle" fill="#dfe6e2" font-size="12" font-weight="500">Misje 01 · 04 · 06 · 08</text>
+  </g>
+  <g data-zone="grobla">
+    <text x="543" y="359" text-anchor="middle" fill="#62dfd4" font-size="22" font-weight="720">Grobla</text>
+    <text x="543" y="380" text-anchor="middle" fill="#dfe6e2" font-size="12" font-weight="500">Misje 02 · 03 · 05 · 12</text>
+  </g>
+  <g data-zone="targ">
+    <text x="562" y="202" text-anchor="middle" fill="#dc99bb" font-size="22" font-weight="720">Targ Cewek</text>
+    <text x="562" y="223" text-anchor="middle" fill="#dfe6e2" font-size="12" font-weight="500">Misje 03 · 06 · 08 · 10</text>
+  </g>
+  <g data-zone="podszybie">
+    <text x="185" y="194" text-anchor="middle" fill="#a7b9d1" font-size="22" font-weight="720">Podszybie</text>
+    <text x="185" y="215" text-anchor="middle" fill="#dfe6e2" font-size="12" font-weight="500">Misje 04 · 07 · 11 · 12</text>
+  </g>
+  <g data-zone="korona">
+    <text x="385" y="69" text-anchor="middle" fill="#c6abec" font-size="22" font-weight="720">Korona</text>
+    <text x="385" y="90" text-anchor="middle" fill="#dfe6e2" font-size="12" font-weight="500">Misje 09 · 11 · 12</text>
+  </g>
+  <text x="357" y="299" text-anchor="middle" fill="#80e7dc" font-size="13" font-weight="700">7 · Wagi</text>
+  <text x="356" y="441" text-anchor="middle" fill="#f3bf7b" font-size="13" font-weight="700">LIS · Solny</text>
+  <path d="M726 65V31M721 39L726 29L731 39" fill="none" stroke="#dbe7e3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="726" y="23" text-anchor="middle" fill="#dfe6e2" font-size="12" font-weight="500">N</text>
+</svg>

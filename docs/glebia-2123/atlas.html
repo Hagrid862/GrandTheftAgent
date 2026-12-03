@@ -1,3 +1,536 @@
-<!doctype html><html lang="pl"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Głębia 2123 · atlas</title>
-<style>*{box-sizing:border-box}body{margin:0;color:var(--foreground,#253940);font:15px/1.48 var(--font-sans,system-ui,sans-serif)}main{max-width:950px;margin:auto}nav,.districts{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 10px}button{font:inherit;background:var(--secondary,#e1e9e9);color:var(--secondary-foreground,#193c40);border:1px solid var(--border,#b1c7c7);padding:5px 12px;border-radius:6px;cursor:pointer}button[aria-pressed=true]{background:var(--primary,#23535e);color:var(--primary-foreground,#fff)}button:focus-visible{outline:3px solid var(--ring,#ca7d2c)}svg{display:block;width:100%;height:auto}.districts button{font-size:.91rem}h2{font-size:1.04rem;margin:8px 0 3px}p{margin:4px 0 10px}small{color:var(--muted-foreground,#506368)}[data-zone]{cursor:pointer}[data-zone].sel polygon{stroke-width:4}section[hidden],div[hidden]{display:none}</style><main><nav aria-label="Widok mapy"><button id="whole" aria-pressed="true">Plan kampanii</button><button id="local" aria-pressed="false">Grywalne ulice</button></nav><section id="city"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 490" role="img" aria-label="Plan pięciu dzielnic Głębi. Dwie zbudowane dzielnice połączone dwoma mostami, trzy projektowane na północy." font-family="system-ui,sans-serif"><defs><pattern id="grid" width="21" height="21" patternUnits="userSpaceOnUse"><path d="M21 0H0V21" fill="none" stroke="#264149" stroke-width=".6"/></pattern><pattern id="proj" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M0 10L10 0" stroke="#53616d" stroke-width=".9"/></pattern></defs><rect width="760" height="490" rx="14" fill="#122027"/><rect width="760" height="490" rx="14" fill="url(#grid)"/><path d="M352 490 Q384 401 353 324 T353 229 Q393 161 385 124" fill="none" stroke="#204859" stroke-width="51" stroke-linecap="round" stroke-linejoin="round" /><text x="356" y="475" text-anchor="middle" fill="#99c9d5" font-size="11" font-weight="500">KANAŁ</text><g data-zone="basen"><polygon points="58,301 230,285 310,329 302,450 88,461 47,410" fill="#3e3530" stroke="#f2b25e" stroke-width="2" /></g><g data-zone="grobla"><polygon points="427,288 662,282 713,338 678,456 438,457 405,410" fill="#214449" stroke="#62dfd4" stroke-width="2" /></g><g data-zone="targ"><polygon points="433,146 629,128 704,167 691,247 634,265 421,252" fill="#333441" stroke="#dc99bb" stroke-width="2" stroke-dasharray="6 4"/><polygon points="433,146 629,128 704,167 691,247 634,265 421,252" fill="url(#proj)" opacity=".55"/></g><g data-zone="podszybie"><polygon points="70,137 258,123 300,170 284,244 144,258 56,224" fill="#2e3946" stroke="#a7b9d1" stroke-width="2" stroke-dasharray="6 4"/><polygon points="70,137 258,123 300,170 284,244 144,258 56,224" fill="url(#proj)" opacity=".55"/></g><g data-zone="korona"><polygon points="286,28 459,22 516,66 483,113 313,112 262,77" fill="#393445" stroke="#c6abec" stroke-width="2" stroke-dasharray="6 4"/><polygon points="286,28 459,22 516,66 483,113 313,112 262,77" fill="url(#proj)" opacity=".55"/></g><path d="M181 289L176 252" fill="none" stroke="#a6aeb9" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 5" /><path d="M547 281L555 263" fill="none" stroke="#a6aeb9" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 5" /><path d="M279 162L325 140L439 166" fill="none" stroke="#a6aeb9" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 5" /><path d="M596 137L580 102L507 81" fill="none" stroke="#a6aeb9" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 5" /><path d="M215 133L229 88L263 73" fill="none" stroke="#a6aeb9" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 5" /><path d="M240 327L321 312L397 313L460 325" fill="none" stroke="#101d23" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" /><path d="M240 327L321 312L397 313L460 325" fill="none" stroke="#62dfd4" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" /><path d="M222 412L303 419L411 418L482 402" fill="none" stroke="#101d23" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" /><path d="M222 412L303 419L411 418L482 402" fill="none" stroke="#f2b25e" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" /><g data-zone="basen"><text x="177" y="364" text-anchor="middle" fill="#f2b25e" font-size="22" font-weight="720">Basen Siedem</text><text x="177" y="385" text-anchor="middle" fill="#dfe6e2" font-size="12" font-weight="500">Misje 01 · 04 · 06 · 08</text></g><g data-zone="grobla"><text x="543" y="359" text-anchor="middle" fill="#62dfd4" font-size="22" font-weight="720">Grobla</text><text x="543" y="380" text-anchor="middle" fill="#dfe6e2" font-size="12" font-weight="500">Misje 02 · 03 · 05 · 12</text></g><g data-zone="targ"><text x="562" y="202" text-anchor="middle" fill="#dc99bb" font-size="22" font-weight="720">Targ Cewek</text><text x="562" y="223" text-anchor="middle" fill="#dfe6e2" font-size="12" font-weight="500">Misje 03 · 06 · 08 · 10</text></g><g data-zone="podszybie"><text x="185" y="194" text-anchor="middle" fill="#a7b9d1" font-size="22" font-weight="720">Podszybie</text><text x="185" y="215" text-anchor="middle" fill="#dfe6e2" font-size="12" font-weight="500">Misje 04 · 07 · 11 · 12</text></g><g data-zone="korona"><text x="385" y="69" text-anchor="middle" fill="#c6abec" font-size="22" font-weight="720">Korona</text><text x="385" y="90" text-anchor="middle" fill="#dfe6e2" font-size="12" font-weight="500">Misje 09 · 11 · 12</text></g><text x="357" y="299" text-anchor="middle" fill="#80e7dc" font-size="13" font-weight="700">7 · Wagi</text><text x="356" y="441" text-anchor="middle" fill="#f3bf7b" font-size="13" font-weight="700">LIS · Solny</text><path d="M726 65V31M721 39L726 29L731 39" fill="none" stroke="#dbe7e3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /><text x="726" y="23" text-anchor="middle" fill="#dfe6e2" font-size="12" font-weight="500">N</text></svg><small>Linia ciągła oznacza grywalny obszar. Kreskowanie oznacza projekt. Schemat miasta pokazuje połączenia, odległości odczytasz na planie ulic.</small><div class="districts" aria-label="Dzielnice"><button data-id="basen" aria-pressed="true">Basen Siedem</button><button data-id="grobla" aria-pressed="false">Grobla</button><button data-id="targ" aria-pressed="false">Targ Cewek</button><button data-id="podszybie" aria-pressed="false">Podszybie</button><button data-id="korona" aria-pressed="false">Korona</button></div><div aria-live="polite"><h2 id="district">Basen Siedem</h2><p id="description">Warsztat Lis, hala 03, brama 7 i wóz Rysy. W porcie Iga wybiera właściciela księgi. Przez Most Solny spod warsztatu albo Most Wagi od bramy 7 można od razu dojechać na Groblę.</p></div></section><section id="streets" hidden><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 490" role="img" aria-label="Plan odcinka grywalnego w jednej skali. Północ jest w górę." font-family="system-ui,sans-serif"><defs><pattern id="streetgrid" width="21" height="21" patternUnits="userSpaceOnUse"><path d="M21 0H0V21" fill="none" stroke="#264149" stroke-width=".6"/></pattern><pattern id="streetproj" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M0 10L10 0" stroke="#53616d" stroke-width=".9"/></pattern></defs><rect width="760" height="490" rx="14" fill="#122027"/><rect width="760" height="490" rx="14" fill="url(#streetgrid)"/><rect x="52.04" y="65.03" width="259.91999999999996" height="357.5" fill="#353837"/><rect x="311.96" y="65.03" width="63.84000000000003" height="357.5" fill="#22556a"/><rect x="375.8" y="65.03" width="214.32" height="357.5" fill="#253f41"/><path d="M182.0 410.22 L182.0 377.62 L229.42 347.98 L229.42 262.93 L199.33 230.1 L199.33 179.94 L182.0 116.33" fill="none" stroke="#15232a" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" /><path d="M182.0 410.22 L182.0 377.62 L229.42 347.98 L229.42 262.93 L199.33 230.1 L199.33 179.94 L182.0 116.33" fill="none" stroke="#98a8a8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" /><path d="M182.0 377.62 L102.66 347.52 L102.66 177.66 L182.0 116.33" fill="none" stroke="#15232a" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" /><path d="M182.0 377.62 L102.66 347.52 L102.66 177.66 L182.0 116.33" fill="none" stroke="#98a8a8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" /><path d="M229.42 345.24 L487.52 345.24 L487.52 112.68 L246.98 112.68 L215.06 87.14 L182.0 112.68" fill="none" stroke="#15232a" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" /><path d="M229.42 345.24 L487.52 345.24 L487.52 112.68 L246.98 112.68 L215.06 87.14 L182.0 112.68" fill="none" stroke="#98a8a8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" /><path d="M400.88 345.24 L400.88 112.68" fill="none" stroke="#15232a" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" /><path d="M400.88 345.24 L400.88 112.68" fill="none" stroke="#98a8a8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" /><path d="M311.96 112.68L375.8 112.68" fill="none" stroke="#73dbd8" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" /><path d="M311.96 345.24L375.8 345.24" fill="none" stroke="#f0b76c" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" /><circle cx="197.39" cy="391.64" r="11" fill="#102329" stroke="#e9c88d" stroke-width="2"/><text x="197.39" y="395.64" text-anchor="middle" fill="#fcdfb3" font-size="12" font-weight="720">W</text><text x="197.39" y="424.64" text-anchor="middle" fill="#f6ead7" font-size="14" font-weight="610">Warsztat</text><circle cx="187.81" cy="223.72" r="11" fill="#102329" stroke="#e9c88d" stroke-width="2"/><text x="187.81" y="227.72" text-anchor="middle" fill="#fcdfb3" font-size="12" font-weight="720">A</text><text x="215.81" y="212.72" text-anchor="middle" fill="#f6ead7" font-size="14" font-weight="610">Hala 03</text><circle cx="190.89" cy="115.42" r="11" fill="#102329" stroke="#e9c88d" stroke-width="2"/><text x="190.89" y="119.42" text-anchor="middle" fill="#fcdfb3" font-size="12" font-weight="720">7</text><text x="197.89" y="97.42" text-anchor="middle" fill="#f6ead7" font-size="14" font-weight="610">Brama 7</text><circle cx="107.9" cy="170.14" r="11" fill="#102329" stroke="#e9c88d" stroke-width="2"/><text x="107.9" y="174.14" text-anchor="middle" fill="#fcdfb3" font-size="12" font-weight="720">R</text><text x="107.9" y="198.14" text-anchor="middle" fill="#f6ead7" font-size="14" font-weight="610">Radio Rysa</text><circle cx="414.79" cy="128.64" r="11" fill="#102329" stroke="#e9c88d" stroke-width="2"/><text x="414.79" y="132.64" text-anchor="middle" fill="#fcdfb3" font-size="12" font-weight="720">O</text><text x="416.79" y="109.63999999999999" text-anchor="middle" fill="#f6ead7" font-size="14" font-weight="610">Wagownia</text><circle cx="514.65" cy="290.52" r="11" fill="#102329" stroke="#e9c88d" stroke-width="2"/><text x="514.65" y="294.52" text-anchor="middle" fill="#fcdfb3" font-size="12" font-weight="720">B</text><text x="526.65" y="319.52" text-anchor="middle" fill="#f6ead7" font-size="14" font-weight="610">Drzwi B-14</text><text x="350" y="100" text-anchor="middle" fill="#dfe6e2" font-size="12" font-weight="500">7 · Wagi</text><text x="346" y="372" text-anchor="middle" fill="#dfe6e2" font-size="12" font-weight="500">LIS · Solny</text><text x="130" y="53" text-anchor="middle" fill="#f0bc70" font-size="16" font-weight="650">BASEN SIEDEM</text><text x="495" y="53" text-anchor="middle" fill="#7be0d5" font-size="16" font-weight="650">GROBLA</text><path d="M65 452h114m-114 -4v8m114 -8v8" fill="none" stroke="#c7d6d5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /><text x="122" y="477" text-anchor="middle" fill="#dfe6e2" font-size="12" font-weight="500">50 m</text><text x="705" y="45" text-anchor="middle" fill="#dfe6e2" font-size="18" font-weight="500">↑ N</text></svg><p>Od bramy 7 jedź Mostem Wagi do wagowni. Pod różowym zegarem znajdziesz B-14. Przy powrocie do warsztatu Most Solny pozwala ominąć bramę 7.</p></section></main>
-<script>const zones={"basen": {"name": "Basen Siedem", "state": "zbudowana", "missions": "01 · 04 · 06 · 08", "desc": "Warsztat Lis, hala 03, brama 7 i wóz Rysy. W porcie Iga wybiera właściciela księgi. Przez Most Solny spod warsztatu albo Most Wagi od bramy 7 można od razu dojechać na Groblę."}, "grobla": {"name": "Grobla", "state": "zbudowana", "missions": "02 · 03 · 05 · 12", "desc": "Mieszkania pracownicze stoją nad kanałem. Wagownia przyjmuje odwołania. Różowy zegar nad wejściem B-14 wskazuje drzwi Basi. W uruchomionej grze obie przeprawy są otwarte."}, "targ": {"name": "Targ Cewek", "state": "projekt", "missions": "03 · 06 · 08 · 10", "desc": "Pętla Leona, pracownia protez Danki i hala, w której mieszkańcy liczą koszt wykupu. Na ulicy targowej pasażerowie mają pierwszeństwo, furgony objeżdżają halę od zaplecza."}, "podszybie": {"name": "Podszybie", "state": "projekt", "missions": "04 · 07 · 11 · 12", "desc": "Stare pompy i kasa z kalkami. Schody i tor serwisowy spotykają się pod windą towarową. Archiwum Jana ma zostać pierwszym wnętrzem pełnej kampanii, do którego wraca się po zmianie stanu świata."}, "korona": {"name": "Korona", "state": "projekt", "missions": "09 · 11 · 12", "desc": "Biuro koncesji i sala komisji na wysokim brzegu. Z dolnego miasta prowadzą tu serpentyna autobusowa i ostatni pieszy odcinek przy windzie. Stąd widać zegar B-14."}};function selectDistrict(id){district.textContent=zones[id].name;description.textContent=zones[id].desc;document.querySelectorAll('[data-id]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.id===id)));document.querySelectorAll('[data-zone]').forEach(g=>g.classList.toggle('sel',g.dataset.zone===id));}document.querySelectorAll('[data-zone],[data-id]').forEach(e=>e.onclick=()=>selectDistrict(e.dataset.zone||e.dataset.id));function show(localView){document.getElementById('city').hidden=localView;streets.hidden=!localView;local.setAttribute('aria-pressed',String(localView));whole.setAttribute('aria-pressed',String(!localView));}whole.onclick=()=>show(false);local.onclick=()=>show(true);selectDistrict('basen');</script></html>
+<!doctype html>
+<html lang="pl">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Głębia 2123 · atlas</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      color: var(--foreground, #253940);
+      font: 15px/1.48 var(--font-sans, system-ui, sans-serif);
+    }
+    main {
+      max-width: 950px;
+      margin: auto;
+    }
+    nav,
+    .districts {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 6px 0 10px;
+    }
+    button {
+      font: inherit;
+      background: var(--secondary, #e1e9e9);
+      color: var(--secondary-foreground, #193c40);
+      border: 1px solid var(--border, #b1c7c7);
+      padding: 5px 12px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    button[aria-pressed="true"] {
+      background: var(--primary, #23535e);
+      color: var(--primary-foreground, #fff);
+    }
+    button:focus-visible {
+      outline: 3px solid var(--ring, #ca7d2c);
+    }
+    svg {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+    .districts button {
+      font-size: 0.91rem;
+    }
+    h2 {
+      font-size: 1.04rem;
+      margin: 8px 0 3px;
+    }
+    p {
+      margin: 4px 0 10px;
+    }
+    small {
+      color: var(--muted-foreground, #506368);
+    }
+    [data-zone] {
+      cursor: pointer;
+    }
+    [data-zone].sel polygon {
+      stroke-width: 4;
+    }
+    section[hidden],
+    div[hidden] {
+      display: none;
+    }
+  </style>
+  <main>
+    <nav aria-label="Widok mapy">
+      <button id="whole" aria-pressed="true">Plan kampanii</button>
+      <button id="local" aria-pressed="false">Grywalne ulice</button>
+    </nav>
+    <section id="city">
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        viewBox="0 0 760 490"
+        role="img"
+        aria-label="Plan pięciu dzielnic Głębi. Dwie zbudowane dzielnice połączone dwoma mostami, trzy projektowane na północy."
+        font-family="system-ui,sans-serif"
+      >
+        <defs>
+          <pattern id="grid" width="21" height="21" patternUnits="userSpaceOnUse">
+            <path d="M21 0H0V21" fill="none" stroke="#264149" stroke-width=".6" />
+          </pattern>
+          <pattern id="proj" width="10" height="10" patternUnits="userSpaceOnUse">
+            <path d="M0 10L10 0" stroke="#53616d" stroke-width=".9" />
+          </pattern>
+        </defs>
+        <rect width="760" height="490" rx="14" fill="#122027" />
+        <rect width="760" height="490" rx="14" fill="url(#grid)" />
+        <path
+          d="M352 490 Q384 401 353 324 T353 229 Q393 161 385 124"
+          fill="none"
+          stroke="#204859"
+          stroke-width="51"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+        <text x="356" y="475" text-anchor="middle" fill="#99c9d5" font-size="11" font-weight="500">
+          KANAŁ
+        </text>
+        <g data-zone="basen">
+          <polygon
+            points="58,301 230,285 310,329 302,450 88,461 47,410"
+            fill="#3e3530"
+            stroke="#f2b25e"
+            stroke-width="2"
+          />
+        </g>
+        <g data-zone="grobla">
+          <polygon
+            points="427,288 662,282 713,338 678,456 438,457 405,410"
+            fill="#214449"
+            stroke="#62dfd4"
+            stroke-width="2"
+          />
+        </g>
+        <g data-zone="targ">
+          <polygon
+            points="433,146 629,128 704,167 691,247 634,265 421,252"
+            fill="#333441"
+            stroke="#dc99bb"
+            stroke-width="2"
+            stroke-dasharray="6 4"
+          />
+          <polygon points="433,146 629,128 704,167 691,247 634,265 421,252" fill="url(#proj)" opacity=".55" />
+        </g>
+        <g data-zone="podszybie">
+          <polygon
+            points="70,137 258,123 300,170 284,244 144,258 56,224"
+            fill="#2e3946"
+            stroke="#a7b9d1"
+            stroke-width="2"
+            stroke-dasharray="6 4"
+          />
+          <polygon points="70,137 258,123 300,170 284,244 144,258 56,224" fill="url(#proj)" opacity=".55" />
+        </g>
+        <g data-zone="korona">
+          <polygon
+            points="286,28 459,22 516,66 483,113 313,112 262,77"
+            fill="#393445"
+            stroke="#c6abec"
+            stroke-width="2"
+            stroke-dasharray="6 4"
+          />
+          <polygon points="286,28 459,22 516,66 483,113 313,112 262,77" fill="url(#proj)" opacity=".55" />
+        </g>
+        <path
+          d="M181 289L176 252"
+          fill="none"
+          stroke="#a6aeb9"
+          stroke-width="3.5"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          stroke-dasharray="5 5"
+        />
+        <path
+          d="M547 281L555 263"
+          fill="none"
+          stroke="#a6aeb9"
+          stroke-width="3.5"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          stroke-dasharray="5 5"
+        />
+        <path
+          d="M279 162L325 140L439 166"
+          fill="none"
+          stroke="#a6aeb9"
+          stroke-width="3.5"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          stroke-dasharray="5 5"
+        />
+        <path
+          d="M596 137L580 102L507 81"
+          fill="none"
+          stroke="#a6aeb9"
+          stroke-width="3.5"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          stroke-dasharray="5 5"
+        />
+        <path
+          d="M215 133L229 88L263 73"
+          fill="none"
+          stroke="#a6aeb9"
+          stroke-width="3.5"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          stroke-dasharray="5 5"
+        />
+        <path
+          d="M240 327L321 312L397 313L460 325"
+          fill="none"
+          stroke="#101d23"
+          stroke-width="10"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+        <path
+          d="M240 327L321 312L397 313L460 325"
+          fill="none"
+          stroke="#62dfd4"
+          stroke-width="4"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+        <path
+          d="M222 412L303 419L411 418L482 402"
+          fill="none"
+          stroke="#101d23"
+          stroke-width="10"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+        <path
+          d="M222 412L303 419L411 418L482 402"
+          fill="none"
+          stroke="#f2b25e"
+          stroke-width="4"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+        <g data-zone="basen">
+          <text x="177" y="364" text-anchor="middle" fill="#f2b25e" font-size="22" font-weight="720">
+            Basen Siedem
+          </text>
+          <text x="177" y="385" text-anchor="middle" fill="#dfe6e2" font-size="12" font-weight="500">
+            Misje 01 · 04 · 06 · 08
+          </text>
+        </g>
+        <g data-zone="grobla">
+          <text x="543" y="359" text-anchor="middle" fill="#62dfd4" font-size="22" font-weight="720">
+            Grobla
+          </text>
+          <text x="543" y="380" text-anchor="middle" fill="#dfe6e2" font-size="12" font-weight="500">
+            Misje 02 · 03 · 05 · 12
+          </text>
+        </g>
+        <g data-zone="targ">
+          <text x="562" y="202" text-anchor="middle" fill="#dc99bb" font-size="22" font-weight="720">
+            Targ Cewek
+          </text>
+          <text x="562" y="223" text-anchor="middle" fill="#dfe6e2" font-size="12" font-weight="500">
+            Misje 03 · 06 · 08 · 10
+          </text>
+        </g>
+        <g data-zone="podszybie">
+          <text x="185" y="194" text-anchor="middle" fill="#a7b9d1" font-size="22" font-weight="720">
+            Podszybie
+          </text>
+          <text x="185" y="215" text-anchor="middle" fill="#dfe6e2" font-size="12" font-weight="500">
+            Misje 04 · 07 · 11 · 12
+          </text>
+        </g>
+        <g data-zone="korona">
+          <text x="385" y="69" text-anchor="middle" fill="#c6abec" font-size="22" font-weight="720">
+            Korona
+          </text>
+          <text x="385" y="90" text-anchor="middle" fill="#dfe6e2" font-size="12" font-weight="500">
+            Misje 09 · 11 · 12
+          </text>
+        </g>
+        <text x="357" y="299" text-anchor="middle" fill="#80e7dc" font-size="13" font-weight="700">
+          7 · Wagi
+        </text>
+        <text x="356" y="441" text-anchor="middle" fill="#f3bf7b" font-size="13" font-weight="700">
+          LIS · Solny
+        </text>
+        <path
+          d="M726 65V31M721 39L726 29L731 39"
+          fill="none"
+          stroke="#dbe7e3"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+        <text x="726" y="23" text-anchor="middle" fill="#dfe6e2" font-size="12" font-weight="500">N</text>
+      </svg>
+      <small>
+        Linia ciągła oznacza grywalny obszar. Kreskowanie oznacza projekt. Schemat miasta pokazuje połączenia,
+        odległości odczytasz na planie ulic.
+      </small>
+      <div class="districts" aria-label="Dzielnice">
+        <button data-id="basen" aria-pressed="true">Basen Siedem</button>
+        <button data-id="grobla" aria-pressed="false">Grobla</button>
+        <button data-id="targ" aria-pressed="false">Targ Cewek</button>
+        <button data-id="podszybie" aria-pressed="false">Podszybie</button>
+        <button data-id="korona" aria-pressed="false">Korona</button>
+      </div>
+      <div aria-live="polite">
+        <h2 id="district">Basen Siedem</h2>
+        <small id="district-missions">Misje w scenariuszu · 01 · 04 · 06 · 08</small>
+        <p id="description">
+          Warsztat Lis, hala 03, brama 7 i wóz Rysy. W porcie Iga wybiera właściciela księgi. Przez Most Solny
+          spod warsztatu albo Most Wagi od bramy 7 można od razu dojechać na Groblę.
+        </p>
+      </div>
+    </section>
+    <section id="streets" hidden>
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        viewBox="0 0 760 490"
+        role="img"
+        aria-label="Plan odcinka grywalnego w jednej skali. Północ jest w górę."
+        font-family="system-ui,sans-serif"
+      >
+        <defs>
+          <pattern id="streetgrid" width="21" height="21" patternUnits="userSpaceOnUse">
+            <path d="M21 0H0V21" fill="none" stroke="#264149" stroke-width=".6" />
+          </pattern>
+          <pattern id="streetproj" width="10" height="10" patternUnits="userSpaceOnUse">
+            <path d="M0 10L10 0" stroke="#53616d" stroke-width=".9" />
+          </pattern>
+        </defs>
+        <rect width="760" height="490" rx="14" fill="#122027" />
+        <rect width="760" height="490" rx="14" fill="url(#streetgrid)" />
+        <rect x="52.04" y="65.03" width="259.92" height="357.5" fill="#353837" />
+        <rect x="311.96" y="65.03" width="63.84" height="357.5" fill="#22556a" />
+        <rect x="375.8" y="65.03" width="214.32" height="357.5" fill="#253f41" />
+        <path
+          d="M182.0 410.22 L182.0 377.62 L229.42 347.98 L229.42 262.93 L199.33 230.1 L199.33 179.94 L182.0 116.33"
+          fill="none"
+          stroke="#15232a"
+          stroke-width="12"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+        <path
+          d="M182.0 410.22 L182.0 377.62 L229.42 347.98 L229.42 262.93 L199.33 230.1 L199.33 179.94 L182.0 116.33"
+          fill="none"
+          stroke="#98a8a8"
+          stroke-width="4"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+        <path
+          d="M182.0 377.62 L102.66 347.52 L102.66 177.66 L182.0 116.33"
+          fill="none"
+          stroke="#15232a"
+          stroke-width="12"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+        <path
+          d="M182.0 377.62 L102.66 347.52 L102.66 177.66 L182.0 116.33"
+          fill="none"
+          stroke="#98a8a8"
+          stroke-width="4"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+        <path
+          d="M229.42 345.24 L487.52 345.24 L487.52 112.68 L246.98 112.68 L215.06 87.14 L182.0 112.68"
+          fill="none"
+          stroke="#15232a"
+          stroke-width="12"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+        <path
+          d="M229.42 345.24 L487.52 345.24 L487.52 112.68 L246.98 112.68 L215.06 87.14 L182.0 112.68"
+          fill="none"
+          stroke="#98a8a8"
+          stroke-width="4"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+        <path
+          d="M400.88 345.24 L400.88 112.68"
+          fill="none"
+          stroke="#15232a"
+          stroke-width="12"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+        <path
+          d="M400.88 345.24 L400.88 112.68"
+          fill="none"
+          stroke="#98a8a8"
+          stroke-width="4"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+        <path
+          d="M311.96 112.68L375.8 112.68"
+          fill="none"
+          stroke="#73dbd8"
+          stroke-width="7"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+        <path
+          d="M311.96 345.24L375.8 345.24"
+          fill="none"
+          stroke="#f0b76c"
+          stroke-width="7"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+        <circle cx="197.39" cy="391.64" r="11" fill="#102329" stroke="#e9c88d" stroke-width="2" />
+        <text x="197.39" y="395.64" text-anchor="middle" fill="#fcdfb3" font-size="12" font-weight="720">
+          W
+        </text>
+        <text x="197.39" y="424.64" text-anchor="middle" fill="#f6ead7" font-size="14" font-weight="610">
+          Warsztat
+        </text>
+        <circle cx="187.81" cy="223.72" r="11" fill="#102329" stroke="#e9c88d" stroke-width="2" />
+        <text x="187.81" y="227.72" text-anchor="middle" fill="#fcdfb3" font-size="12" font-weight="720">
+          A
+        </text>
+        <text x="215.81" y="212.72" text-anchor="middle" fill="#f6ead7" font-size="14" font-weight="610">
+          Hala 03
+        </text>
+        <circle cx="190.89" cy="115.42" r="11" fill="#102329" stroke="#e9c88d" stroke-width="2" />
+        <text x="190.89" y="119.42" text-anchor="middle" fill="#fcdfb3" font-size="12" font-weight="720">
+          7
+        </text>
+        <text x="197.89" y="97.42" text-anchor="middle" fill="#f6ead7" font-size="14" font-weight="610">
+          Brama 7
+        </text>
+        <circle cx="107.9" cy="170.14" r="11" fill="#102329" stroke="#e9c88d" stroke-width="2" />
+        <text x="107.9" y="174.14" text-anchor="middle" fill="#fcdfb3" font-size="12" font-weight="720">
+          R
+        </text>
+        <text x="107.9" y="198.14" text-anchor="middle" fill="#f6ead7" font-size="14" font-weight="610">
+          Radio Rysa
+        </text>
+        <circle cx="414.79" cy="128.64" r="11" fill="#102329" stroke="#e9c88d" stroke-width="2" />
+        <text x="414.79" y="132.64" text-anchor="middle" fill="#fcdfb3" font-size="12" font-weight="720">
+          O
+        </text>
+        <text x="416.79" y="109.64" text-anchor="middle" fill="#f6ead7" font-size="14" font-weight="610">
+          Wagownia
+        </text>
+        <circle cx="514.65" cy="290.52" r="11" fill="#102329" stroke="#e9c88d" stroke-width="2" />
+        <text x="514.65" y="294.52" text-anchor="middle" fill="#fcdfb3" font-size="12" font-weight="720">
+          B
+        </text>
+        <text x="526.65" y="319.52" text-anchor="middle" fill="#f6ead7" font-size="14" font-weight="610">
+          Drzwi B-14
+        </text>
+        <text x="350" y="100" text-anchor="middle" fill="#dfe6e2" font-size="12" font-weight="500">
+          7 · Wagi
+        </text>
+        <text x="346" y="372" text-anchor="middle" fill="#dfe6e2" font-size="12" font-weight="500">
+          LIS · Solny
+        </text>
+        <text x="130" y="53" text-anchor="middle" fill="#f0bc70" font-size="16" font-weight="650">
+          BASEN SIEDEM
+        </text>
+        <text x="495" y="53" text-anchor="middle" fill="#7be0d5" font-size="16" font-weight="650">
+          GROBLA
+        </text>
+        <path
+          d="M65 452h114m-114 -4v8m114 -8v8"
+          fill="none"
+          stroke="#c7d6d5"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+        <text x="122" y="477" text-anchor="middle" fill="#dfe6e2" font-size="12" font-weight="500">50 m</text>
+        <text x="705" y="45" text-anchor="middle" fill="#dfe6e2" font-size="18" font-weight="500">↑ N</text>
+      </svg>
+      <p>
+        Od bramy 7 jedź Mostem Wagi do wagowni. Pod różowym zegarem znajdziesz B-14. Przy powrocie do
+        warsztatu Most Solny pozwala ominąć bramę 7.
+      </p>
+    </section>
+  </main>
+  <script>
+    const zones = {
+      basen: {
+        name: "Basen Siedem",
+        missions: "01 · 04 · 06 · 08",
+        desc: "Warsztat Lis, hala 03, brama 7 i wóz Rysy. W porcie Iga wybiera właściciela księgi. Przez Most Solny spod warsztatu albo Most Wagi od bramy 7 można od razu dojechać na Groblę.",
+      },
+      grobla: {
+        name: "Grobla",
+        missions: "02 · 03 · 05 · 12",
+        desc: "Mieszkania pracownicze stoją nad kanałem. Wagownia przyjmuje odwołania. Różowy zegar nad wejściem B-14 wskazuje drzwi Basi. W uruchomionej grze obie przeprawy są otwarte.",
+      },
+      targ: {
+        name: "Targ Cewek",
+        missions: "03 · 06 · 08 · 10",
+        desc: "Pętla Leona, pracownia protez Danki i hala, w której mieszkańcy liczą koszt wykupu. Na ulicy targowej pasażerowie mają pierwszeństwo, furgony objeżdżają halę od zaplecza.",
+      },
+      podszybie: {
+        name: "Podszybie",
+        missions: "04 · 07 · 11 · 12",
+        desc: "Stare pompy i kasa z kalkami. Schody i tor serwisowy spotykają się pod windą towarową. Archiwum Jana ma zostać pierwszym wnętrzem pełnej kampanii, do którego wraca się po zmianie stanu świata.",
+      },
+      korona: {
+        name: "Korona",
+        missions: "09 · 11 · 12",
+        desc: "Biuro koncesji i sala komisji na wysokim brzegu. Z dolnego miasta prowadzą tu serpentyna autobusowa i ostatni pieszy odcinek przy windzie. Stąd widać zegar B-14.",
+      },
+    };
+    const district = document.getElementById("district");
+    const districtMissions = document.getElementById("district-missions");
+    const description = document.getElementById("description");
+    const whole = document.getElementById("whole");
+    const local = document.getElementById("local");
+    const city = document.getElementById("city");
+    const streets = document.getElementById("streets");
+
+    function selectDistrict(id) {
+      district.textContent = zones[id].name;
+      districtMissions.textContent = "Misje w scenariuszu · " + zones[id].missions;
+      description.textContent = zones[id].desc;
+      document
+        .querySelectorAll("[data-id]")
+        .forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.id === id)));
+      document
+        .querySelectorAll("[data-zone]")
+        .forEach((g) => g.classList.toggle("sel", g.dataset.zone === id));
+    }
+    document
+      .querySelectorAll("[data-zone],[data-id]")
+      .forEach((e) => (e.onclick = () => selectDistrict(e.dataset.zone || e.dataset.id)));
+    function show(localView) {
+      city.hidden = localView;
+      streets.hidden = !localView;
+      local.setAttribute("aria-pressed", String(localView));
+      whole.setAttribute("aria-pressed", String(!localView));
+    }
+    whole.onclick = () => show(false);
+    local.onclick = () => show(true);
+    selectDistrict("basen");
+  </script>
+</html>
