@@ -267,7 +267,11 @@ void APortGame::Vehicle()
             return;
         const FVector V = Van->GetActorLocation(), Right = Van->GetActorRightVector(),
                       Forward = Van->GetActorForwardVector();
-        for (const FVector &Offset : {-Right * 185, Right * 185, -Forward * 265, Forward * 265})
+        FVector DoorSide = -Right;
+        const APortPerson *Destination = Contact();
+        if (Destination && FVector::DistSquared2D(V, Destination->GetActorLocation()) < FMath::Square(850.))
+            DoorSide = FVector::DotProduct(Right, Destination->GetActorLocation() - V) > 0 ? Right : -Right;
+        for (const FVector &Offset : {DoorSide * 185, -DoorSide * 185, -Forward * 265, Forward * 265})
         {
             const FVector Out(V.X + Offset.X, V.Y + Offset.Y, Start.Z);
             FCollisionQueryParams Q;

@@ -29,3 +29,5 @@ For just the packaged startup check, omit --drive-test. Use --cold for a separat
     python3 Tools/build.py --prepare
 
 Tools/port_map.py regenerates Content/Port before each build. Edit the recipe to keep a map change. Dialogue and mission progression live in Source/GrandTheftAgent/PortGame.cpp.
+
+The character portrait sheet in Art/T_DockPortraits.jpg was generated for this project with OpenAI ImageGen. The map recipe imports it at build time. Tools/port_sound.py generates the engine loop and footsteps.

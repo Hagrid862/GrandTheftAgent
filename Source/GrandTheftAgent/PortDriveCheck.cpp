@@ -33,7 +33,8 @@ void APortDriveCheck::Next(APlayerController *PC, EStep NewStep)
     Age = 0;
     Frames = 0;
     Point = 0;
-    UE_LOG(LogTemp, Display, TEXT("PORT test run=%d step=%d"), Run, int(Step));
+    const FVector Position = PC->GetPawn()->GetActorLocation();
+    UE_LOG(LogTemp, Display, TEXT("PORT test run=%d step=%d pos=%.0f,%.0f"), Run, int(Step), Position.X, Position.Y);
 }
 void APortDriveCheck::Fail(const TCHAR *What)
 {
@@ -101,7 +102,7 @@ void APortDriveCheck::Tick(float D)
     static const TArray<FVector2D> Shed{{1410, 2070}, {5270, 2120}, {5850, 1770}, {7070, 760}};
     static const TArray<FVector2D> Gate{{8840, 780}, {10400, 930}, {11800, 30}};
     static const TArray<FVector2D> Radio{{9300, 800}, {10300, 200}, {10300, -2120}, {9400, -3490}};
-    static const TArray<FVector> Home{{12100, 1350, 0}, {10250, 1050, 0}, {6700, 790, 0}, {5720, 2080, 0},
+    static const TArray<FVector> Home{{11450, 1190, 0}, {10250, 1050, 0}, {6700, 790, 0}, {5720, 2080, 0},
                                       {1650, 2080, 0},  {460, 590, 0},    {-335, 650, 0}};
     switch (Step)
     {

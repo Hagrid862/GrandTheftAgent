@@ -10,7 +10,7 @@ MAP = ROOT + "/L_Quayside"
 actors = ue.get_editor_subsystem(ue.EditorActorSubsystem)
 assets = ue.EditorAssetLibrary
 palette = {
-    "skin": "ce9f7d", "wine": "88384b", "slate": "536776", "haze": "8798a0",
+    "umber": "9e6852", "skin": "ce9f7d", "wine": "88384b", "slate": "536776", "haze": "8798a0",
     "tiles": "e1c8a4", "paper": "efe1be", "signal": "ff715a",
     "sea": "285e68", "foam": "80aaa2", "quay": "c0ae8c", "road": "595f60",
     "paint": "f5dea2", "steel": "354b52", "glass": "598e99", "ivory": "f2dfb6",
@@ -172,6 +172,22 @@ def city():
              1150, 940, 880+i*371%1600, "haze")
 
 
+def import_portraits():
+    source = Path(__file__).resolve().parents[1] / "Art" / "T_DockPortraits.jpg"
+    task = ue.AssetImportTask()
+    task.set_editor_property("filename", str(source))
+    task.set_editor_property("destination_path", ROOT)
+    task.set_editor_property("automated", True)
+    task.set_editor_property("replace_existing", True)
+    task.set_editor_property("save", True)
+    ue.AssetToolsHelpers.get_asset_tools().import_asset_tasks([task])
+    texture = assets.load_asset(ROOT + "/T_DockPortraits")
+    assert texture, source
+    texture.set_editor_property("lod_group", ue.TextureGroup.TEXTUREGROUP_UI)
+    texture.set_editor_property("compression_settings", ue.TextureCompressionSettings.TC_EDITOR_ICON)
+    assert assets.save_loaded_asset(texture, only_if_is_dirty=False)
+
+
 def make_sky_material():
     name = "M_PortSky"
     path = ROOT + "/" + name
@@ -262,6 +278,11 @@ def make_port():
     for y in (-5700, 5700):
         mesh("Quay barrier", 6150, y, 0, 15780, 75, 95, "rust", True)
     actors.spawn_actor_from_class(ue.PlayerStart, point(-665, 310, 104))
+    sky_light = actors.spawn_actor_from_class(ue.SkyLight, point(0, 0, 2000))
+    fill = sky_light.get_component_by_class(ue.SkyLightComponent)
+    fill.set_mobility(ue.ComponentMobility.MOVABLE)
+    fill.set_intensity(.95)
+    fill.set_editor_property("lower_hemisphere_color", ue.LinearColor(.12,.13,.14,1))
     for pitch, yaw, intensity, shadow in [(-52, 34, 3.2, True), (-65, -143, 1.45, False)]:
         light = actors.spawn_actor_from_class(ue.DirectionalLight, point(0, 0, 2100),
                                               ue.Rotator(pitch=pitch, yaw=yaw))
@@ -305,6 +326,7 @@ else:
     sys.path.insert(0, str(Path(__file__).parent))
     from port_sound import import_sounds
     import_sounds(ue, ROOT)
+    import_portraits()
     materials["sky"] = make_sky_material()
     for name in ("Cube", "Cylinder", "Sphere"):
         shapes[name] = assets.load_asset("/Engine/BasicShapes/" + name)

@@ -124,7 +124,9 @@ def main():
             session_args.append(ddc)
         recipe.extend(session_args)
         stage("create-map", recipe, folder, {**env, "PORT_MAP_VERIFY":"0"}, 600, "PORT_MAP_CREATED")
-        stage("reopen-map", recipe, folder, {**env, "PORT_MAP_VERIFY":"1"}, 600, "PORT_MAP_VERIFIED")
+        # Reopening only checks actors and tags and needs no GPU.
+        check_recipe = [arg for arg in recipe if arg not in ("-AllowCommandletRendering", "-RenderOffScreen")]
+        stage("reopen-map", check_recipe + ["-NullRHI"], folder, {**env, "PORT_MAP_VERIFY":"1"}, 600, "PORT_MAP_VERIFIED")
         if not args.prepare:
             archive = folder / "package"
             # UAT parses additional cooker options a second time. A temporary

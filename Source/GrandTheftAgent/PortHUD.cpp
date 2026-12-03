@@ -3,6 +3,13 @@
 #include "PortVan.h"
 #include "Engine/Canvas.h"
 #include "Engine/Engine.h"
+#include "Engine/Texture2D.h"
+
+void APortHUD::BeginPlay()
+{
+    Super::BeginPlay();
+    Portraits = LoadObject<UTexture2D>(nullptr, TEXT("/Game/Port/T_DockPortraits.T_DockPortraits"));
+}
 
 void APortHUD::DrawHUD()
 {
@@ -54,7 +61,7 @@ void APortHUD::DrawHUD()
         switch (G->Chapter)
         {
         case EChapter::Ledger:
-            Note = TEXT("Korda czeka na księgę wypłat. Furgon jest przy warsztacie.");
+            Note = TEXT("Korda chce księgę wypłat. Szukaj biura kadr przy hali 03.");
             break;
         case EChapter::Choose:
             Note = TEXT("Korda ma klucze. Radio Rysa chce ujawnić listę.");
@@ -76,21 +83,31 @@ void APortHUD::DrawHUD()
     if (G->Talking())
     {
         const FSpokenLine Line = G->CurrentLine();
-        const float Width = FMath::Min(W - 60.f, 890.f), X = (W - Width) / 2;
-        const auto Lines = Wrap(Line.Words, Width - 55, 1.72);
+        const float Width = FMath::Min(W - 60.f, 1000.f), X = (W - Width) / 2;
+        constexpr float PortraitSize = 138;
+        const float Column = Portraits ? PortraitSize + 27 : 26;
+        const auto Lines = Wrap(Line.Words, Width - Column - 24, 1.72);
         const float Height = 112 + Lines.Num() * 29, Y = H - Height - 26;
         Rect(X, Y, Width, Height, Ink);
         Rect(X, Y, 5, Height, Yellow);
-        Text(Line.Who, X + 26, Y + 12, 1.25, Yellow);
+        if (Portraits)
+        {
+            const FString Who = Line.Who;
+            const int32 Index = Who == TEXT("IGA") ? 0 : Who == TEXT("KORDA") ? 1 : Who == TEXT("ALA") ? 2 : 3;
+            const float ArtY = Y + (Height - PortraitSize) / 2;
+            DrawTexture(Portraits, (X + 7) * S, ArtY * S, PortraitSize * S, PortraitSize * S, (Index % 2) * .5f + .002f,
+                        (Index / 2) * .5f + .002f, .496f, .496f, FLinearColor::White, BLEND_Opaque);
+        }
+        Text(Line.Who, X + Column, Y + 12, 1.25, Yellow);
         for (int i = 0; i < Lines.Num(); ++i)
-            Text(Lines[i], X + 26, Y + 44 + i * 29, 1.72, White);
+            Text(Lines[i], X + Column, Y + 44 + i * 29, 1.72, White);
         const bool Choice = G->Scene == EScene::Korda || G->Scene == EScene::Radio;
         const TCHAR *Next = Choice && G->LastLine()      ? TEXT("E   Oddaj księgę")
                             : G->Scene == EScene::Unlock ? TEXT("E   Podnieś bramę")
                                                          : TEXT("E   Dalej");
-        Text(Next, X + 26, Y + Height - 37, 1.14, White);
+        Text(Next, X + Column, Y + Height - 37, 1.14, White);
         if (Choice)
-            Text(TEXT("Backspace   Odejdź z księgą"), X + 246, Y + Height - 37, 1.12, Pale);
+            Text(TEXT("Backspace   Odejdź z księgą"), X + Column + 195, Y + Height - 37, 1.12, Pale);
         Text(G->bVoice ? TEXT("V   Wycisz głos") : TEXT("V   Włącz głos"), X + Width - 160, Y + Height - 37, 1.0, Pale);
     }
     else
@@ -127,6 +144,8 @@ void APortHUD::DrawHUD()
                 }
             }
         };
+        if (!G->Driving() && !End && FVector::DistSquared2D(Player, G->Van->GetActorLocation()) < FMath::Square(1800.))
+            Mark(G->Van->GetActorLocation(), TEXT("F"), TEXT("Furgon Igi"), Pale);
         if (G->Chapter == EChapter::Ledger)
             Mark(G->Ala->GetActorLocation(), TEXT("A"), TEXT("Ala / hala 03"), Yellow);
         if (G->Chapter == EChapter::Choose)

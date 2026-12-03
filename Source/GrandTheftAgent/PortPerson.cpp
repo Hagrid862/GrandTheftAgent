@@ -56,7 +56,24 @@ APortPerson::APortPerson()
     Part(TEXT("Right eye"), {13, 6, 68}, {3, 3, 3}, TEXT("rubber"));
     Hair = Part(TEXT("Hair"), {-4, 0, 74}, {27, 31, 20}, TEXT("rubber"));
     Cap = Part(TEXT("Cap brim"), {6, 0, 77}, {35, 32, 6}, TEXT("navy"));
-    Badge = Part(TEXT("Pocket"), {14, -10, 23}, {4, 11, 7}, TEXT("yellow"), false);
+    Part(TEXT("Chest pocket"), {13, -10, 25}, {5, 13, 12}, TEXT("navy"), false);
+    Part(TEXT("Pocket flap"), {17, -10, 30}, {3, 14, 3}, TEXT("tiles"), false);
+    Part(TEXT("Jacket zip"), {17, 0, 15}, {2, 1.3, 36}, TEXT("steel"), false);
+    Part(TEXT("Undershirt"), {10, 0, 37}, {13, 17, 12}, TEXT("ivory"));
+    Part(TEXT("Left collar"), {10, -8, 37}, {13, 8, 11}, TEXT("navy"), false)->SetRelativeRotation({-20, 12, -24});
+    Part(TEXT("Right collar"), {10, 8, 37}, {13, 8, 11}, TEXT("navy"), false)->SetRelativeRotation({-20, -12, 24});
+    Part(TEXT("Belt"), {0, 0, -12}, {32, 43, 7}, TEXT("rubber"));
+    Part(TEXT("Belt buckle"), {16, 0, -11}, {3, 8, 5}, TEXT("steel"), false);
+    Part(TEXT("Mouth"), {12.7, 0, 58}, {2, 7, 1.1}, TEXT("rust"));
+    for (int32 Side : {-1, 1})
+    {
+        Part(Side < 0 ? TEXT("Left ear") : TEXT("Right ear"), {.0, 13. * Side, 64.}, {6, 5, 9}, TEXT("skin"));
+        Part(Side < 0 ? TEXT("Left brow") : TEXT("Right brow"), {12., 6. * Side, 70.}, {3, 7, 2}, TEXT("rubber"));
+    }
+    Ponytail = Part(TEXT("Tied hair"), {-15, 0, 62}, {17, 15, 28}, TEXT("rubber"));
+    Glasses = Part(TEXT("Reading glasses"), {14, 0, 68}, {3, 25, 5}, TEXT("glass"), false);
+    Headphones = Part(TEXT("Studio headphones"), {0, 0, 48}, {26, 39, 12}, TEXT("navy"));
+
     Ledger = Part(TEXT("Payroll book"), {3, 33, -11}, {22, 5, 31}, TEXT("red"), false);
     Ledger->SetVisibility(false);
     Arm = CreateDefaultSubobject<USpringArmComponent>(TEXT("Shoulder boom"));
@@ -83,6 +100,20 @@ void APortPerson::Dress(EPortRole Role)
         for (auto *Mesh : {Coat.Get(), LeftArm.Get(), RightArm.Get()})
             Mesh->SetMaterial(0, Mat);
     Cap->SetVisibility(Role == EPortRole::Korda || Role == EPortRole::Radio);
+    Ponytail->SetVisibility(Role == EPortRole::Iga);
+    Glasses->SetVisibility(Role == EPortRole::Ala);
+    Headphones->SetVisibility(Role == EPortRole::Radio);
+    if (Role == EPortRole::Ala)
+        Hair->SetRelativeScale3D({.30, .33, .29});
+    if (Role == EPortRole::Radio)
+    {
+        TInlineComponentArray<UStaticMeshComponent *> Parts(this);
+        auto *Skin = Cloth(TEXT("skin"));
+        auto *Brown = Cloth(TEXT("umber"));
+        for (auto *Part : Parts)
+            if (Part->GetMaterial(0) == Skin)
+                Part->SetMaterial(0, Brown);
+    }
     if (auto *Mat = Cloth(Role == EPortRole::Ala ? TEXT("ivory") : TEXT("rubber")))
         Hair->SetMaterial(0, Mat);
     if (Role == EPortRole::Korda)

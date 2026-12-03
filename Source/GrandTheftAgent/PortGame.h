@@ -98,5 +98,7 @@ UCLASS()
 class APortHUD : public AHUD
 {
     GENERATED_BODY()
+    void BeginPlay() override;
     void DrawHUD() override;
+    UPROPERTY() TObjectPtr<UTexture2D> Portraits;
 };

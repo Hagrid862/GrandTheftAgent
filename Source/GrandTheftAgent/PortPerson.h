@@ -37,7 +37,9 @@ class APortPerson : public APawn
     UPROPERTY() TObjectPtr<UStaticMeshComponent> LeftArm;
     UPROPERTY() TObjectPtr<UStaticMeshComponent> RightArm;
     UPROPERTY() TObjectPtr<UStaticMeshComponent> Ledger;
-    UPROPERTY() TObjectPtr<UStaticMeshComponent> Badge;
+    UPROPERTY() TObjectPtr<UStaticMeshComponent> Ponytail;
+    UPROPERTY() TObjectPtr<UStaticMeshComponent> Glasses;
+    UPROPERTY() TObjectPtr<UStaticMeshComponent> Headphones;
     UPROPERTY() TObjectPtr<USoundWave> Footstep;
     float Stride = 0;
 };
