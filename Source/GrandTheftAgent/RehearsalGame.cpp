@@ -1,0 +1,344 @@
+#include "RehearsalGame.h"
+#include "RehearsalCheck.h"
+#include "PortPerson.h"
+#include "PortSpeech.h"
+#include "PortText.h"
+#include "Components/InputComponent.h"
+#include "EngineUtils.h"
+#include "Kismet/GameplayStatics.h"
+#include "Kismet/KismetSystemLibrary.h"
+
+const FVector ARehearsalGame::Start(-2750, 190, 99), ARehearsalGame::Flat(-2750, -422, 99),
+    ARehearsalGame::Bakery(2350, -360, 99), ARehearsalGame::Socket(-1650, 390, 99),
+    ARehearsalGame::Timetable(1300, 728, 99);
+namespace
+{
+constexpr double Reach = 185;
+const FVector MajaChair(-2750, -611, 101), LenaBakery(2350, -443, 70), LenaStop(-1560, 365, 70);
+constexpr double BusStopX = -1550;
+struct FLine { const TCHAR *Who; const TCHAR *Key; };
+constexpr FLine Room[] = {{TEXT("Pawel"), TEXT("Room.Radio")}, {TEXT("Maja"), TEXT("Room.Socks")}};
+constexpr FLine Quiet[] = {{TEXT("Ewa"), TEXT("Quiet.Pause")}, {TEXT("Pawel"), TEXT("Quiet.Leave")}};
+constexpr FLine Mic[] = {{TEXT("Maja"), TEXT("Mic.Room")}, {TEXT("Pawel"), TEXT("Mic.Heard")}};
+constexpr FLine Children[] = {{TEXT("Lena"), TEXT("Bakery.Rain")}, {TEXT("Driver"), TEXT("Bakery.Board")},
+                               {TEXT("Lena"), TEXT("Bakery.Carry")}};
+constexpr FLine Mount[] = {{TEXT("Lena"), TEXT("Stop.Here")}, {TEXT("Driver"), TEXT("Stop.Tomorrow")}};
+constexpr FLine Detour[] = {{TEXT("Timetable"), TEXT("Timetable.Entry")}};
+TConstArrayView<FLine> Lines(ERehearsalScene Scene)
+{
+    switch (Scene)
+    {
+    case ERehearsalScene::Curtain: return MakeArrayView(Room);
+    case ERehearsalScene::Private: return MakeArrayView(Quiet);
+    case ERehearsalScene::OnMic: return MakeArrayView(Mic);
+    case ERehearsalScene::Children: return MakeArrayView(Children);
+    case ERehearsalScene::Install: return MakeArrayView(Mount);
+    case ERehearsalScene::Timetable: return MakeArrayView(Detour);
+    default: return {};
+    }
+}
+}
+
+ARehearsalGame::ARehearsalGame()
+{
+    PrimaryActorTick.bCanEverTick = true;
+    DefaultPawnClass = APortPerson::StaticClass();
+    PlayerControllerClass = ARehearsalControls::StaticClass();
+    HUDClass = ARehearsalHUD::StaticClass();
+}
+
+void ARehearsalGame::Tick(float D)
+{
+    Super::Tick(D);
+    if (!bReady)
+    {
+        auto *PC = GetWorld()->GetFirstPlayerController();
+        Ewa = PC ? Cast<APortPerson>(PC->GetPawn()) : nullptr;
+        if (!Ewa)
+            return;
+        for (TActorIterator<AActor> It(GetWorld()); It; ++It)
+        {
+            if (It->ActorHasTag(TEXT("EwaCurtain"))) Curtain = *It;
+            if (It->ActorHasTag(TEXT("EwaBoard"))) Board = *It;
+            if (It->ActorHasTag(TEXT("EwaBus"))) Bus = *It;
+        }
+        if (!ensure(Curtain && Board && Bus))
+        {
+            SetActorTickEnabled(false);
+            return;
+        }
+        ClosedCurtain = Curtain->GetActorLocation();
+        ParkedBus = Bus->GetActorLocation();
+        BoardAtBakery = Board->GetActorLocation();
+        Ewa->Dress(EPortRole::Ewa);
+        auto Person = [&](FVector Where, EPortRole Role, double Size, float Yaw) {
+            auto *P = GetWorld()->SpawnActor<APortPerson>(Where, FRotator(0, Yaw, 0));
+            check(P);
+            P->Dress(Role);
+            P->SetActorScale3D(FVector(Size));
+            return P;
+        };
+        Maja = Person(MajaChair, EPortRole::Child, .68, 90);
+        Lena = Person(LenaBakery, EPortRole::Child, .78, 80);
+        Person({2190, -451, 61}, EPortRole::Korda, .66, 75);
+        Person({2545, -485, 93}, EPortRole::Ala, 1, 115);
+        bProtectSave = !RehearsalSave::Load(Progress);
+        bSaveWarning = bProtectSave;
+        bReady = true;
+        Arrange(true);
+#if !UE_BUILD_SHIPPING
+        if (FParse::Param(FCommandLine::Get(), TEXT("EwaTest")))
+            GetWorld()->SpawnActor<ARehearsalCheck>();
+#endif
+    }
+    if (Progress.Step == ERehearsalStep::Return)
+        FollowEwa();
+    if (Progress.Step == ERehearsalStep::Done && !HasBusArrived())
+    {
+        FVector P = Bus->GetActorLocation();
+        P.X = FMath::Min(BusStopX, P.X + 550 * D);
+        Bus->SetActorLocation(P);
+    }
+}
+
+void ARehearsalGame::EndPlay(const EEndPlayReason::Type Reason)
+{
+    PortSpeech::Stop();
+    Super::EndPlay(Reason);
+}
+
+FString ARehearsalGame::Text(const TCHAR *Key)
+{
+    return FText::FromStringTable(TEXT("Port.Rehearsal"), Key).ToString();
+}
+bool ARehearsalGame::Near(FVector P) const
+{
+    return Ewa && FVector::DistSquared2D(P, Ewa->GetActorLocation()) <= FMath::Square(Reach);
+}
+bool ARehearsalGame::HasBusArrived() const
+{
+    return Bus && FMath::IsNearlyEqual(Bus->GetActorLocation().X, BusStopX, 1.);
+}
+bool ARehearsalGame::Choosing() const
+{
+    return Scene == ERehearsalScene::Curtain && Page == UE_ARRAY_COUNT(Room) - 1;
+}
+FVector ARehearsalGame::Destination() const
+{
+    switch (Progress.Step)
+    {
+    case ERehearsalStep::Flat: return Flat;
+    case ERehearsalStep::Bakery: return Bakery;
+    default: return Socket;
+    }
+}
+const TCHAR *ARehearsalGame::Objective() const
+{
+    switch (Progress.Step)
+    {
+    case ERehearsalStep::Flat: return TEXT("Goal.Flat");
+    case ERehearsalStep::Bakery: return TEXT("Goal.Bakery");
+    case ERehearsalStep::Return: return TEXT("Goal.Return");
+    default: return TEXT("Goal.Done");
+    }
+}
+const TCHAR *ARehearsalGame::Prompt() const
+{
+    if (Near(Destination()))
+    {
+        switch (Progress.Step)
+        {
+        case ERehearsalStep::Flat: return TEXT("Use.Curtain");
+        case ERehearsalStep::Bakery: return TEXT("Use.Children");
+        case ERehearsalStep::Return: return TEXT("Use.Board");
+        default: break;
+        }
+    }
+    return Near(Timetable) ? TEXT("Use.Timetable") : nullptr;
+}
+FString ARehearsalGame::Line() const
+{
+    if (Scene == ERehearsalScene::Replay)
+        return Text(TEXT("Replay.Question"));
+    if (Scene == ERehearsalScene::None)
+        return {};
+    return Text(Lines(Scene)[Page].Key);
+}
+FString ARehearsalGame::Speaker() const
+{
+    if (Scene == ERehearsalScene::Replay || Scene == ERehearsalScene::None)
+        return {};
+    return Text(*(TEXT("Who.") + FString(Lines(Scene)[Page].Who)));
+}
+void ARehearsalGame::Speak()
+{
+    if (bVoice && !Speaker().IsEmpty())
+        PortSpeech::Speak(*Speaker(), Line());
+}
+void ARehearsalGame::BeginScene(ERehearsalScene NewScene)
+{
+    PortSpeech::Stop();
+    Scene = NewScene;
+    Page = 0;
+    Ewa->bMovementLocked = Scene != ERehearsalScene::None;
+    Speak();
+}
+void ARehearsalGame::SetProgress(FRehearsalProgress State)
+{
+    Progress = State;
+    bSaveWarning = bProtectSave || !RehearsalSave::Write(Progress);
+    if (bSaveWarning)
+        UE_LOG(LogTemp, Warning, TEXT("REHEARSAL checkpoint was not saved"));
+    Arrange(false);
+}
+void ARehearsalGame::Arrange(bool bResuming)
+{
+    const auto Step = Progress.Step;
+    Curtain->SetActorLocation(ClosedCurtain + FVector(Step == ERehearsalStep::Flat ? 0 : -295, 0, 0));
+    Maja->SetActorLocation(Step == ERehearsalStep::Flat ? MajaChair : FVector(-2530, -310, 65));
+    Maja->SetActorHiddenInGame(Progress.Choice == EMajaChoice::Quiet);
+    Maja->SetActorEnableCollision(Progress.Choice != EMajaChoice::Quiet);
+    Trail.Reset();
+    Lena->SetActorEnableCollision(Step != ERehearsalStep::Return);
+    Lena->SetActorLocation(Step == ERehearsalStep::Done ? LenaStop : LenaBakery);
+    Board->SetActorLocation(Step == ERehearsalStep::Done ? FVector(Socket.X, Socket.Y, 115) : BoardAtBakery);
+    if (Step != ERehearsalStep::Done || bResuming)
+        Bus->SetActorLocation(bResuming && Step == ERehearsalStep::Done ? FVector(BusStopX, ParkedBus.Y, ParkedBus.Z) : ParkedBus);
+    if (bResuming)
+    {
+        const FVector Position = Step == ERehearsalStep::Return ? Bakery + FVector(0, 150, 0) :
+                                 Step == ERehearsalStep::Done ? Socket + FVector(0, -490, 0) : Start;
+        Ewa->SetActorLocation(Position);
+        const float Yaw = Step == ERehearsalStep::Flat ? -90.f : Step == ERehearsalStep::Return ? 170.f :
+                          Step == ERehearsalStep::Done ? 90.f : 0.f;
+        Ewa->ResetView(Yaw);
+        Ewa->SetActorRotation({0, Yaw, 0});
+    }
+}
+void ARehearsalGame::FollowEwa()
+{
+    // Follow the player's footprints through the bridge rails, even after a detour.
+    const FVector P = Ewa->GetActorLocation();
+    if (Trail.IsEmpty() || FVector::DistSquared2D(P, Trail.Last()) > FMath::Square(28.))
+        Trail.Add(P);
+    if (Trail.Num() > 5)
+    {
+        const FVector Foot = Trail[0];
+        Lena->Face(Foot);
+        Lena->SetActorLocation(FVector(Foot.X, Foot.Y, 70));
+        Trail.RemoveAt(0, 1, EAllowShrinking::No);
+    }
+    Board->SetActorLocation(Lena->GetActorLocation() + Lena->GetActorRightVector() * 33 + FVector(0, 0, 45));
+}
+void ARehearsalGame::Use()
+{
+    if (!bReady) return;
+    if (Scene == ERehearsalScene::Replay)
+    {
+        BeginScene(ERehearsalScene::None);
+        // Keep the previous run if its replacement cannot be written.
+        if (RehearsalSave::Write({}))
+        {
+            bProtectSave = bSaveWarning = false;
+            Progress = {};
+            Arrange(true);
+        }
+        else
+            bSaveWarning = true;
+        return;
+    }
+    if (Choosing())
+    {
+        BeginScene(ERehearsalScene::Private);
+        return;
+    }
+    if (Scene != ERehearsalScene::None)
+    {
+        if (++Page < Lines(Scene).Num())
+        {
+            Speak();
+            return;
+        }
+        const ERehearsalScene End = Scene;
+        BeginScene(ERehearsalScene::None);
+        if (End == ERehearsalScene::Private || End == ERehearsalScene::OnMic)
+            SetProgress({ERehearsalStep::Bakery, End == ERehearsalScene::Private ? EMajaChoice::Quiet : EMajaChoice::Speak});
+        else if (End == ERehearsalScene::Children)
+            SetProgress({ERehearsalStep::Return, Progress.Choice});
+        else if (End == ERehearsalScene::Install)
+            SetProgress({ERehearsalStep::Done, Progress.Choice});
+        return;
+    }
+    if (Near(Timetable))
+    {
+        BeginScene(ERehearsalScene::Timetable);
+        return;
+    }
+    if (!Near(Destination()))
+        return;
+    switch (Progress.Step)
+    {
+    case ERehearsalStep::Flat:
+        Curtain->SetActorLocation(ClosedCurtain + FVector(-295, 0, 0));
+        Ewa->ResetView((Maja->GetActorLocation() - Ewa->GetActorLocation()).Rotation().Yaw);
+        BeginScene(ERehearsalScene::Curtain);
+        break;
+    case ERehearsalStep::Bakery: BeginScene(ERehearsalScene::Children); break;
+    case ERehearsalStep::Return:
+        Ewa->ResetView((Socket - Ewa->GetActorLocation()).Rotation().Yaw);
+        BeginScene(ERehearsalScene::Install);
+        break;
+    default: break;
+    }
+}
+void ARehearsalGame::Alternate()
+{
+    if (Choosing())
+        BeginScene(ERehearsalScene::OnMic);
+}
+void ARehearsalGame::Back()
+{
+    if (Scene == ERehearsalScene::Replay)
+        BeginScene(ERehearsalScene::None);
+}
+void ARehearsalGame::Replay()
+{
+    if (bReady && Scene == ERehearsalScene::None)
+        BeginScene(ERehearsalScene::Replay);
+}
+void ARehearsalGame::SwitchEpisode()
+{
+    if (bReady && Scene == ERehearsalScene::None)
+        UGameplayStatics::OpenLevel(this, TEXT("/Game/Port/L_Quayside"));
+}
+void ARehearsalGame::Language()
+{
+    PortText::ToggleLanguage();
+    Speak();
+}
+void ARehearsalGame::Voice()
+{
+    bVoice = !bVoice;
+    if (bVoice) Speak(); else PortSpeech::Stop();
+}
+
+void ARehearsalControls::SetupInputComponent()
+{
+    Super::SetupInputComponent();
+    InputComponent->BindKey(EKeys::E, IE_Pressed, this, &ARehearsalControls::Use);
+    InputComponent->BindKey(EKeys::F, IE_Pressed, this, &ARehearsalControls::Alternate);
+    InputComponent->BindKey(EKeys::BackSpace, IE_Pressed, this, &ARehearsalControls::Back);
+    InputComponent->BindKey(EKeys::R, IE_Pressed, this, &ARehearsalControls::Replay);
+    InputComponent->BindKey(EKeys::Q, IE_Pressed, this, &ARehearsalControls::SwitchEpisode);
+    InputComponent->BindKey(EKeys::L, IE_Pressed, this, &ARehearsalControls::Language);
+    InputComponent->BindKey(EKeys::V, IE_Pressed, this, &ARehearsalControls::Voice);
+    InputComponent->BindKey(EKeys::Escape, IE_Pressed, this, &ARehearsalControls::Quit);
+}
+void ARehearsalControls::Use() { GetWorld()->GetAuthGameMode<ARehearsalGame>()->Use(); }
+void ARehearsalControls::Alternate() { GetWorld()->GetAuthGameMode<ARehearsalGame>()->Alternate(); }
+void ARehearsalControls::Back() { GetWorld()->GetAuthGameMode<ARehearsalGame>()->Back(); }
+void ARehearsalControls::Replay() { GetWorld()->GetAuthGameMode<ARehearsalGame>()->Replay(); }
+void ARehearsalControls::SwitchEpisode() { GetWorld()->GetAuthGameMode<ARehearsalGame>()->SwitchEpisode(); }
+void ARehearsalControls::Language() { GetWorld()->GetAuthGameMode<ARehearsalGame>()->Language(); }
+void ARehearsalControls::Voice() { GetWorld()->GetAuthGameMode<ARehearsalGame>()->Voice(); }
+void ARehearsalControls::Quit() { UKismetSystemLibrary::QuitGame(this, this, EQuitPreference::Quit, false); }

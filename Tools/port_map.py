@@ -76,13 +76,13 @@ def mesh(label, x, y, z, length, width, height, color, solid=False, yaw=0, shape
     actor.set_actor_scale3d(point(length / 100, width / 100, height / 100))
     return actor
 
-def word(key, x, y, z, size, yaw=180, *, invariant=False):
+def word(key, x, y, z, size, yaw=180, *, invariant=False, table="Port.Signs"):
     actor = actors.spawn_actor_from_class(ue.TextRenderActor, point(x, y, z), ue.Rotator(yaw=yaw))
     actor.set_actor_label(key)
     comp = actor.get_component_by_class(ue.TextRenderComponent)
     comp.set_font(sign_font)
     text = (ue.TextLibrary.make_invariant_text(key) if invariant
-            else ue.TextLibrary.text_from_string_table("Port.Signs", key))
+            else ue.TextLibrary.text_from_string_table(table, key))
     comp.set_text(text)
     comp.set_world_size(size)
     comp.set_horizontal_alignment(ue.HorizTextAligment.EHTA_CENTER)
@@ -398,6 +398,10 @@ def verify():
         probe.set_text(ue.TextLibrary.make_invariant_text(glyph))
         assert probe.get_text_local_size().y > 1, glyph
     assert len(actors.get_all_level_actors()) > 100
+    from_path = Path(__file__).parent
+    sys.path.insert(0, str(from_path))
+    from rehearsal_map import verify as verify_rehearsal
+    verify_rehearsal(ue, actors)
     ue.log("PORT_MAP_VERIFIED")
 
 if os.getenv("PORT_MAP_VERIFY") == "1":
@@ -429,6 +433,10 @@ else:
         materials[name] = luminous_material(name,rgb)
     for name in ("Cube", "Cylinder", "Sphere"):
         shapes[name] = assets.load_asset("/Engine/BasicShapes/" + name)
+    from rehearsal_map import build as build_rehearsal
+    build_rehearsal(ue, actors, world, mesh, word, point)
+    assert ue.EditorLoadingAndSavingUtils.save_map(world, ROOT + "/L_Rehearsal")
+    world = ue.EditorLoadingAndSavingUtils.new_blank_map(False)
     from grobla import build as build_grobla
     build_grobla(mesh, word, lane)
     assert ue.EditorLoadingAndSavingUtils.save_map(world, ROOT + "/L_Grobla")

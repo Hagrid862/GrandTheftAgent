@@ -13,8 +13,10 @@ void PortText::Register()
     LOCTABLE_FROMFILE_GAME("Port.UI", "Port.UI", "PortText/UI.csv");
     LOCTABLE_FROMFILE_GAME("Port.Signs", "Port.Signs", "PortText/Signs.csv");
 
+    LOCTABLE_FROMFILE_GAME("Port.Rehearsal", "Port.Rehearsal", "PortText/Rehearsal.csv");
+
     TArray<FPolyglotTextData> Translations;
-    for (const FName TableId : {FName(TEXT("Port.Dialog")), FName(TEXT("Port.UI")), FName(TEXT("Port.Signs"))})
+    for (const FName TableId : {FName(TEXT("Port.Dialog")), FName(TEXT("Port.UI")), FName(TEXT("Port.Signs")), FName(TEXT("Port.Rehearsal"))})
     {
         const auto Table = FStringTableRegistry::Get().FindStringTable(TableId);
         const FString Namespace = Table->GetNamespace();
