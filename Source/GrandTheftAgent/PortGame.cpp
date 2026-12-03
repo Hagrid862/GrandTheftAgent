@@ -441,6 +441,7 @@ void APortGame::FinishScene()
 }
 void APortGame::Interact()
 {
+    bConfirmRehearsalSwitch = false;
     if (!Iga || Driving())
         return;
     if (Talking())
@@ -496,6 +497,7 @@ TOptional<FVector> APortGame::FindVanExit() const
 }
 void APortGame::Vehicle()
 {
+    bConfirmRehearsalSwitch = false;
     if (!Iga || Talking())
         return;
     auto *PC = GetWorld()->GetFirstPlayerController();
