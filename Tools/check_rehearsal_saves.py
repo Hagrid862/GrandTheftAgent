@@ -58,6 +58,7 @@ def main() -> int:
             str(editor),
             str(PROJECT),
             "-NullRHI",
+            "-nowrite",  # Keep the editor from creating config files in the source checkout.
             "-unattended",
             "-nop4",
             "-nosplash",
