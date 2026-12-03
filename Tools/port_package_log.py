@@ -2,9 +2,9 @@
 import re
 
 _MISSING = re.compile(
-    r"(?:ERROR: The map|Log(?:Load|Linker|Streaming|UObjectGlobals): (?:Warning|Error):"
+    r"(?:ERROR: The map|Log(?:Load|Linker|LevelStreaming|Streaming|UObjectGlobals): (?:Warning|Error):"
     r".*(?:SkipPackage:|Failed to (?:enter|find|load)|Couldn.t find file))"
-    r".*?(?P<asset>/Game/Port/[A-Za-z0-9_./-]+)"
+    r".*?(?P<asset>/Game/Port/[A-Za-z0-9_/-]+(?:\.[A-Za-z0-9_/-]+)*)"
     r"|LogStringTable: (?:Warning|Error):.*?(?P<table>Port\.(?:Dialog|UI|Signs|Rehearsal))",
     re.IGNORECASE,
 )

@@ -16,6 +16,13 @@ from port_package_log import MissingContent, check_content
 
 
 class BuildLifecycle(unittest.TestCase):
+    def test_unreal_streamed_package_error_accepts_the_expected_map(self):
+        dependency = "/Game/Port/L_GroblaObjectives_Missing"
+        message = f"LogLevelStreaming: Error: Couldn't find file for package {dependency}."
+        check_content(Path("test.log"), message, dependency)
+        with self.assertRaises(MissingContent):
+            check_content(Path("test.log"), message)
+
     def test_expected_missing_package_cannot_hide_a_second_missing_asset(self):
         dependency = "/Game/Port/L_GroblaObjectives_Missing"
         other = "/Game/Port/L_Rehearsal"

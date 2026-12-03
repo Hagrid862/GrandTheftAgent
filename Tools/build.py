@@ -95,12 +95,17 @@ def check_package(executable, folder, env, drive_test):
           "Bringing World /Game/Port/L_Quayside.L_Quayside up for play")
     if not drive_test:
         return
-    missing = "/Game/Port/L_GroblaObjectives_Missing"
-    stage("missing-district", common + [f"-ExecCmds=open {missing},quit"], folder, env, 60,
-          "Bringing World /Game/Port/L_Quayside.L_Quayside up for play", expected_missing=missing)
     info = plistlib.loads((executable.parents[1] / "Info.plist").read_bytes())
     # The sandboxed .app can write screenshots in its own container.
     cache = Path.home() / "Library/Containers" / info["CFBundleIdentifier"] / "Data/Library/Caches"
+    cache.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory(prefix="PortMissing-", dir=cache) as temp:
+        missing = "/Game/Port/L_GroblaObjectives_Missing"
+        capture = Path(temp)
+        settings = [f'-UserDir="{capture}/profile"', f'-GameUserSettingsINI="{capture}/GameUserSettings.ini"']
+        stage("missing-district", common + settings + ["-language=en", "-PortDriveTest", "-PortMissingObjectiveTest",
+              "-UseFixedTimeStep", "-FPS=60"], folder, env, 240,
+              "PORT_MISSING_DEPENDENCY PASS observed=engine-failure", expected_missing=missing)
     expected = ["01-korda", "02-drive", "03-ledger", "04-garage", "05-broadcast", "06-address", "07-receipt", "08-bridges"]
     for language in ("en", "pl"):
         output = folder if language == "en" else folder / "pl"
