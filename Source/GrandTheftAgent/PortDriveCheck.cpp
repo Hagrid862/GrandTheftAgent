@@ -1,9 +1,11 @@
 #include "PortDriveCheck.h"
 #include "PortGame.h"
+#include "PortMissionInstance.h"
 #include "PortPerson.h"
 #include "PortText.h"
 #include "PortVan.h"
 #include "Components/TextRenderComponent.h"
+#include "EngineUtils.h"
 #include "Engine/Engine.h"
 #include "Engine/GameViewportClient.h"
 #include "GameFramework/PlayerController.h"
@@ -351,7 +353,7 @@ void APortDriveCheck::Tick(float D)
         }
         Press(PC, EKeys::E);
         if (G->Appeal == EAppeal::Address)
-            Next(PC, EStep::ToDoor);
+            Next(PC, EStep::StreamOut);
         break;
     case EStep::ToDoor:
     case EStep::ToFile: {
@@ -394,18 +396,90 @@ void APortDriveCheck::Tick(float D)
         Press(PC, EKeys::E);
         if (G->Appeal == EAppeal::Filed && Frames > 135)
         {
-            if (G->Talking() || !G->ReceiptDisplay || G->ReceiptDisplay->IsHidden() ||
+            if (G->Talking() || !G->ReceiptDisplay.IsValid() || G->ReceiptDisplay->IsHidden() ||
                 G->Shutter->GetActorEnableCollision() != bool(Run))
             {
                 Fail(TEXT("receipt or prologue consequence"));
                 return;
             }
+            if (G->GetLoadedMissionInstanceCount() != 2 ||
+                G->GetMissionInstanceCompletionCount(TEXT("Grobla.Window")) != 1 ||
+                G->GetMissionInstanceCompletionCount(TEXT("Grobla.Door")) != 1)
+            {
+                Fail(TEXT("mission instances did not complete exactly once"));
+                return;
+            }
+            for (TActorIterator<APortMissionInstance> It(GetWorld()); It; ++It)
+            {
+                const FName Id = It->GetInstanceId();
+                if (!It->IsActivated() ||
+                    (Id != TEXT("Grobla.Window") && Id != TEXT("Grobla.Door")))
+                {
+                    Fail(TEXT("mission instance ID or activated state"));
+                    return;
+                }
+            }
             UE_LOG(LogTemp, Display, TEXT("GROBLA receipt G-014, ledger branch %d preserved"), Run);
             if (Run == 0)
                 Photo(TEXT("07-receipt"));
-            Next(PC, EStep::NewRun);
+            Next(PC, EStep::StreamOut);
         }
         break;
+    case EStep::StreamOut: {
+        static const TArray<FVector> Route{{11900, 9700, 0}, {11900, 6500, 0}, {11900, 3000, 0}};
+        if (Walk(PC, G, Route[Point], 100) && ++Point == Route.Num())
+            Next(PC, EStep::AwaitStreamOut);
+        break;
+    }
+    case EStep::AwaitStreamOut:
+        if (!G->IsDistrictLoaded() && !G->IsDistrictVisible() && G->GetLoadedMissionInstanceCount() == 0)
+        {
+            UE_LOG(LogTemp, Display, TEXT("GROBLA objectives unloaded; session state retained window=%d door=%d"),
+                   G->GetMissionInstanceCompletionCount(TEXT("Grobla.Window")),
+                   G->GetMissionInstanceCompletionCount(TEXT("Grobla.Door")));
+            Next(PC, EStep::StreamBack);
+        }
+        break;
+    case EStep::StreamBack: {
+        static const TArray<FVector> Route{
+            {11900, 6500, 0}, {11900, 9500, 0}, {11900, 13400, 0}, {4100, 13400, 0}, APortGame::Door};
+        if (Walk(PC, G, Route[Point], 100) && ++Point == Route.Num())
+            Next(PC, EStep::AwaitStreamBack);
+        break;
+    }
+    case EStep::AwaitStreamBack: {
+        if (!G->IsDistrictLoaded() || !G->IsDistrictVisible() || G->GetLoadedMissionInstanceCount() != 2)
+            break;
+
+        const bool bFiled = G->Appeal == EAppeal::Filed;
+        if ((!bFiled && G->Appeal != EAppeal::Address) || !G->ReceiptDisplay.IsValid() ||
+            G->ReceiptDisplay->IsHidden() == bFiled)
+        {
+            Fail(TEXT("reloaded district receipt or active objective"));
+            return;
+        }
+        TSet<FName> Sites;
+        for (TActorIterator<APortMissionInstance> It(GetWorld()); It; ++It)
+        {
+            const FName Id = It->GetInstanceId();
+            const bool bExpected = Id == TEXT("Grobla.Window") || bFiled;
+            if (It->IsActivated() != bExpected || It->IsHidden() != bExpected ||
+                G->GetMissionInstanceCompletionCount(Id) != int32(bExpected))
+            {
+                Fail(TEXT("reloaded mission instances differ from their individual scene results"));
+                return;
+            }
+            Sites.Add(Id);
+        }
+        if (!Sites.Contains(TEXT("Grobla.Window")) || !Sites.Contains(TEXT("Grobla.Door")))
+        {
+            Fail(TEXT("missing authored instance"));
+            return;
+        }
+        UE_LOG(LogTemp, Display, TEXT("GROBLA objective stream reload PASS branch=%d filed=%d"), Run, bFiled);
+        Next(PC, bFiled ? EStep::NewRun : EStep::AtDoor);
+        break;
+    }
     case EStep::NewRun:
         if (Frames > 20)
             Press(PC, EKeys::R);

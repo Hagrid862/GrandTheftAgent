@@ -37,7 +37,11 @@ class APortDriveCheck : public AActor
         ToFile,
         AtFile,
         NewRun,
-        BridgeTour
+        BridgeTour,
+        StreamOut,
+        AwaitStreamOut,
+        StreamBack,
+        AwaitStreamBack
     };
     EStep Step = EStep::Offer;
     int32 Run = 0, Point = 0, Frames = 0;

@@ -6,7 +6,9 @@
 #include "PortGame.generated.h"
 class APortPerson;
 class APortVan;
+class APortMissionInstance;
 class ACameraActor;
+class ULevelStreaming;
 enum class EChapter
 {
     Offer,
@@ -55,6 +57,12 @@ class APortGame : public AGameModeBase
     void Cancel();
     void Voice();
     void ToggleLanguage();
+    bool HasCompletedMissionInstance(FName InstanceId) const;
+    bool CompleteMissionInstance(FName InstanceId);
+    int32 GetMissionInstanceCompletionCount(FName InstanceId) const;
+    int32 GetLoadedMissionInstanceCount() const;
+    bool IsDistrictLoaded() const;
+    bool IsDistrictVisible() const;
     bool Talking() const
     {
         return Scene != EScene::None;
@@ -80,7 +88,7 @@ class APortGame : public AGameModeBase
     UPROPERTY() TObjectPtr<APortVan> Van;
     UPROPERTY() TObjectPtr<AActor> Shutter;
     UPROPERTY() TObjectPtr<AActor> OnAirLamp;
-    UPROPERTY() TObjectPtr<AActor> ReceiptDisplay;
+    TWeakObjectPtr<AActor> ReceiptDisplay;
     static const FVector Garage, Window, Door;
     EAppeal Appeal = EAppeal::Window;
     bool InGroblaMission() const
@@ -93,6 +101,7 @@ class APortGame : public AGameModeBase
     }
 
   private:
+    void UpdateDistrictStreaming();
     void BeginScene(EScene Which);
     void FinishScene();
     void PresentLine();
@@ -100,6 +109,10 @@ class APortGame : public AGameModeBase
     bool Near(const FVector &Where, float Radius) const;
     UPROPERTY() TObjectPtr<ACameraActor> Shot;
     FVector ShutterClosed;
+    UPROPERTY() TObjectPtr<ULevelStreaming> DistrictStreaming;
+    UFUNCTION() void RestoreDistrictPresentation();
+    TMap<FName, int32> MissionInstanceCompletionCounts;
+    bool bDistrictRequestedVisible = true;
 };
 UCLASS()
 class APortControls : public APlayerController

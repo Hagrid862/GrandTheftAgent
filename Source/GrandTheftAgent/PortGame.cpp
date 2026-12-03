@@ -4,10 +4,12 @@
 #include "PortSpeech.h"
 #include "PortText.h"
 #include "PortDriveCheck.h"
+#include "PortMissionInstance.h"
 #include "Camera/CameraActor.h"
 #include "Camera/CameraComponent.h"
 #include "Components/CapsuleComponent.h"
 #include "Components/InputComponent.h"
+#include "Engine/LevelStreaming.h"
 #include "EngineUtils.h"
 #include "Kismet/GameplayStatics.h"
 #include "Kismet/KismetSystemLibrary.h"
@@ -122,44 +124,56 @@ APortGame::APortGame()
 void APortGame::Tick(float Delta)
 {
     Super::Tick(Delta);
-    if (Iga)
-        return;
-    APlayerController *PC = GetWorld()->GetFirstPlayerController();
-    Iga = PC ? Cast<APortPerson>(PC->GetPawn()) : nullptr;
     if (!Iga)
-        return;
-    auto Person = [&](FVector Pos, EPortRole Role) {
-        auto *P = GetWorld()->SpawnActor<APortPerson>(Pos, FRotator::ZeroRotator);
-        check(P);
-        P->Dress(Role);
-        return P;
-    };
-    Iga->Dress(EPortRole::Iga);
-    Korda = Person(BossStart, EPortRole::Korda);
-    Ala = Person(Accountant, EPortRole::Ala);
-    Rysa = Person(Reporter, EPortRole::Radio);
-    Van = GetWorld()->SpawnActor<APortVan>(CarStart, FRotator::ZeroRotator);
-    Shot = GetWorld()->SpawnActor<ACameraActor>();
-    Shot->GetCameraComponent()->FieldOfView = 53;
-    for (TActorIterator<AActor> It(GetWorld()); It; ++It)
     {
-        if (It->ActorHasTag(TEXT("PortShutter")))
+        APlayerController *PC = GetWorld()->GetFirstPlayerController();
+        Iga = PC ? Cast<APortPerson>(PC->GetPawn()) : nullptr;
+        if (!Iga)
+            return;
+        auto Person = [&](FVector Pos, EPortRole Role) {
+            auto *P = GetWorld()->SpawnActor<APortPerson>(Pos, FRotator::ZeroRotator);
+            check(P);
+            P->Dress(Role);
+            return P;
+        };
+        Iga->Dress(EPortRole::Iga);
+        Korda = Person(BossStart, EPortRole::Korda);
+        Ala = Person(Accountant, EPortRole::Ala);
+        Rysa = Person(Reporter, EPortRole::Radio);
+        Van = GetWorld()->SpawnActor<APortVan>(CarStart, FRotator::ZeroRotator);
+        Shot = GetWorld()->SpawnActor<ACameraActor>();
+        Shot->GetCameraComponent()->FieldOfView = 53;
+        for (TActorIterator<AActor> It(GetWorld()); It; ++It)
         {
-            Shutter = *It;
-            ShutterClosed = It->GetActorLocation();
+            if (It->ActorHasTag(TEXT("PortShutter")))
+            {
+                Shutter = *It;
+                ShutterClosed = It->GetActorLocation();
+            }
+            if (It->ActorHasTag(TEXT("PortOnAir")))
+                OnAirLamp = *It;
         }
-        if (It->ActorHasTag(TEXT("GroblaReceipt")))
-            ReceiptDisplay = *It;
-        if (It->ActorHasTag(TEXT("PortOnAir")))
-            OnAirLamp = *It;
-    }
-    ResetMission();
-    UE_LOG(LogTemp, Display, TEXT("GLEBIA ready_s=%.3f"), FPlatformTime::Seconds() - GStartTime);
+        for (ULevelStreaming *Level : GetWorld()->GetStreamingLevels())
+        {
+            if (Level && Level->GetWorldAssetPackageName().EndsWith(TEXT("/L_GroblaObjectives")))
+            {
+                DistrictStreaming = Level;
+                Level->OnLevelShown.AddDynamic(this, &APortGame::RestoreDistrictPresentation);
+                bDistrictRequestedVisible = Level->GetShouldBeVisibleFlag();
+                break;
+            }
+        }
+        if (!DistrictStreaming)
+            UE_LOG(LogTemp, Error, TEXT("PORT missing streamed level /Game/Port/L_GroblaObjectives"));
+        ResetMission();
+        UE_LOG(LogTemp, Display, TEXT("GLEBIA ready_s=%.3f"), FPlatformTime::Seconds() - GStartTime);
 #if !UE_BUILD_SHIPPING
-    if (FParse::Param(FCommandLine::Get(), TEXT("PortDriveTest")) ||
-        FParse::Param(FCommandLine::Get(), TEXT("PortBridgeProfile")))
-        GetWorld()->SpawnActor<APortDriveCheck>();
+        if (FParse::Param(FCommandLine::Get(), TEXT("PortDriveTest")) ||
+            FParse::Param(FCommandLine::Get(), TEXT("PortBridgeProfile")))
+            GetWorld()->SpawnActor<APortDriveCheck>();
 #endif
+    }
+    UpdateDistrictStreaming();
 }
 void APortGame::EndPlay(const EEndPlayReason::Type Reason)
 {
@@ -175,6 +189,91 @@ bool APortGame::Near(const FVector &Where, float Radius) const
     const APawn *P = Driving() ? static_cast<APawn *>(Van.Get()) : static_cast<APawn *>(Iga.Get());
     return P && FVector::DistSquared2D(P->GetActorLocation(), Where) <= FMath::Square(Radius);
 }
+void APortGame::UpdateDistrictStreaming()
+{
+    if (!DistrictStreaming || !Iga)
+        return;
+
+    const APawn *Player = Driving() ? static_cast<APawn *>(Van.Get()) : static_cast<APawn *>(Iga.Get());
+    if (!Player)
+        return;
+
+    const FVector DistrictCenter(6150, 13200, 0);
+    constexpr double LoadRadius = 7200;
+    constexpr double UnloadRadius = 9600;
+    const bool bWithinLoadRadius =
+        FVector::DistSquared2D(Player->GetActorLocation(), DistrictCenter) <= FMath::Square(LoadRadius);
+    const bool bOutsideUnloadRadius =
+        FVector::DistSquared2D(Player->GetActorLocation(), DistrictCenter) >= FMath::Square(UnloadRadius);
+    const bool bShouldBeVisible =
+        bDistrictRequestedVisible ? !bOutsideUnloadRadius : bWithinLoadRadius;
+
+    if (bShouldBeVisible == bDistrictRequestedVisible)
+        return;
+
+    bDistrictRequestedVisible = bShouldBeVisible;
+    DistrictStreaming->SetShouldBeLoaded(bShouldBeVisible);
+    DistrictStreaming->SetShouldBeVisible(bShouldBeVisible);
+    UE_LOG(LogTemp, Display, TEXT("PORT district objectives visible=%d position=%s"), bShouldBeVisible,
+           *Player->GetActorLocation().ToCompactString());
+}
+
+bool APortGame::HasCompletedMissionInstance(FName InstanceId) const
+{
+    return MissionInstanceCompletionCounts.Contains(InstanceId);
+}
+
+bool APortGame::CompleteMissionInstance(FName InstanceId)
+{
+    if (InstanceId.IsNone() || HasCompletedMissionInstance(InstanceId))
+        return false;
+    MissionInstanceCompletionCounts.Add(InstanceId, 1);
+    RestoreDistrictPresentation();
+    return true;
+}
+
+void APortGame::RestoreDistrictPresentation()
+{
+    if (!DistrictStreaming || !DistrictStreaming->GetLoadedLevel())
+        return;
+    for (AActor* Actor : DistrictStreaming->GetLoadedLevel()->Actors)
+    {
+        if (!IsValid(Actor))
+            continue;
+        if (auto* Site = Cast<APortMissionInstance>(Actor))
+            Site->Refresh(HasCompletedMissionInstance(Site->GetInstanceId()));
+        if (Actor->ActorHasTag(TEXT("GroblaReceipt")))
+        {
+            ReceiptDisplay = Actor;
+            Actor->SetActorHiddenInGame(Appeal != EAppeal::Filed);
+        }
+    }
+}
+
+int32 APortGame::GetMissionInstanceCompletionCount(FName InstanceId) const
+{
+    const int32 *Count = MissionInstanceCompletionCounts.Find(InstanceId);
+    return Count ? *Count : 0;
+}
+
+int32 APortGame::GetLoadedMissionInstanceCount() const
+{
+    int32 Count = 0;
+    for (TActorIterator<APortMissionInstance> It(GetWorld()); It; ++It)
+        ++Count;
+    return Count;
+}
+
+bool APortGame::IsDistrictLoaded() const
+{
+    return DistrictStreaming && DistrictStreaming->IsLevelLoaded();
+}
+
+bool APortGame::IsDistrictVisible() const
+{
+    return DistrictStreaming && DistrictStreaming->IsLevelVisible();
+}
+
 APortPerson *APortGame::Contact() const
 {
     if (Chapter == EChapter::Ledger)
@@ -289,14 +388,16 @@ void APortGame::FinishScene()
     {
     case EScene::OfficeKeys:
     case EScene::OfficeRadio:
+        CompleteMissionInstance(TEXT("Grobla.Window"));
         Appeal = EAppeal::Address;
         break;
     case EScene::Plate:
+        CompleteMissionInstance(TEXT("Grobla.Door"));
         Appeal = EAppeal::Submit;
         break;
     case EScene::Submit:
         Appeal = EAppeal::Filed;
-        if (ReceiptDisplay)
+        if (ReceiptDisplay.IsValid())
             ReceiptDisplay->SetActorHiddenInGame(false);
         break;
     case EScene::Offer:
@@ -354,7 +455,7 @@ void APortGame::Interact()
         }
         return;
     }
-    if (InGroblaMission() && Appeal != EAppeal::Filed && Near(AppealTarget(), 275))
+    if (InGroblaMission() && Appeal != EAppeal::Filed && IsDistrictVisible() && Near(AppealTarget(), 275))
     {
         if (Appeal == EAppeal::Window)
             BeginScene(Chapter == EChapter::Home ? EScene::OfficeKeys : EScene::OfficeRadio);
@@ -449,6 +550,8 @@ void APortGame::ResetMission()
     Chapter = EChapter::Offer;
     Appeal = EAppeal::Window;
     Page = 0;
+    MissionInstanceCompletionCounts.Reset();
+    RestoreDistrictPresentation();
     Iga->SetActorHiddenInGame(false);
     Iga->SetActorEnableCollision(true);
     Iga->SetActorLocation(Start);
@@ -470,7 +573,7 @@ void APortGame::ResetMission()
     }
     if (OnAirLamp)
         OnAirLamp->SetActorHiddenInGame(true);
-    if (ReceiptDisplay)
+    if (ReceiptDisplay.IsValid())
         ReceiptDisplay->SetActorHiddenInGame(true);
     BeginScene(EScene::Offer);
 }
@@ -512,7 +615,7 @@ FString APortGame::Prompt() const
         return {};
     if (Driving())
         return DialogString(Van->Stopped() ? TEXT("Prompt.ExitVan") : TEXT("Prompt.Brake"));
-    if (InGroblaMission() && Appeal != EAppeal::Filed && Near(AppealTarget(), 275))
+    if (InGroblaMission() && Appeal != EAppeal::Filed && IsDistrictVisible() && Near(AppealTarget(), 275))
     {
         if (Appeal == EAppeal::Window)
             return DialogString(TEXT("Prompt.Intercom"));

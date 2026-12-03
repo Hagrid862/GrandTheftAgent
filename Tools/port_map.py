@@ -8,6 +8,7 @@ import unreal as ue
 ROOT = "/Game/Port"
 MAP = ROOT + "/L_Quayside"
 SIGN_FONT = ROOT + "/F_PortSigns"
+MISSION_MARKER_BLUEPRINT = ROOT + "/BP_GroblaMissionMarker"
 POLISH_GLYPHS = "ĄĆĘŁŃÓŚŹŻąćęłńóśźż"
 actors = ue.get_editor_subsystem(ue.EditorActorSubsystem)
 assets = ue.EditorAssetLibrary
@@ -21,6 +22,39 @@ palette = {
 }
 materials = {}
 shapes = {}
+
+def make_mission_marker_blueprint():
+    if assets.does_asset_exist(MISSION_MARKER_BLUEPRINT):
+        return assets.load_asset(MISSION_MARKER_BLUEPRINT)
+
+    parent = ue.load_class(None, "/Script/GrandTheftAgent.PortMissionInstance")
+    assert parent, "native mission marker class"
+    factory = ue.BlueprintFactory()
+    factory.set_editor_property("parent_class", parent)
+    blueprint = asset_tools.create_asset("BP_GroblaMissionMarker", ROOT, ue.Blueprint, factory)
+    assert blueprint and assets.save_loaded_asset(blueprint, only_if_is_dirty=False)
+    return blueprint
+
+def make_grobla_objectives(marker_blueprint):
+    world = ue.EditorLoadingAndSavingUtils.new_blank_map(False)
+    from grobla import build_objective_sites
+    build_objective_sites(mesh, word)
+    generated_class = marker_blueprint.generated_class()
+    assert generated_class, MISSION_MARKER_BLUEPRINT
+    objectives = (
+        ("Grobla.Window", "Grobla.Window", 11200, 10210),
+        ("Grobla.Door", "Grobla.Door", 4100, 14590),
+    )
+    instance_ids = set()
+    for label, objective_id, x, y in objectives:
+        marker = actors.spawn_actor_from_class(generated_class, point(x, y, 190), ue.Rotator())
+        assert marker, label
+        marker.set_actor_label(label)
+        marker.set_editor_property("instance_id", ue.Name(label))
+        marker.set_actor_scale3d(ue.Vector(.18, .18, .65))
+        instance_ids.add(str(marker.get_editor_property("instance_id")))
+    assert instance_ids == {"Grobla.Window", "Grobla.Door"}
+    assert ue.EditorLoadingAndSavingUtils.save_map(world, ROOT + "/L_GroblaObjectives")
 
 def make_sign_font():
     if assets.does_asset_exist(SIGN_FONT):
@@ -370,7 +404,13 @@ def verify():
     world = ue.EditorLoadingAndSavingUtils.load_map(filename)
     assert world, filename
     levels = {lvl.get_outermost().get_name() for lvl in ue.EditorLevelUtils.get_levels(world)}
-    assert levels == {MAP, ROOT + "/L_Grobla"}, levels
+    assert levels == {MAP, ROOT + "/L_Grobla", ROOT + "/L_GroblaObjectives"}, levels
+    mission_markers = [a for a in actors.get_all_level_actors()
+                       if a.get_class().get_path_name().endswith("BP_GroblaMissionMarker_C")]
+    assert len(mission_markers) == 2, [a.get_actor_label() for a in mission_markers]
+    mission_ids = {str(a.get_editor_property("instance_id")) for a in mission_markers}
+    assert mission_ids == {"Grobla.Window", "Grobla.Door"}, mission_ids
+    assert len({a.get_class().get_path_name() for a in mission_markers}) == 1
     labels = [a.get_actor_label() for a in actors.get_all_level_actors()]
     for label in ("Ferry gate lintel", "Warehouse 03", "Warsztat Lis shutter", "Radio Rysa outside broadcast van",
                   "MOST SOLNY", "MOST WAGI", "Basia door B14", "Grobla appeals office"):
@@ -429,12 +469,19 @@ else:
         materials[name] = luminous_material(name,rgb)
     for name in ("Cube", "Cylinder", "Sphere"):
         shapes[name] = assets.load_asset("/Engine/BasicShapes/" + name)
+    marker_blueprint = make_mission_marker_blueprint()
     from grobla import build as build_grobla
     build_grobla(mesh, word, lane)
     assert ue.EditorLoadingAndSavingUtils.save_map(world, ROOT + "/L_Grobla")
+    make_grobla_objectives(marker_blueprint)
     world = ue.EditorLoadingAndSavingUtils.new_blank_map(False)
     make_port()
     district = ue.EditorLevelUtils.add_level_to_world(world, ROOT + "/L_Grobla", ue.LevelStreamingAlwaysLoaded)
     assert district, "Grobla sublevel"
+    objectives = ue.EditorLevelUtils.add_level_to_world(world, ROOT + "/L_GroblaObjectives",
+                                                        ue.LevelStreamingDynamic)
+    assert objectives, "Grobla mission-objective sublevel"
+    objectives.set_editor_property("initially_loaded", True)
+    objectives.set_editor_property("initially_visible", True)
     assert ue.EditorLoadingAndSavingUtils.save_map(world, MAP)
     ue.log("PORT_MAP_CREATED")
