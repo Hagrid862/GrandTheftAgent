@@ -1,6 +1,8 @@
-# GrandTheftAgent
+# Stan wody
 
-„Martwa zmiana” to grywalny prolog kryminału na macOS. Grasz Igą Lis. Chcesz otworzyć warsztat po ojcu, ale klucze ma Korda. Pod zamkniętą bramą proponuje ci układ.
+Głębia, listopad 2123 roku. Grasz Igą Lis, portową mechanicz­ką. W „Martwej zmianie” wybierasz, komu oddasz księgę wypłat z podpisem zmarłego ojca. Po obu zakończeniach zaczynają się „Dwie tabliczki”. Przejedź na Groblę, odbierz domofon w wagowni i pomóż Basi odwołać się od decyzji miejskiego czytnika.
+
+[Scenariusz całej gry](docs/glebia-2123/scenariusz.md) · [Plan produkcji do M7](docs/glebia-2123/plan.md) · [Atlas miasta](docs/glebia-2123/atlas.html) · [Plan grywalnych ulic](docs/glebia-2123/plan-ulic.svg)
 
 ## Pierwsza scena
 
@@ -13,18 +15,19 @@ Podejdź do rozmówcy i naciśnij **E**. W rozmowie tym samym klawiszem przechod
 | F | Wsiądź lub wysiądź po zatrzymaniu |
 | Spacja | Hamulec |
 | E, Backspace | Rozmawiaj lub potwierdź, odejdź z księgą |
+| Tab (przytrzymaj poza rozmową) | Pełny plan ulic i pozycja Igi |
 | V | Wycisz lub włącz polski głos systemowy |
-| R, Esc | Zacznij rozdział od początku, wyjdź z gry |
+| R, Esc | Zacznij historię od warsztatu, wyjdź z gry |
 
 ## Build on Apple Silicon
 
 Install Unreal Engine 5.9.0 (Epic Games Launcher build 60738873), Xcode 27.2 (27B52) and the Metal Toolchain (27B47). Set UE_DIR if Unreal is outside /Users/Shared/Epic Games/UE_5.9. The build script selects /Applications/Xcode.app/Contents/Developer by default. It requires Python 3 and Git. The editor uses Epic's bundled PythonScriptPlugin.
 
-    python3 Tools/build.py --drive-test
+    python3 Tools/build.py --drive-test --profile
 
-Each run creates a directory under Artifacts. Its result.json names the revision and the packaged app. Open the app in Finder to play. The drive log follows both endings in the standalone app. The run saves five screenshots beside that log. The human playtest uses a separate [session brief](docs/prototype-session.md).
+Each run creates a directory under Artifacts. Its result.json names the revision and the packaged app. Open the app in Finder to play. The drive log follows both endings in the standalone app. It also resolves the housing appeal after each ending, drives both bridges and saves eight screenshots. The separate real-time profile checks both district packages for independent edits and measures two traversals of the same route. The human playtest uses a separate [session brief](docs/prototype-session.md).
 
-For just the packaged startup check, omit --drive-test. Use --cold for a separate, initially empty Unreal derived data cache. To edit the generated level, prepare the project before opening GrandTheftAgent.uproject.
+For just the packaged startup check, omit --drive-test and --profile. Use --cold for a separate, initially empty Unreal derived data cache. To edit the generated level, prepare the project before opening GrandTheftAgent.uproject.
 
     python3 Tools/build.py --prepare
 
