@@ -53,6 +53,7 @@ class ARehearsalGame : public AGameModeBase
     void SetProgress(FRehearsalProgress State);
     void Arrange(bool bResuming);
     void FollowEwa();
+    bool BusWouldHitEwaAt(const FVector &BusLocation) const;
     int32 Page = 0;
     bool bProtectSave = false;
     UPROPERTY() TObjectPtr<AActor> Curtain;

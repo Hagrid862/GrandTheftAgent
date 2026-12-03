@@ -22,4 +22,8 @@ class ARehearsalCheck : public AActor
     bool bConfigurationValid = true;
     bool bRecoveryVerified = false;
     bool bShelterVariantVerified = false;
+    bool bBusYieldTest = false;
+    bool bBusYieldStarted = false, bBusYieldSawMotion = false, bBusYieldCleared = false, bBusYieldResumed = false;
+    float BusYieldStillSeconds = 0;
+    FVector BusYieldLastLocation, BusYieldClearLocation;
 };
