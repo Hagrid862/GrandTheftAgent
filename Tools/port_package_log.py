@@ -16,6 +16,12 @@ class MissingContent(RuntimeError):
         super().__init__(f"Missing packaged content {asset}. See {path}")
 
 
-def check_content(path, output):
-    if match := _MISSING.search(output):
-        raise MissingContent(path, match["asset"] or match["table"])
+def check_content(path, output, expected_missing=None):
+    observed = False
+    for match in _MISSING.finditer(output):
+        asset = match["asset"] or match["table"]
+        if asset != expected_missing:
+            raise MissingContent(path, asset)
+        observed = True
+    if expected_missing and not observed:
+        raise RuntimeError(f"No engine error for missing asset {expected_missing}. See {path}")

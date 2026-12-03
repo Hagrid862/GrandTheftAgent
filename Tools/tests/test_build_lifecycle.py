@@ -12,9 +12,20 @@ import unittest
 TOOLS = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(TOOLS))
 import build
+from port_package_log import MissingContent, check_content
 
 
 class BuildLifecycle(unittest.TestCase):
+    def test_expected_missing_package_cannot_hide_a_second_missing_asset(self):
+        dependency = "/Game/Port/L_GroblaObjectives_Missing"
+        other = "/Game/Port/L_Rehearsal"
+        log = Path("test.log")
+        for content in ((dependency, other), (other, dependency)):
+            output = "\n".join(f"LogStreaming: Error: Failed to load {asset}" for asset in content)
+            with self.assertRaises(MissingContent) as caught:
+                check_content(log, output, dependency)
+            self.assertEqual(caught.exception.asset, other)
+
     def test_interruption_then_failed_retry(self):
         with tempfile.TemporaryDirectory() as tmp:
             workspace = Path(tmp)

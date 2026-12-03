@@ -7,7 +7,7 @@ import hashlib
 import json
 import os
 import plistlib
-from port_package_log import MissingContent, check_content
+from port_package_log import check_content
 import shutil
 from pathlib import Path
 import signal
@@ -70,15 +70,9 @@ def stage(name, command, folder, env, timeout, marker=None, expected_missing=Non
         packaged_game = Path(command[0]).name == "GrandTheftAgent"
         output = log.read_text(errors="replace") if marker or packaged_game else ""
         if packaged_game:
-            try:
-                check_content(log, output)
-            except MissingContent as error:
-                if error.asset != expected_missing:
-                    raise
-                report["rejected_asset"] = error.asset
-            else:
-                if expected_missing:
-                    raise RuntimeError(f"{name} accepted missing asset {expected_missing}. See {log}")
+            check_content(log, output, expected_missing)
+            if expected_missing:
+                report["rejected_asset"] = expected_missing
         if code or (marker and marker not in output):
             raise RuntimeError(f"{name} failed ({code}). See {log}")
         report["status"] = "passed"
