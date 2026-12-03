@@ -5,6 +5,7 @@
 #include "PortDriveCheck.generated.h"
 class APlayerController;
 class APortGame;
+class UBoxComponent;
 UCLASS(NotBlueprintable, Transient)
 class APortDriveCheck : public AActor
 {
@@ -41,8 +42,28 @@ class APortDriveCheck : public AActor
         StreamOut,
         AwaitStreamOut,
         StreamBack,
-        AwaitStreamBack
+        AwaitStreamBack,
+        CheckExits
     };
+    enum class EExitStep
+    {
+        TryDefaultExit,
+        CheckDefaultExit,
+        BlockDoor,
+        CheckFallback,
+        BlockAll,
+        CheckBlocked,
+        Drive,
+        Stop,
+        Retry,
+        CheckRecovery,
+        Finish
+    };
+    EExitStep ExitStep = EExitStep::TryDefaultExit;
+    UPROPERTY() TArray<TObjectPtr<UBoxComponent>> ExitBlockers;
+    UPROPERTY() TObjectPtr<UBoxComponent> RearExitBlocker;
+    FVector VanBeforeThrottle;
+    void CheckVanExits(APlayerController *PC, APortGame *Game);
     EStep Step = EStep::Offer;
     int32 Run = 0, Point = 0, Frames = 0;
     float Age = 0;

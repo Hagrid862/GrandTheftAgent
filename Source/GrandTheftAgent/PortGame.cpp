@@ -473,6 +473,28 @@ void APortGame::Interact()
         return;
     BeginScene(Chapter == EChapter::Ledger ? EScene::Ledger : Target == Korda ? EScene::Korda : EScene::Radio);
 }
+TOptional<FVector> APortGame::FindVanExit() const
+{
+    const FVector V = Van->GetActorLocation(), Right = Van->GetActorRightVector(), Forward = Van->GetActorForwardVector();
+    FVector DoorSide = -Right;
+    const APortPerson *Destination = Contact();
+    if (Destination && FVector::DistSquared2D(V, Destination->GetActorLocation()) < FMath::Square(850.))
+        DoorSide = FVector::DotProduct(Right, Destination->GetActorLocation() - V) > 0 ? Right : -Right;
+
+    const auto *Body = CastChecked<UCapsuleComponent>(Iga->GetRootComponent());
+    const FCollisionShape Shape = Body->GetCollisionShape();
+    FCollisionQueryParams Query;
+    Query.AddIgnoredActor(Iga);
+    Query.AddIgnoredActor(Van);
+    const FVector Center(V.X, V.Y, Start.Z);
+    for (const FVector &Offset : {DoorSide * 185, -DoorSide * 185, -Forward * 265, Forward * 265})
+    {
+        const FVector Out(Center.X + Offset.X, Center.Y + Offset.Y, Center.Z);
+        if (!GetWorld()->SweepTestByChannel(Center, Out, FQuat::Identity, Body->GetCollisionObjectType(), Shape, Query))
+            return Out;
+    }
+    return {};
+}
 void APortGame::Vehicle()
 {
     if (!Iga || Talking())
@@ -482,28 +504,15 @@ void APortGame::Vehicle()
     {
         if (!Van->Stopped())
             return;
-        const FVector V = Van->GetActorLocation(), Right = Van->GetActorRightVector(),
-                      Forward = Van->GetActorForwardVector();
-        FVector DoorSide = -Right;
-        const APortPerson *Destination = Contact();
-        if (Destination && FVector::DistSquared2D(V, Destination->GetActorLocation()) < FMath::Square(850.))
-            DoorSide = FVector::DotProduct(Right, Destination->GetActorLocation() - V) > 0 ? Right : -Right;
-        for (const FVector &Offset : {DoorSide * 185, -DoorSide * 185, -Forward * 265, Forward * 265})
-        {
-            const FVector Out(V.X + Offset.X, V.Y + Offset.Y, Start.Z);
-            FCollisionQueryParams Q;
-            Q.AddIgnoredActor(Iga);
-            if (GetWorld()->OverlapBlockingTestByChannel(Out, FQuat::Identity, ECC_Pawn,
-                                                         FCollisionShape::MakeCapsule(28, 85), Q))
-                continue;
-            Van->Park();
-            Iga->SetActorLocation(Out);
-            Iga->SetActorHiddenInGame(false);
-            Iga->SetActorEnableCollision(true);
-            PC->Possess(Iga);
-            Iga->ResetView();
+        const TOptional<FVector> Out = FindVanExit();
+        if (!Out.IsSet())
             return;
-        }
+        Van->Park();
+        Iga->SetActorLocation(Out.GetValue());
+        Iga->SetActorHiddenInGame(false);
+        Iga->SetActorEnableCollision(true);
+        PC->Possess(Iga);
+        Iga->ResetView();
     }
     else if (Near(Van->GetActorLocation(), 310))
     {
@@ -614,7 +623,11 @@ FString APortGame::Prompt() const
     if (!Iga)
         return {};
     if (Driving())
-        return DialogString(Van->Stopped() ? TEXT("Prompt.ExitVan") : TEXT("Prompt.Brake"));
+    {
+        if (!Van->Stopped())
+            return DialogString(TEXT("Prompt.Brake"));
+        return DialogString(FindVanExit().IsSet() ? TEXT("Prompt.ExitVan") : TEXT("Prompt.ExitBlocked"));
+    }
     if (InGroblaMission() && Appeal != EAppeal::Filed && IsDistrictVisible() && Near(AppealTarget(), 275))
     {
         if (Appeal == EAppeal::Window)

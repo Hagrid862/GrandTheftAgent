@@ -107,6 +107,7 @@ class APortGame : public AGameModeBase
     void PresentLine();
     void ReturnCamera();
     bool Near(const FVector &Where, float Radius) const;
+    TOptional<FVector> FindVanExit() const;
     UPROPERTY() TObjectPtr<ACameraActor> Shot;
     FVector ShutterClosed;
     UPROPERTY() TObjectPtr<ULevelStreaming> DistrictStreaming;

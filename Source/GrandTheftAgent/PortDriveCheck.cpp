@@ -45,7 +45,8 @@ void APortDriveCheck::Next(APlayerController *PC, EStep NewStep)
 }
 void APortDriveCheck::Fail(const TCHAR *What)
 {
-    const auto P = GetWorld()->GetFirstPlayerController()->GetPawn()->GetActorLocation();
+    const APawn *Pawn = GetWorld()->GetFirstPlayerController()->GetPawn();
+    const FVector P = Pawn ? Pawn->GetActorLocation() : FVector::ZeroVector;
     UE_LOG(LogTemp, Error, TEXT("PORT_STORY_TEST FAIL %s step=%d run=%d point=%d pos=%.0f,%.0f"), What, int(Step), Run,
            Point, P.X, P.Y);
     SetActorTickEnabled(false);
@@ -192,11 +193,17 @@ void APortDriveCheck::Tick(float D)
     case EStep::BoardAgain:
         if (G->Driving())
         {
-            Next(PC, Run == 2 ? EStep::BridgeTour : Step == EStep::Board ? EStep::ToAla : EStep::ToContact);
+            if (Run == 0 && Step == EStep::Board)
+                Next(PC, EStep::CheckExits);
+            else
+                Next(PC, Run == 2 ? EStep::BridgeTour : Step == EStep::Board ? EStep::ToAla : EStep::ToContact);
             break;
         }
         if (Walk(PC, G, G->Van->GetActorLocation(), 265))
             Press(PC, EKeys::F);
+        break;
+    case EStep::CheckExits:
+        CheckVanExits(PC, G);
         break;
     case EStep::ToAla:
         if (!G->Driving())

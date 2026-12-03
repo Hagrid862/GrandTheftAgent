@@ -102,8 +102,11 @@ def check_package(executable, folder, env, drive_test):
             try:
                 stage("previous-language", common + settings + ["-ExecCmds=quit"], output, env, 180,
                       f"PORT language={previous}")
-                stage("drive", common + settings + [f"-language={language}", "-PortDriveTest", "-UseFixedTimeStep", "-FPS=60",
-                      f'-PortScreens="{capture}"'], output, env, 420, "PORT_STORY_TEST PASS")
+                drive_log = stage("drive", common + settings + [f"-language={language}", "-PortDriveTest",
+                                  "-UseFixedTimeStep", "-FPS=60", f'-PortScreens="{capture}"'],
+                                  output, env, 420, "PORT_STORY_TEST PASS")
+                if "PORT_VAN_EXIT PASS" not in drive_log.read_text(errors="replace"):
+                    raise RuntimeError(f"Missing packaged van exit check: {drive_log}")
                 stage("saved-language", common + settings + ["-ExecCmds=quit"], output, env, 180,
                       f"PORT language={language}")
             finally:
