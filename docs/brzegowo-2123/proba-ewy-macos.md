@@ -2,38 +2,28 @@
 
 Ta próba odpowiada na dwa pytania z [#24](https://github.com/Hagrid862/GrandTheftAgent/issues/24). Czy osoba, która pierwszy raz widzi oba brzegi, znajdzie dzieci poza wskazanym przystankiem? Czy po odejściu od celu wróci do ćwiczenia i rozpozna skutek własnej decyzji?
 
-## Przygotowanie hosta. Usuń tę sekcję przed przekazaniem instrukcji uczestnikowi
+## Przygotowanie hosta
 
-Te polecenia uruchamiają zwykły pakiet Shipping bez trybu QA. Przed sesją sprawdź, czy repozytorium zawiera `Builds/Waterline.app`. W Terminalu przejdź do katalogu repozytorium i utwórz nowy profil dla każdej osoby. Użyj numeru sesji zamiast nazwiska. Przykład poniżej zakłada pierwszą sesję 4 grudnia 2026 roku.
+W Terminalu, z katalogu repozytorium, utwórz świeży profil w kontenerze gry. Zapisz wypisaną ścieżkę przy numerze sesji. Zwykły zapis Ewy trafi do tego profilu, a prywatne ustawienia pozostaną bez zmian.
 
 ```zsh
-set -e
 APP="$PWD/Builds/Waterline.app"
-PROFILE="$HOME/Library/Containers/com.YourCompany.GrandTheftAgent/Data/Library/Caches/EwaPlaytest-20261204-P01"
-mkdir "$PROFILE"
-cat > "$PROFILE/GameUserSettings.ini" <<'INI'
-[/Script/Engine.GameUserSettings]
-ResolutionSizeX=1280
-ResolutionSizeY=800
-INI
-open -n "$APP" --args -windowed -ResX=1280 -ResY=800 \
-  "-UserDir=$PROFILE" \
-  "-GameUserSettingsINI=$PROFILE/GameUserSettings.ini" \
-  -language=en
+CACHE="$HOME/Library/Containers/com.YourCompany.GrandTheftAgent/Data/Library/Caches"
+PROFILE="$(mktemp -d "$CACHE/EwaPlaytest-XXXXXXXX")"
+printf '%s\n' '[/Script/Engine.GameUserSettings]' 'Version=5' 'ResolutionSizeX=1280' 'ResolutionSizeY=800' > "$PROFILE/GameUserSettings.ini"
+printf 'Profil sesji: %s\n' "$PROFILE"
+open -n "$APP" --args -windowed -ResX=1280 -ResY=800 "-UserDir=$PROFILE" "-GameUserSettingsINI=$PROFILE/GameUserSettings.ini" -language=en
 ```
 
-`-UserDir` kieruje zapis gry do `"$PROFILE/Saved"`. Zapis Ewy trafia więc do `"$PROFILE/Saved/SaveGames/Ewa.sav"`, a ustawienia obrazu do osobnego pliku profilu. Katalog profilu leży w kontenerze aplikacji `com.YourCompany.GrandTheftAgent`, który macOS już utworzył dla tej gry. Nie zmieniaj domyślnego konta macOS ani ustawień globalnych. Nie otwieraj dwóch procesów gry na tym samym profilu naraz.
-
-Zachowaj w tym samym oknie Terminala wartości `APP` i `PROFILE`. Po zakończeniu sesji zamknij grę. Żeby ponownie otworzyć zapis tej osoby i sprawdzić pokwitowanie, uruchom ponownie poniższe polecenie z tym samym `PROFILE`:
+Przy pierwszej rozmowie Waterline naciśnij `Q`. Gdy zacznie się otwarcie Ewy, przekaż sterowanie uczestnikowi, zanim wybierze odpowiedź. Po sesji zamknij grę. Do sprawdzenia znaku, przystanku i wyboru Mai uruchom ponownie ten sam proces:
 
 ```zsh
-open -n "$APP" --args -windowed -ResX=1280 -ResY=800 \
-  "-UserDir=$PROFILE" \
-  "-GameUserSettingsINI=$PROFILE/GameUserSettings.ini" \
-  -language=en
+open -n "$APP" --args -windowed -ResX=1280 -ResY=800 "-UserDir=$PROFILE" "-GameUserSettingsINI=$PROFILE/GameUserSettings.ini" -language=en
 ```
 
-Dla kolejnej osoby ustaw nową końcówkę, na przykład `P02`, i nie kopiuj poprzedniego katalogu profilu. Po przygotowaniu hosta usuń tę sekcję z kopii instrukcji, którą zobaczy uczestnik.
+Jeśli zamkniesz Terminal, ustaw `PROFILE` na zapisaną ścieżkę i `APP` na `"$PWD/Builds/Waterline.app"` przed tym poleceniem. Nie uruchamiaj równocześnie dwóch procesów na tym samym profilu.
+
+Przy przekazaniu sterowania powiedz tylko: "Play until you think Ewa's drill is over. You can do other things along the way."
 
 ## Przygotowanie
 
