@@ -21,9 +21,13 @@ ROOT = Path(__file__).resolve().parents[1]
 PROJECT = ROOT / "GrandTheftAgent.uproject"
 ENGINE = Path(os.environ.get("UE_DIR", "/Users/Shared/Epic Games/UE_5.9")) / "Engine"
 BATCH = ENGINE / "Build/BatchFiles"
+PACKAGED_QA_RUNTIME_FLAGS = ("-LLM",)
 
 def git(*args):
     return subprocess.check_output(["git", "-C", ROOT, *args], text=True).strip()
+
+def packaged_qa_command(executable, *arguments):
+    return [executable, *PACKAGED_QA_RUNTIME_FLAGS, *arguments]
 
 def stop(process):
     # A launcher can exit before a child that ignores TERM. Signal the whole
@@ -85,8 +89,8 @@ def stage(name, command, folder, env, timeout, marker=None, expected_missing=Non
 
 
 def check_package(executable, folder, env, drive_test):
-    common = [executable, "-RenderOffScreen", "-windowed", "-ResX=1280", "-ResY=800",
-              "-unattended", "-nosplash", "-nosound", "-stdout", "-FullStdOutLogOutput"]
+    common = packaged_qa_command(executable, "-RenderOffScreen", "-windowed", "-ResX=1280", "-ResY=800",
+                                 "-unattended", "-nosplash", "-nosound", "-stdout", "-FullStdOutLogOutput")
     stage("startup", common + ["-ExecCmds=quit"], folder, env, 180,
           "Bringing World /Game/Port/L_Quayside.L_Quayside up for play")
     if not drive_test:
@@ -135,9 +139,9 @@ def check_ewa(executable, folder, env):
     info = plistlib.loads((executable.parents[1] / "Info.plist").read_bytes())
     cache = Path.home() / "Library/Containers" / info["CFBundleIdentifier"] / "Data/Library/Caches"
     cache.mkdir(parents=True, exist_ok=True)
-    common = [executable, "-game", "-RenderOffScreen", "-windowed", "-ResX=1280", "-ResY=800",
-              "-unattended", "-nosplash", "-nosound", "-stdout",
-              "-FullStdOutLogOutput", "-UseFixedTimeStep", "-FPS=60"]
+    common = packaged_qa_command(executable, "-game", "-RenderOffScreen", "-windowed", "-ResX=1280", "-ResY=800",
+                                 "-unattended", "-nosplash", "-nosound", "-stdout",
+                                 "-FullStdOutLogOutput", "-UseFixedTimeStep", "-FPS=60")
     profiles = {}
     cases = [(language, choice, None) for language in ("en", "pl") for choice in ("quiet", "speak")]
     cases.extend((("en", "quiet", "-EwaMoveAnchors"), ("en", "speak", "-EwaReplaceBoard"),
@@ -232,6 +236,9 @@ def main():
     record = dict(revision=git("rev-parse","HEAD"), changes=git("status","--short"), engine=version,
                   platform="Mac", configuration="Development", status="running")
     record["arguments"] = sys.argv[1:]
+    record["packaged_qa_runtime_flags"] = list(PACKAGED_QA_RUNTIME_FLAGS)
+    record["packaged_qa_llm_tracking_requested"] = "enabled via -LLM"
+    record["packaged_qa_llm_tracking_observation"] = "see packaged stage logs"
     record["skipped"] = {}
     for name, enabled in (("Waterline gameplay", args.drive_test), ("Ewa gameplay", args.ewa_test),
                           ("save compatibility", args.ewa_test), ("bridge performance", args.profile),
@@ -284,14 +291,15 @@ def main():
             if args.ewa_test:
                 record["ewa_profiles"] = check_ewa(executable, folder, env)
             if args.profile:
-                stage("bridge-profile", [executable, "-PortBridgeProfile", "-windowed", "-ResX=1280", "-ResY=800",
-                      "-RenderOffScreen", "-NoVSync", "-ExecCmds=t.MaxFPS 0", "-unattended", "-nosound",
-                      "-stdout", "-FullStdOutLogOutput"], folder, env, 180, "GROBLA_PROFILE PASS")
+                stage("bridge-profile", packaged_qa_command(executable, "-PortBridgeProfile", "-windowed",
+                      "-ResX=1280", "-ResY=800", "-RenderOffScreen", "-NoVSync", "-ExecCmds=t.MaxFPS 0",
+                      "-unattended", "-nosound", "-stdout", "-FullStdOutLogOutput"),
+                      folder, env, 180, "GROBLA_PROFILE PASS")
             if args.district_profile:
                 for run in (1, 2):
-                    stage(f"district-profile-{run}", [executable, "-PortDistrictProfile", "-windowed",
-                          "-ResX=1280", "-ResY=800", "-RenderOffScreen", "-NoVSync", "-ExecCmds=t.MaxFPS 0",
-                          "-unattended", "-nosound", "-stdout", "-FullStdOutLogOutput"],
+                    stage(f"district-profile-{run}", packaged_qa_command(executable, "-PortDistrictProfile",
+                          "-windowed", "-ResX=1280", "-ResY=800", "-RenderOffScreen", "-NoVSync",
+                          "-ExecCmds=t.MaxFPS 0", "-unattended", "-nosound", "-stdout", "-FullStdOutLogOutput"),
                           folder, env, 600, "DISTRICT_PROFILE PASS")
         record["status"] = "passed"
     except KeyboardInterrupt:
