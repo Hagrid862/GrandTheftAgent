@@ -2,7 +2,7 @@
 
 Finishing the conversation with Maja, finding the children and installing the stop sign each save one checkpoint. A returning player resumes at a safe location for that step. Maja remembers whether she spoke on the microphone. After the last checkpoint, the bus waits at the new stop. The Waterline episode keeps Iga's appeal in memory for the current visit.
 
-The first shipped prototype format for Ewa consists of six bytes. The first three are `45 57 01` in hex, the letters EW followed by the version. Byte four holds the next step. Byte five holds Maja's choice. The last byte is the low eight bits of `0xB7 ^ step ^ (choice << 3)`.
+Ewa's v1 record consists of six bytes. The first three are `45 57 01` in hex, the letters EW followed by the version. Byte four holds the next step. Byte five holds Maja's choice. The last byte is the low eight bits of `0xB7 ^ step ^ (choice << 3)`.
 
 | Step code | Next action | Valid choice |
 | --- | --- | --- |

@@ -47,12 +47,16 @@ bool FRehearsalSaveDiskCompatibilityTest::RunTest(const FString &Parameters)
     }
 
     const FString InterruptedSwap = File + TEXT(".interrupted");
+    if (Disk.FileExists(*File) || Disk.FileExists(*InterruptedSwap))
+    {
+        AddError(TEXT("The QA slot already contains files; choose a fresh profile."));
+        return false;
+    }
     auto RemoveArtifacts = [&]()
     {
         Disk.DeleteFile(*File);
         Disk.DeleteFile(*InterruptedSwap);
     };
-    RemoveArtifacts();
 
     bool bOK = true;
     auto Check = [&](bool Condition, const TCHAR *Message)
@@ -74,9 +78,13 @@ bool FRehearsalSaveDiskCompatibilityTest::RunTest(const FString &Parameters)
         const FRehearsalProgress Original = Sentinel;
         const bool bLoaded = RehearsalSave::Load(Sentinel);
         Check(!bLoaded, Label);
+        TArray<uint8> After;
+        Check(FFileHelper::LoadFileToArray(After, *File) && After == Bytes, TEXT("A rejected load changed the disk record."));
         Check(SameState(Sentinel, Original), TEXT("Rejected save changed the caller's progress."));
     };
 
+    static_assert(uint8(ERehearsalStep::Flat) == 0 && uint8(ERehearsalStep::Return) == 2);
+    static_assert(uint8(EMajaChoice::None) == 0);
     // Frozen v1 byte codes: Bakery=1, Quiet=1 and Done=3, Speak=2.
     const TArray<uint8> ActiveBytes = MakeRecord(1, 1);
     const TArray<uint8> ExpectedActive{0x45, 0x57, 0x01, 0x01, 0x01, 0xBE};
