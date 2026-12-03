@@ -185,6 +185,34 @@ def check_ewa(executable, folder, env):
     return profiles
 
 
+def check_ewa_bus_yield(executable, folder, env):
+    info = plistlib.loads((executable.parents[1] / "Info.plist").read_bytes())
+    cache = Path.home() / "Library/Containers" / info["CFBundleIdentifier"] / "Data/Library/Caches"
+    cache.mkdir(parents=True, exist_ok=True)
+    common = packaged_qa_command(executable, "-game", "-RenderOffScreen", "-windowed", "-ResX=1280", "-ResY=800",
+                                 "-unattended", "-nosplash", "-nosound", "-stdout",
+                                 "-FullStdOutLogOutput", "-UseFixedTimeStep", "-FPS=60")
+    profiles = {}
+    for stop, variant in (("route", None), ("shelter", "-EwaRemoveBoard")):
+        output = folder / "ewa-bus-yield" / stop
+        output.mkdir(parents=True, exist_ok=True)
+        profile = uuid.uuid4().hex
+        profiles[stop] = profile
+        with tempfile.TemporaryDirectory(prefix="EwaBusQA-", dir=cache) as temp:
+            capture = Path(temp)
+            prefs = capture / "GameUserSettings.ini"
+            prefs.write_text("[/Script/Engine.GameUserSettings]\nVersion=5\n\n[Internationalization]\nLanguage=en\n")
+            settings = [f'-UserDir="{capture}/profile"', f'-GameUserSettingsINI="{prefs}"', "-language=en",
+                        "-EwaTest", f"-EwaTestProfile={profile}"]
+            command = common + ["-map=/Game/Port/L_Rehearsal"] + settings + ([variant] if variant else []) + [
+                "-EwaBusYieldTest"]
+            stage(f"ewa-bus-yield-{stop}", command, output, env, 420,
+                  f"EWA_TEST BUS_YIELD_PASS stop={stop} waited=1 resumed=1 parked_blocked=1")
+    if len(set(profiles.values())) != 2:
+        raise RuntimeError("Ewa bus-yield checks need separate isolated QA profiles")
+    return profiles
+
+
 def check_district_edits(recipe, folder, env):
     maps = {zone: ROOT / "Content/Port" / name for zone,name in
             (("port","L_Quayside.umap"),("grobla","L_Grobla.umap"))}
@@ -214,6 +242,7 @@ def main():
     parser.add_argument("--prepare", action="store_true", help="build editor and regenerate/reopen the level only")
     parser.add_argument("--drive-test", action="store_true", help="play the crime episode through both endings and restart")
     parser.add_argument("--ewa-test", action="store_true", help="exercise Ewa's packaged episode in English and Polish, both choices and saved resume")
+    parser.add_argument("--ewa-bus-yield-test", action="store_true", help="check the packaged route-six bus yielding and parked collision at both stops")
     parser.add_argument("--cold", action="store_true", help="use a new isolated Unreal derived data cache")
     parser.add_argument("--artifacts", type=Path, default=ROOT / "Artifacts")
     args = parser.parse_args()
@@ -241,6 +270,7 @@ def main():
     record["packaged_qa_llm_tracking_observation"] = "see packaged stage logs"
     record["skipped"] = {}
     for name, enabled in (("Waterline gameplay", args.drive_test), ("Ewa gameplay", args.ewa_test),
+                          ("Ewa bus yielding", args.ewa_bus_yield_test),
                           ("save compatibility", args.ewa_test), ("bridge performance", args.profile),
                           ("district performance", args.district_profile)):
         if args.prepare or not enabled:
@@ -290,6 +320,8 @@ def main():
             check_package(executable, folder, env, args.drive_test)
             if args.ewa_test:
                 record["ewa_profiles"] = check_ewa(executable, folder, env)
+            if args.ewa_bus_yield_test:
+                record["ewa_bus_yield_profiles"] = check_ewa_bus_yield(executable, folder, env)
             if args.profile:
                 stage("bridge-profile", packaged_qa_command(executable, "-PortBridgeProfile", "-windowed",
                       "-ResX=1280", "-ResY=800", "-RenderOffScreen", "-NoVSync", "-ExecCmds=t.MaxFPS 0",

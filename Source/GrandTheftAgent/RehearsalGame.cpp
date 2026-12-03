@@ -4,6 +4,8 @@
 #include "PortSpeech.h"
 #include "PortText.h"
 #include "Components/InputComponent.h"
+#include "Components/CapsuleComponent.h"
+#include "Components/PrimitiveComponent.h"
 #include "Engine/StaticMeshActor.h"
 #include "Engine/StaticMesh.h"
 #include "Components/StaticMeshComponent.h"
@@ -271,6 +273,19 @@ void ARehearsalGame::Tick(float D)
             UE_LOG(LogTemp, Error, TEXT("EWA_TEST BOARD_ID_REUSE unexpectedly matched the route-sign identity"));
         Curtain = Curtains[0];
         Bus = Buses[0];
+        auto *BusCollider = Cast<UPrimitiveComponent>(Bus->GetRootComponent());
+        if (!BusCollider)
+        {
+            UE_LOG(LogTemp, Error, TEXT("REHEARSAL route-six bus has no primitive root collision component"));
+            bProtectSave = bSaveWarning = true;
+            bSetupFailed = true;
+            SetActorTickEnabled(false);
+            return;
+        }
+        BusCollider->SetCollisionEnabled(ECollisionEnabled::QueryOnly);
+        BusCollider->SetCollisionObjectType(ECC_WorldDynamic);
+        BusCollider->SetCollisionResponseToAllChannels(ECR_Ignore);
+        BusCollider->SetCollisionResponseToChannel(ECC_Pawn, ECR_Block);
         Board = bRouteBoardPresent ? Boards[0] : nullptr;
         ClosedCurtain = Curtain->GetActorLocation();
         ParkedBus = Bus->GetActorLocation();
@@ -290,6 +305,14 @@ void ARehearsalGame::Tick(float D)
         Person({2545, -485, 93}, EPortRole::Ala, 1, 115);
         bReady = true;
         Arrange(true);
+        if (BusWouldHitEwaAt(Bus->GetActorLocation()))
+        {
+            UE_LOG(LogTemp, Error, TEXT("REHEARSAL parked route-six bus overlaps Ewa at spawn or checkpoint restore"));
+            bProtectSave = bSaveWarning = true;
+            bSetupFailed = true;
+            SetActorTickEnabled(false);
+            return;
+        }
 #if !UE_BUILD_SHIPPING
         if (FParse::Param(FCommandLine::Get(), TEXT("EwaTest")))
             GetWorld()->SpawnActor<ARehearsalCheck>();
@@ -303,7 +326,8 @@ void ARehearsalGame::Tick(float D)
         P.X = FMath::Min(BusStopX, P.X + 550 * D);
         if (bBoardMissing)
             P.Y = FMath::FInterpConstantTo(P.Y, BusShelterY, D, 550);
-        Bus->SetActorLocation(P);
+        if (!BusWouldHitEwaAt(P))
+            Bus->SetActorLocation(P);
     }
 }
 
@@ -325,6 +349,31 @@ bool ARehearsalGame::HasBusArrived() const
 {
     return Bus && FMath::IsNearlyEqual(Bus->GetActorLocation().X, BusStopX, 1.) &&
            (!bBoardMissing || FMath::IsNearlyEqual(Bus->GetActorLocation().Y, BusShelterY, 1.));
+}
+bool ARehearsalGame::BusWouldHitEwaAt(const FVector &BusLocation) const
+{
+    if (!Bus || !Ewa)
+        return false;
+    const auto *BusCollider = Cast<UPrimitiveComponent>(Bus->GetRootComponent());
+    const auto *PlayerCapsule = Cast<UCapsuleComponent>(Ewa->GetRootComponent());
+    if (!BusCollider || !PlayerCapsule)
+        return false;
+
+    const FVector BusDelta = BusLocation - Bus->GetActorLocation();
+    const FVector PlayerLocation = Ewa->GetActorLocation();
+    const FVector Start = PlayerLocation - BusDelta;
+    FCollisionQueryParams Query(SCENE_QUERY_STAT(RehearsalBusYield), false);
+    for (TActorIterator<AActor> It(GetWorld()); It; ++It)
+    {
+        if (*It != Bus)
+            Query.AddIgnoredActor(*It);
+    }
+    if (BusDelta.IsNearlyZero())
+        return GetWorld()->OverlapBlockingTestByChannel(PlayerLocation, Ewa->GetActorQuat(), ECC_Pawn,
+                                                         PlayerCapsule->GetCollisionShape(), Query);
+    FHitResult Hit;
+    return GetWorld()->SweepSingleByChannel(Hit, Start, PlayerLocation, Ewa->GetActorQuat(), ECC_Pawn,
+                                             PlayerCapsule->GetCollisionShape(), Query);
 }
 bool ARehearsalGame::Choosing() const
 {

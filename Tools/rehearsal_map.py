@@ -101,7 +101,7 @@ def build(ue, actors, world, mesh, word, point):
         attach(word("6", 2530, -378+dy, 118, 47, yaw, invariant=True), board)
     attach(mesh("Placard handle", 2530, -378, 57, 8, 5, 58, "steel"), board)
 
-    bus = movable(mesh("School bus", -3430, 160, 47, 580, 186, 152, "yellow"), "EwaBus")
+    bus = movable(mesh("School bus", -3430, 160, 47, 580, 186, 152, "yellow", True), "EwaBus")
     for side in (-1, 1):
         for dx in (-195, -100, -5, 90, 193):
             attach(mesh("Bus window", -3430+dx, 160+side*94, 122, 78, 4, 57, "glass"), bus)
@@ -134,6 +134,9 @@ def verify(ue, actors):
                         for number in numbers) and
                     sum(isinstance(part, ue.StaticMeshActor) for part in parts) == 1), (
                 "EwaBoard must identify the route 6 placard with its two numbers and handle")
+        if tag == "EwaBus":
+            assert matches[0].static_mesh_component.get_collision_profile_name() == "BlockAll", (
+                "EwaBus must have a collision shape for the RehearsalGame Pawn-only override")
     expected = {"Sign.Copy", "Sign.OldBank", "Sign.Flat", "Sign.Bakery", "Sign.BakeryCopy",
                 "Sign.Timetable", "Sign.TimetableRoute"}
     keys = set()
