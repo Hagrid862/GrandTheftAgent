@@ -1,8 +1,8 @@
 # Stan wody
 
-Głębia, listopad 2123 roku. Grasz Igą Lis, portową mechanicz­ką. W „Martwej zmianie” wybierasz, komu oddasz księgę wypłat z podpisem zmarłego ojca. Po obu zakończeniach zaczynają się „Dwie tabliczki”. Przejedź na Groblę, odbierz domofon w wagowni i pomóż Basi odwołać się od decyzji miejskiego czytnika.
+Głębia, listopad 2123 roku. Grasz Igą Lis, portową mechaniczką. W „Martwej zmianie” wybierasz, komu oddasz księgę wypłat z podpisem zmarłego ojca. Po obu zakończeniach zaczynają się „Dwie tabliczki”. Przejedź na Groblę, odbierz domofon w wagowni i pomóż Basi odwołać się od decyzji miejskiego czytnika.
 
-[Scenariusz całej gry](docs/glebia-2123/scenariusz.md) · [Plan produkcji do M7](docs/glebia-2123/plan.md) · [Atlas miasta](docs/glebia-2123/atlas.html) · [Plan grywalnych ulic](docs/glebia-2123/plan-ulic.svg)
+[Scenariusz całej gry](docs/glebia-2123/scenariusz.md) · [Plan produkcji do M7](docs/glebia-2123/plan.md) · [Atlas miasta](docs/glebia-2123/atlas.html) · [Plan grywalnych ulic](docs/glebia-2123/plan-ulic.svg) · [Próba wersji na Maca](docs/glebia-2123/proba-macos.md)
 
 ## Pierwsza scena
 

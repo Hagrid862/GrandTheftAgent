@@ -1,10 +1,10 @@
 # Plan produkcji Stanu wody
 
-[Scenariusz](scenariusz.md) · [Atlas](atlas.html) · [Kolejka na GitHubie](https://github.com/Hagrid862/GrandTheftAgent/issues)
+[Scenariusz](scenariusz.md) · [Atlas](atlas.html) · [Próba na macOS](proba-macos.md) · [Kolejka na GitHubie](https://github.com/Hagrid862/GrandTheftAgent/issues)
 
 ## Co powstaje
 
-Jednoosobowy kryminał TPP o mechaniczce, która ma trzy noce na ustalenie, kto zapłaci za odwadnianie jej dzielnicy. Rok 2123 widać w czytniku B-14, w biurze koncesji i w tym, jak mieszkańcy posługują się starym radiem, papierem i współdzielonymi pojazdami. Ruch pieszy, swobodna jazda, krótkie przysługi po drodze i konsekwencje wyborów wyznaczają rytm ulic. Głębia, jej postacie, przedsiębiorstwa i fabuła powstają na potrzeby tej gry.
+Jednoosobowy kryminał TPP o mechaniczce, która ma czas do soboty o szóstej, żeby ustalić, kto zapłaci za odwadnianie jej dzielnicy. Rok 2123 widać w czytniku B-14, w biurze koncesji i w tym, jak mieszkańcy posługują się starym radiem, papierem i współdzielonymi pojazdami. Ruch pieszy, swobodna jazda, krótkie przysługi po drodze i konsekwencje wyborów wyznaczają rytm ulic. Głębia, jej postacie, przedsiębiorstwa i fabuła powstają na potrzeby tej gry.
 
 Docelowy projekt obejmuje 12 misji głównych, trzy wątki poboczne, pięć dzielnic i trzy finały. Cel projektowy to 3–4 godziny pierwszej kampanii i 30–50 minut dodatkowej gry. Te czasy wymagają pomiaru na roboczej ścieżce M4.02. Pierwszą platformą jest macOS na Apple Silicon z klawiaturą i myszą. Gra ma działać lokalnie. Zakupy i dystrybucja publiczna pozostają osobnymi decyzjami projektu.
 
@@ -26,6 +26,20 @@ Stały układ współrzędnych odcinka ma północ wzdłuż +X, wschód wzdłuż
 
 Most Wagi ma znak 7 i turkusowe poręcze. Most Solny ma napis LIS i bursztynowe poręcze. Wysokie zegary, stacje pomp oraz krechy po powodziach zastępują szereg identycznych neonów. W przyszłych dzielnicach kolor określa właściciela infrastruktury. Sygnały krytyczne mają również napis, numer lub kształt.
 
+### Przejazdy i skróty pełnej kampanii
+
+| Połączenie | Co gracz widzi przed skrętem | Kiedy i w jakim celu |
+| --- | --- | --- |
+| Basen Siedem ↔ Grobla, Solny | Bursztynowa brama z napisem LIS i warsztat za plecami | Obecny w buildzie. Dobra droga na południową stronę osiedla i pod zegar. |
+| Basen Siedem ↔ Grobla, Wagi | Cyfra 7 ponad dachem auta i turkusowa poręcz | Obecny w buildzie. Północne połączenie z okienkiem odwołań. |
+| Grobla ↔ Targ, Rampa Nocna | Widok na pętlę tramwajową i pomarańczowy kaseton protez | Plan od misji 03. Furgon ma dotrzeć z przystanku do B-14 w 45–60 s. |
+| Port ↔ Podszybie, Tor Kasowy | Tory znikają w ceglanej hali, nad nimi tablica dawnych zmian | Plan od misji 04. Skraca przejazd z magazynów do archiwum. Cel 40–55 s. |
+| Targ ↔ Podszybie, Estakada Cewek | Wózek dawnych sieci trakcyjnych nad placem targowym | Plan od misji 06. Alternatywny powrót auta Eli i objazd komisji. Cel 50–70 s. |
+| Targ ↔ Korona, Serpentyna | Po każdym nawrocie wagownia jest o jedną kondygnację niżej | Plan od misji 09. Dojazd z pasażerem do zatoki komisji. Cel 70–90 s. |
+| Podszybie ↔ Korona, Winda | Linę i licznik pięter widać z dyżurki | Plan od misji 11. Pieszy skrót dla świadka, furgon zostaje przy dolnej stacji. Cel przejścia 30–45 s. |
+
+Czasy dla przyszłych połączeń są celami do próby w szarych bryłach. Czas na obu obecnych przeprawach mierzy osobny przejazd w zapakowanej grze.
+
 ## Misja reprezentatywna dla M2
 
 Dwie tabliczki zaczynają się po każdym zakończeniu Martwej zmiany. Gracz dostaje wezwanie Basi. Wybiera przeprawę, może zjechać na drugi brzeg, zgubić cel i odszukać go na planie ulic. Wysiada przy okienku, słyszy osobną pierwszą rozmowę dla każdego właściciela księgi, odczytuje tabliczki pod zegarem i wraca złożyć odwołanie. Kiosk wydaje jeden numer G-014. Dalsza eksploracja pozostaje dostępna. Spis kwestii i skutków zawiera rozdział 02 scenariusza.
@@ -46,7 +60,7 @@ Na M2 przyjęto ciągłość celu w jednej sesji, bez zapisu na dysk i bez wznaw
 
 Referencja M2 to Mac Studio M3 Ultra, 96 GB, 1280 × 800, Metal, Development i ustalone światło zmierzchowe. Zakres symulacji na tym etapie to jeden prowadzony furgon, cztery postacie prologu i dwa głosy przy terminalach. Miasto M2 nie wymaga ruchu ulicznego AI. Nocny kurs z pasażerami jest pierwszą próbą symulacji dla M3. Pozostałe platformy wymagają odrębnego sprzętu i odbioru.
 
-Próba wydajności zawiera dwa przejazdy tą samą trasą w jednym nowym procesie: warsztat, Most Solny, ulica pod wagownią, Most Wagi, powrót do portu. Pierwszy przejazd ma świeży stan procesu i istniejące lokalne cache Metal, drugi jest powtórką w tym samym procesie. Napisy i minimapa są włączone. Pomiar korzysta z czasu rzeczywistego między tickami bez wymuszenia 60 Hz. Odczyty obejmują p50, p95, p99, maksimum, najgorszą klatkę na każdej przeprawie i próbkowane użycie pamięci procesu. Cel roboczy to p50 do 16,7 ms, p95 do 25 ms, brak przekroczenia 100 ms na każdej przeprawie i szczyt pamięci procesu poniżej 4 GiB. Osobno mierzymy start nowego procesu. Cel użytkowy to sterowalna scena w 12 s. Testy z wymuszonym krokiem czasu służą do kontroli przebiegu misji. Zimny cache urządzenia, pełnoekranowe 1440p i słabszy Mac pozostają odrębnymi pomiarami przed decyzją M3.
+Próba wydajności zawiera dwa przejazdy tą samą trasą w jednym nowym procesie. Spod warsztatu furgon przejeżdża przez Most Solny, mija ulicę pod wagownią i wraca do portu przez Most Wagi. Pierwszy przejazd ma świeży stan procesu i istniejące lokalne cache Metal, drugi jest powtórką w tym samym procesie. Napisy i minimapa są włączone. Pomiar korzysta z czasu rzeczywistego między tickami bez wymuszenia 60 Hz. Odczyty obejmują p50, p95, p99, maksimum, najgorszą klatkę na każdej przeprawie i próbkowane użycie pamięci procesu. Cel roboczy to p50 do 16,7 ms, p95 do 25 ms, brak przekroczenia 100 ms na każdej przeprawie i szczyt pamięci procesu poniżej 4 GiB. Osobno mierzymy start nowego procesu. Cel użytkowy to sterowalna scena w 12 s. Testy z wymuszonym krokiem czasu służą do kontroli przebiegu misji. Zimny cache urządzenia, pełnoekranowe 1440p i słabszy Mac pozostają odrębnymi pomiarami przed decyzją M3.
 
 Po trzy nowe osoby na roboczy układ i na powtórkę po dopracowaniu. Co najmniej jedna rzadko gra na klawiaturze, co najmniej jedna używa napisów jako głównego źródła dialogu. Ważna próba zaczyna się w nowym procesie. Każda osoba ma do 15 minut bez ustnych podpowiedzi. Zapisujemy czas do pierwszego samodzielnego skrętu, odjazd od celu, sposób powrotu, nieudany manewr, pomoc, zrozumienie pomyłki i spontaniczny wybór dalszej aktywności. Po misji pytamy, czy lokal Basi już odzyskał ochronę i kto utrzymuje odmowę. Najpierw zapisujemy czynności, potem komentarz gracza.
 

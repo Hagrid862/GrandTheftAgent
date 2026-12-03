@@ -29,6 +29,12 @@ Gracz może odjechać od aktywnej sceny, rozmawiać z mieszkańcami i wrócić. 
 
 Na początku są dwa osobiste aktywa. Po oddaniu księgi Kordzie Iga ma klucze i dostęp do jedynego własnego warsztatu. Po oddaniu jej Rysie garaż nadal jest zamknięty, a radio ma oryginał i zgodę Ali na nagranie. Oba wybory prowadzą do Basi. W dalszej historii dowody obowiązkowe mają odpowiedniki, lecz garaż i nagranie pozostają różnymi rzeczami do ostatniej sceny.
 
+### Ulica po zmianie
+
+Na Targu koniec zmiany słychać przed syreną. Danka przestawia wynajęte ręce robocze z siły udźwigu na tryb domowy. Klient, który jeszcze trzyma skrzynię, musi poprosić obcą osobę, żeby pomogła mu ją odstawić. W Koronie po godzinach też znika część ulicy. Z wynajętych soczewek gasną bezpłatne strzałki. Lokalny szyld trzeba odnaleźć samemu. Na Grobli dziecko umie rozpoznać sąsiadów po opóźnieniu, z jakim drzwi wpuszczają ich do domu. Iga ma starą furgonetkę bez czytnika kierowcy. Dla pasażerów to ważniejszy luksus niż tapicerka.
+
+Między misjami są krótkie rozmowy, które można przerwać, odchodząc. Pod estakadą klient Danki prosi: „Złap za dno. Za minutę moja prawa dłoń ma koniec dniówki”. Kiedy gracz pomaga, mężczyzna otwiera tę samą dłonią termos i nalewa herbaty. Na szczycie Korony dziewczynka pyta ojca o niebieską kreskę na murze. Ojciec powiększa ją w soczewce. Dziewczynka wyciąga rękę i mierzy, dokąd sięgałaby jej woda.
+
 ## Akt I. Ostatnia wypłata
 
 ### 01. Martwa zmiana
@@ -88,6 +94,8 @@ Na piętrze gracz otwiera okno i widzi tę samą kreskę powodziową na murze s�
 ### 06. Cudzy kluczyk
 
 Korda chce zabrać rejestrator przed kontrolą. Rdzawe auto, którym podjeżdża pod blok, należy do zmarłej pracownicy portu. W schowku są odciski kluczy do mieszkań i stary numer magazynowy. Gracz wybiera, czy przy świadkach zażąda od Kordy auta na jeden kurs, czy zostawi samochód pod kamerą i przewiezie właścicielkę zapasowych kluczy własnym furgonem. W obu wersjach Korda jedzie za Igą pod kasę i naciska przez radio. Przy kontroli Iga może przyjąć żółty objazd lub poczekać w kolejce. Po zatrzymaniu przy aucie pracownicy rozpoznają je po wgniecionym błotniku.
+
+Na Targu Korda zrównuje swój furgon z autem Igi. Przez mokre szyby oba auta przez moment wyglądają jak jedno. Przy wjeździe na pętlę rusza automat odbioru leasingu i kieruje pusty transporter po samochód Eli. Jego docelowy postój widać na mapie. W wariancie użyczenia gracz może przed transporterem wjechać autem Eli na stanowisko oględzin. W wariancie parkingowym dowozi córkę, żeby sama uruchomiła sprzeciw. Spóźnienie zmienia miejsce odbioru na przechowalnię po drugiej stronie pętli. Córka po raz pierwszy zobaczy wtedy auto na platformie, a nie na ulicy. Obie sceny kończą się rozpoznaniem błotnika. Pośpiech wpływa na przebieg spotkania i drogę powrotną.
 
 **Korda:** „Nie pamiętasz, kto cię uczył cofać?”
 
