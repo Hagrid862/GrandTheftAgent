@@ -34,11 +34,13 @@ APortDriveCheck::APortDriveCheck()
     bProfile = FParse::Param(FCommandLine::Get(), TEXT("PortBridgeProfile"));
 #if !UE_BUILD_SHIPPING
     bMissingObjectiveTest = FParse::Param(FCommandLine::Get(), TEXT("PortMissingObjectiveTest"));
+    if (bMissingObjectiveTest)
+        Run = 1;
 #endif
     District.Enabled = FParse::Param(FCommandLine::Get(), TEXT("PortDistrictProfile"));
     if (bProfile)
         Run = 2;
-    else if (District.Enabled || bMissingObjectiveTest)
+    else if (District.Enabled)
         Run = 1; // Take the radio branch through the ordinary mission interactions.
     PrimaryActorTick.bCanEverTick = true;
     PrimaryActorTick.TickGroup = TG_PostPhysics;
