@@ -4,10 +4,37 @@
 #include "Engine/GameViewportClient.h"
 #include "Engine/Engine.h"
 
+namespace
+{
+bool ParseCheckpointStep(const FString &Name, ERehearsalStep &Step)
+{
+    if (Name.Equals(TEXT("Bakery"), ESearchCase::IgnoreCase))
+        Step = ERehearsalStep::Bakery;
+    else if (Name.Equals(TEXT("Return"), ESearchCase::IgnoreCase))
+        Step = ERehearsalStep::Return;
+    else
+        return false;
+    return true;
+}
+}
+
 ARehearsalCheck::ARehearsalCheck()
 {
     PrimaryActorTick.bCanEverTick = true;
     PrimaryActorTick.TickGroup = TG_PostPhysics;
+    FString StepName;
+    if (FParse::Value(FCommandLine::Get(), TEXT("EwaPauseAt="), StepName))
+    {
+        bPauseAtCheckpoint = true;
+        bConfigurationValid &= ParseCheckpointStep(StepName, CheckpointStep);
+    }
+    if (FParse::Value(FCommandLine::Get(), TEXT("EwaContinueFrom="), StepName))
+    {
+        bContinueFromCheckpoint = true;
+        bConfigurationValid &= ParseCheckpointStep(StepName, CheckpointStep);
+    }
+    if (bPauseAtCheckpoint && bContinueFromCheckpoint)
+        bConfigurationValid = false;
 }
 void ARehearsalCheck::Tick(float D)
 {
@@ -23,14 +50,57 @@ void ARehearsalCheck::Tick(float D)
         FPlatformMisc::RequestExitWithStatus(false, OK ? 0 : 1, TEXT("Rehearsal test finished"));
     };
     const bool Mic = FParse::Param(FCommandLine::Get(), TEXT("EwaMic"));
+    const EMajaChoice ExpectedChoice = Mic ? EMajaChoice::Speak : EMajaChoice::Quiet;
     auto ValidEnd = [&]{
         return Game->Progress.Step == ERehearsalStep::Done && Game->HasBusArrived() && !Game->bSaveWarning &&
-               Game->Progress.Choice == (Mic ? EMajaChoice::Speak : EMajaChoice::Quiet) &&
+               Game->Progress.Choice == ExpectedChoice &&
                Game->Maja->IsHidden() == !Mic && FVector::Dist2D(Game->Board->GetActorLocation(), Game->Socket) < 70;
     };
+    if (!bConfigurationValid) { Finish(false); return; }
     if (FParse::Param(FCommandLine::Get(), TEXT("EwaResume"))) { Finish(ValidEnd()); return; }
     Age += D;
     if (Age > 100 || RehearsalSave::Path().IsEmpty()) { Finish(false); return; }
+    if (bContinueFromCheckpoint && !bRecoveryVerified)
+    {
+        const bool bCorrectStep = Game->Progress.Step == CheckpointStep;
+        const bool bCorrectChoice = Game->Progress.Choice == ExpectedChoice && Game->Maja->IsHidden() == !Mic &&
+                                    Game->Maja->GetActorEnableCollision() == Mic;
+        const FVector ExpectedPlayer = CheckpointStep == ERehearsalStep::Bakery
+            ? ARehearsalGame::Start
+            : ARehearsalGame::Bakery + FVector(0, 150, 0);
+        const bool bActorsRecovered = FVector::Dist2D(Game->Ewa->GetActorLocation(), ExpectedPlayer) < 70 &&
+                                      Game->Lena->GetActorEnableCollision() ==
+                                          (CheckpointStep != ERehearsalStep::Return);
+        if (!bCorrectStep || !bCorrectChoice || Game->bSaveWarning || !bActorsRecovered)
+        {
+            UE_LOG(LogTemp, Display,
+                   TEXT("EWA_TEST RECOVERY_FAIL source=%s phase=%d choice=%d ewa=%.0f,%.0f lenaCollision=%d saveWarning=%d"),
+                   CheckpointStep == ERehearsalStep::Bakery ? TEXT("Bakery") : TEXT("Return"),
+                   int32(Game->Progress.Step), int32(Game->Progress.Choice), Game->Ewa->GetActorLocation().X,
+                   Game->Ewa->GetActorLocation().Y, Game->Lena->GetActorEnableCollision(), Game->bSaveWarning);
+            Finish(false);
+            return;
+        }
+        bRecoveryVerified = true;
+        Waypoint = CheckpointStep == ERehearsalStep::Bakery ? 1 : 7;
+        UE_LOG(LogTemp, Display, TEXT("EWA_TEST RECOVERY_PASS source=%s phase=%d choice=%s actors=restored"),
+               CheckpointStep == ERehearsalStep::Bakery ? TEXT("Bakery") : TEXT("Return"),
+               int32(Game->Progress.Step), Mic ? TEXT("Speak") : TEXT("Quiet"));
+    }
+    if (bPauseAtCheckpoint && Game->Progress.Step == CheckpointStep && Game->Scene == ERehearsalScene::None)
+    {
+        const bool bChoiceSaved = Game->Progress.Choice == ExpectedChoice && Game->Maja->IsHidden() == !Mic;
+        if (!bChoiceSaved || Game->bSaveWarning)
+        {
+            Finish(false);
+            return;
+        }
+        UE_LOG(LogTemp, Display, TEXT("EWA_TEST CHECKPOINT_PASS target=%s phase=%d choice=%s saved=1"),
+               CheckpointStep == ERehearsalStep::Bakery ? TEXT("Bakery") : TEXT("Return"),
+               int32(Game->Progress.Step), Mic ? TEXT("Speak") : TEXT("Quiet"));
+        Finish(true);
+        return;
+    }
     auto Key = [&](FKey Button, bool Down)
     {
         if (Held.Contains(Button) == Down) return;

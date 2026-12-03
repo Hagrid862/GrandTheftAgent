@@ -1,6 +1,7 @@
 #pragma once
 #include "CoreMinimal.h"
 #include "GameFramework/Actor.h"
+#include "RehearsalProgress.h"
 #include "RehearsalCheck.generated.h"
 
 UCLASS(Transient)
@@ -14,4 +15,9 @@ class ARehearsalCheck : public AActor
     int32 Waypoint = 0;
     float Age = 0;
     TSet<FKey> Held;
+    ERehearsalStep CheckpointStep = ERehearsalStep::Flat;
+    bool bPauseAtCheckpoint = false;
+    bool bContinueFromCheckpoint = false;
+    bool bConfigurationValid = true;
+    bool bRecoveryVerified = false;
 };
