@@ -7,6 +7,8 @@ import unreal as ue
 
 ROOT = "/Game/Port"
 MAP = ROOT + "/L_Quayside"
+SIGN_FONT = ROOT + "/F_PortSigns"
+POLISH_GLYPHS = "ĄĆĘŁŃÓŚŹŻąćęłńóśźż"
 actors = ue.get_editor_subsystem(ue.EditorActorSubsystem)
 assets = ue.EditorAssetLibrary
 palette = {
@@ -19,6 +21,45 @@ palette = {
 }
 materials = {}
 shapes = {}
+
+def make_sign_font():
+    if assets.does_asset_exist(SIGN_FONT):
+        return assets.load_asset(SIGN_FONT)
+    # TextRender needs an offline atlas. The engine's default atlas lacks Polish letters.
+    engine_content = ue.Paths.convert_relative_path_to_full(ue.Paths.engine_content_dir())
+    source = Path(engine_content) / "Slate/Fonts/Roboto-Bold.ttf"
+    if sys.platform == "darwin":
+        # UE's Mac offline font importer looks up a PostScript name through Core Text.
+        import ctypes
+        cf = ctypes.CDLL("/System/Library/Frameworks/CoreFoundation.framework/CoreFoundation")
+        core_text = ctypes.CDLL("/System/Library/Frameworks/CoreText.framework/CoreText")
+        cf.CFURLCreateFromFileSystemRepresentation.restype = ctypes.c_void_p
+        filename = os.fsencode(source)
+        url = ctypes.c_void_p(cf.CFURLCreateFromFileSystemRepresentation(None, filename, len(filename), False))
+        core_text.CTFontManagerRegisterFontsForURL(url, 1, None)  # This editor process only.
+        cf.CFRelease(url)
+        face = "Roboto-Bold"
+    elif sys.platform == "win32":
+        import ctypes
+        assert ctypes.windll.gdi32.AddFontResourceExW(str(source), 0x10, None)  # FR_PRIVATE
+        face = "Roboto"
+    else:
+        face = str(source)  # UE's Linux importer takes a file path.
+    factory = ue.TrueTypeFontFactory()
+    options = factory.get_editor_property("import_options")
+    data = options.get_editor_property("data")
+    settings = {
+        "font_name": face, "enable_bold": True, "height": 28,
+        "chars": "".join(chr(c) for c in range(32, 127)) + POLISH_GLYPHS, "include_ascii_range": False,
+        "use_distance_field_alpha": True, "distance_field_scale_factor": 4,
+        "texture_page_width": 512, "texture_page_max_height": 512,
+    }
+    for key, value in settings.items():
+        data.set_editor_property(key, value)
+    options.set_editor_property("data", data)
+    font = asset_tools.create_asset("F_PortSigns", ROOT, ue.Font, factory)
+    assert font and assets.save_loaded_asset(font, only_if_is_dirty=False)
+    return font
 
 def point(x, y, z):
     return ue.Vector(float(x), float(y), float(z))
@@ -39,6 +80,7 @@ def word(key, x, y, z, size, yaw=180, *, invariant=False):
     actor = actors.spawn_actor_from_class(ue.TextRenderActor, point(x, y, z), ue.Rotator(yaw=yaw))
     actor.set_actor_label(key)
     comp = actor.get_component_by_class(ue.TextRenderComponent)
+    comp.set_font(sign_font)
     text = (ue.TextLibrary.make_invariant_text(key) if invariant
             else ue.TextLibrary.text_from_string_table("Port.Signs", key))
     comp.set_text(text)
@@ -339,7 +381,9 @@ def verify():
     sign_keys = set()
     for actor in actors.get_all_level_actors():
         if isinstance(actor, ue.TextRenderActor):
-            text = actor.get_component_by_class(ue.TextRenderComponent).get_editor_property("text")
+            component = actor.get_component_by_class(ue.TextRenderComponent)
+            assert component.get_editor_property("font").get_path_name() == SIGN_FONT + ".F_PortSigns"
+            text = component.get_editor_property("text")
             if ue.TextLibrary.text_is_culture_invariant(text):
                 assert str(text) in {"01", "02", "03", "7", "G-014", "B-14", "B-41", "04.14"}, str(text)
             else:
@@ -347,6 +391,11 @@ def verify():
                 assert str(table_id) == "Port.Signs", table_id
                 sign_keys.add(key)
     assert sign_keys and sign_keys == set(ue.StringTableLibrary.get_keys_from_string_table("Port.Signs")), sign_keys
+    probe = ue.new_object(ue.TextRenderComponent)
+    probe.set_font(assets.load_asset(SIGN_FONT))
+    for glyph in POLISH_GLYPHS:
+        probe.set_text(ue.TextLibrary.make_invariant_text(glyph))
+        assert probe.get_text_local_size().y > 0, glyph
     assert len(actors.get_all_level_actors()) > 100
     ue.log("PORT_MAP_VERIFIED")
 
@@ -358,6 +407,7 @@ else:
     assert "Color" in [str(n) for n in ue.MaterialEditingLibrary.get_vector_parameter_names(parent)]
     asset_tools = ue.AssetToolsHelpers.get_asset_tools()
     assets.make_directory(ROOT)
+    sign_font = make_sign_font()
     for name, value in palette.items():
         path = ROOT + "/MI_" + name
         mat = assets.load_asset(path) if assets.does_asset_exist(path) else asset_tools.create_asset(

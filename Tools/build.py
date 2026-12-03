@@ -95,8 +95,13 @@ def check_package(executable, folder, env, drive_test):
         output.mkdir(exist_ok=True)
         with tempfile.TemporaryDirectory(prefix="PortQA-", dir=cache) as temp:
             capture = Path(temp)
-            settings = [f'-UserDir="{capture}/profile"']
+            previous = "pl" if language == "en" else "en"
+            prefs = capture / "GameUserSettings.ini"
+            prefs.write_text(f"[/Script/Engine.GameUserSettings]\nVersion=5\n\n[Internationalization]\nLanguage={previous}\n")
+            settings = [f'-UserDir="{capture}/profile"', f'-GameUserSettingsINI="{prefs}"']
             try:
+                stage("previous-language", common + settings + ["-ExecCmds=quit"], output, env, 180,
+                      f"PORT language={previous}")
                 stage("drive", common + settings + [f"-language={language}", "-PortDriveTest", "-UseFixedTimeStep", "-FPS=60",
                       f'-PortScreens="{capture}"'], output, env, 420, "PORT_STORY_TEST PASS")
                 stage("saved-language", common + settings + ["-ExecCmds=quit"], output, env, 180,

@@ -48,4 +48,6 @@ Tools/port_map.py regenerates Content/Port before each build. Edit the recipe to
 
 Edit the UTF-8 tables in [Content/PortText](Content/PortText). Each row has a stable key, English copy in `SourceString` and Polish copy in `pl`. Put spoken lines and interaction prompts in `Dialog.csv`, HUD labels in `UI.csv` and world signs in `Signs.csv`. Keep format placeholders and mission IDs in both versions. Reference the key from the scene or the level recipe so the player can change language while the line or sign is on screen. Restart the editor after updating translations. For a one-off launch, pass `-language=en` or `-language=pl` after `open -n "/path/to/GrandTheftAgent.app" --args`.
 
+World signs use an offline font atlas. If you change the glyph list or font settings in `Tools/port_map.py`, close the editor, remove the generated `Content/Port/F_PortSigns.uasset` and run `python3 Tools/build.py --prepare` to bake the new atlas.
+
 The character portrait sheet in Art/T_DockPortraits.jpg was generated for this project with OpenAI ImageGen. The map recipe imports it at build time. Tools/port_sound.py generates the engine loop and footsteps.
