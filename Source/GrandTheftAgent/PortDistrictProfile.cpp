@@ -152,7 +152,8 @@ void APortDriveCheck::TickDistrict(APlayerController *PC, APortGame *Game)
             Fail(TEXT("previous objective level survived full purge in port"));
             return;
         }
-        District.LastVisibleLevel = Loaded ? Stream->GetLoadedLevel() : nullptr;
+        if (Loaded)
+            District.LastVisibleLevel = Stream->GetLoadedLevel();
         SetPhase(Phase);
         District.SettleUntil = Now + 1.0;
         CollectGarbage(GARBAGE_COLLECTION_KEEPFLAGS, true);
@@ -164,6 +165,8 @@ void APortDriveCheck::TickDistrict(APlayerController *PC, APortGame *Game)
             Fail(TEXT("Grobla departure requires the visible objective level"));
             return;
         }
+        if (!District.LastVisibleLevel.GetEvenIfUnreachable() && Stream->IsLevelLoaded())
+            District.LastVisibleLevel = Stream->GetLoadedLevel();
         const auto &Route = District.Cycle == 0 ? WalkWindowToPort : WalkGroblaToPort;
         if (Point < Route.Num())
         {
@@ -172,7 +175,7 @@ void APortDriveCheck::TickDistrict(APlayerController *PC, APortGame *Game)
             return;
         }
         const FVector WalkTarget = District.Cycle == 0 ? Port : Game->Van->GetActorLocation();
-        if (Walk(PC, Game, WalkTarget, 65))
+        if (Walk(PC, Game, WalkTarget, District.Cycle == 0 ? 65 : 265))
         {
             Point = 0;
             BeginSettle(false, decltype(District.Phase)::SettlePort);
@@ -188,6 +191,12 @@ void APortDriveCheck::TickDistrict(APlayerController *PC, APortGame *Game)
             Fail(TEXT("walking route reached port without a completed stream transition"));
             return;
         }
+        if (District.LastVisibleLevel.GetEvenIfUnreachable())
+        {
+            Fail(TEXT("objective level instance survived the unloaded port checkpoint after garbage collection"));
+            return;
+        }
+        District.LastVisibleLevel = nullptr;
         const int32 Objects = [&]() { int32 Count = 0; for (FRawObjectIterator It; It; ++It) ++Count; return Count; }();
         const double PhysicalMiB = double(FPlatformMemory::GetStats().UsedPhysical) / (1024 * 1024);
         PeakMiB = FMath::Max(PeakMiB, PhysicalMiB);
@@ -236,7 +245,7 @@ void APortDriveCheck::TickDistrict(APlayerController *PC, APortGame *Game)
                 ++Point;
             return;
         }
-        if (Walk(PC, Game, Game->Van->GetActorLocation(), 95))
+        if (Walk(PC, Game, Game->Van->GetActorLocation(), 265))
         {
             SetPhase(decltype(District.Phase)::EnterVan);
             Point = 0;
