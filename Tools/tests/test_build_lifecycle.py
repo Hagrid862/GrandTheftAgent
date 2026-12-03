@@ -20,6 +20,8 @@ class BuildLifecycle(unittest.TestCase):
             workspace = Path(tmp)
             project = workspace / "project"
             subprocess.run(["git", "clone", "--quiet", "--local", str(TOOLS.parent), project], check=True)
+            revision = subprocess.check_output(["git", "-C", TOOLS.parent, "rev-parse", "HEAD"], text=True).strip()
+            subprocess.run(["git", "-C", project, "checkout", "--quiet", "--detach", revision], check=True)
             engine = workspace / "UE/Engine"
             batch = engine / "Build/BatchFiles/Mac/Build.sh"
             batch.parent.mkdir(parents=True)
