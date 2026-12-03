@@ -26,4 +26,4 @@ Zbuduj i uruchom automatyczną próbę pakietu poleceniem:
 
     python3 Tools/build.py --ewa-test
 
-Skrypt uruchamia domyślną mapę, naciska Q i sprawdza wejście do odcinka Ewy osobno dla każdego języka i wyboru przy Mai. Każdy przebieg dostaje nowy identyfikator profilu. Następny proces otwiera mapę Ewy bezpośrednio, używa tego samego identyfikatora i sprawdza wznowienie zapisanego zakończenia. Identyfikatory są zapisane w `result.json`, a logi trafiają do `Artifacts/<przebieg>/ewa/<język>/<wybór>/`. Test automatyczny potwierdza działanie kodu, wybór i zapis stanu. Nie zastępuje obserwacji nowych graczy opisanej wyżej.
+Każdy z czterech przebiegów zaczyna się na mapie portu. Skrypt naciska Q i sprawdza jedną kombinację języka i decyzji Mai. Po zapisie zamyka grę. Drugi proces wczytuje aktywny cel na tym samym profilu i prowadzi Ewę do nowego przystanku. Trzeci otwiera ukończone ćwiczenie i sprawdza decyzję Mai, tablicę i autobus. Identyfikatory czterech profili są w `result.json`, a logi w `Artifacts/<przebieg>/ewa/<język>/<wybór>/`. W tabeli powyżej wpisz obserwacje osób grających samodzielnie.
