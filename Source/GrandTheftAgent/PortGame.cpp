@@ -183,9 +183,23 @@ void APortGame::BeginScene(EScene Which)
     Page = 0;
     if (InGroblaMission())
     {
-        const FVector Site = AppealTarget() + FVector(0, 170, 54);
+        const FVector Site = AppealTarget() + FVector(0, 104, 50);
         Iga->Face(Site);
-        const FVector Eye = Site + FVector(-205, -450, 72);
+        FCollisionQueryParams Sight;
+        Sight.AddIgnoredActor(Iga);
+        FVector Eye = Site;
+        for (const FVector &Offset : {FVector(-205, -450, 72), FVector(205, -450, 72), FVector(0, -265, 260)})
+        {
+            FHitResult Hit;
+            if (!GetWorld()->LineTraceSingleByChannel(Hit, Site, Site + Offset, ECC_Camera, Sight))
+            {
+                Eye = Site + Offset;
+                break;
+            }
+            const FVector Candidate = Site + Offset.GetSafeNormal() * FMath::Max(0., Hit.Distance - 12.);
+            if (FVector::DistSquared(Candidate, Site) > FVector::DistSquared(Eye, Site))
+                Eye = Candidate;
+        }
         Shot->SetActorLocationAndRotation(Eye, (Site - Eye).Rotation());
         GetWorld()->GetFirstPlayerController()->SetViewTargetWithBlend(Shot, .22f);
         PresentLine();

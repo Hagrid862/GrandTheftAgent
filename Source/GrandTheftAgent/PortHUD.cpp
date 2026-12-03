@@ -158,12 +158,12 @@ void APortHUD::DrawHUD()
             Text(TEXT("7   Most Wagi"), NorthBridge.X - 37, NorthBridge.Y + 5, .88, Blue);
             Text(TEXT("LIS   Most Solny"), SouthBridge.X - 37, SouthBridge.Y + 5, .88, Blue);
         }
-        auto Mark = [&](FVector Where, const TCHAR *Badge, const TCHAR *Name, FLinearColor C) {
+        auto Mark = [&](FVector Where, const TCHAR *Badge, const TCHAR *Name, FLinearColor C, bool WorldMarker = true) {
             auto Dot = Map(Where);
             Rect(Dot.X - 7, Dot.Y - 7, 15, 15, Ink);
             Text(Badge, Dot.X - 5, Dot.Y - 8, .95, C);
             FVector2D Seen;
-            if (!Expanded && PC->ProjectWorldLocationToScreen(Where + FVector(0, 0, 120), Seen))
+            if (WorldMarker && !Expanded && PC->ProjectWorldLocationToScreen(Where + FVector(0, 0, 120), Seen))
             {
                 Seen /= S;
                 if (Seen.X > 90 && Seen.X < W - 90 && Seen.Y > 130 && Seen.Y < H - 105)
@@ -177,8 +177,9 @@ void APortHUD::DrawHUD()
                 }
             }
         };
-        if (!G->Driving() && !End && FVector::DistSquared2D(Player, G->Van->GetActorLocation()) < FMath::Square(1800.))
-            Mark(G->Van->GetActorLocation(), TEXT("F"), TEXT("Furgon Igi"), Pale);
+        if (!G->Driving())
+            Mark(G->Van->GetActorLocation(), TEXT("F"), TEXT("Furgon Igi"), Pale,
+                 FVector::DistSquared2D(Player, G->Van->GetActorLocation()) < FMath::Square(1800.));
         if (G->Chapter == EChapter::Ledger)
             Mark(G->Ala->GetActorLocation(), TEXT("A"), TEXT("Ala / hala 03"), Yellow);
         if (G->Chapter == EChapter::Choose)
@@ -214,8 +215,9 @@ void APortHUD::DrawHUD()
                  ? TEXT("WASD / strzałki   Jazda       Spacja   Hamulec       F   Wysiądź po zatrzymaniu")
                  : TEXT("WASD   Ruch       Mysz   Rozglądaj się       Shift   Bieg       F   Furgon       E   Rozmowa"),
              39, H - 40, 1.02, White);
-        Text(End ? TEXT("R   Zagraj ponownie     Esc   Wyjdź") : TEXT("R   Od początku     Esc   Wyjdź"), W - 265,
-             H - 40, 1.0, Pale);
+        Text(G->Appeal == EAppeal::Filed ? TEXT("R   Zagraj ponownie     Esc   Wyjdź")
+                                         : TEXT("R   Od początku     Esc   Wyjdź"),
+             W - 265, H - 40, 1.0, Pale);
         if (G->Chapter == EChapter::OnAir && G->Appeal == EAppeal::Window && !Expanded)
         {
             Rect(W - 440, 23, 415, 80, Ink);

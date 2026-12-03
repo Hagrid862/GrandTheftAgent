@@ -46,8 +46,9 @@ class APortDriveCheck : public AActor
     int32 ProfilePass = 0;
     double LastFrameTime = 0, PeakMiB = 0;
     double SolnyMaxMs = 0, WagiMaxMs = 0;
+    double SolnySeconds = 0, WagiSeconds = 0, MaxBridgeSpeed = 0;
     TArray<double> FrameTimes;
-    void SampleBridge(const FVector &Position);
+    void SampleBridge(const FVector &Position, float Speed);
     void ReportBridge();
     bool SawMap = false;
     bool AwaitingCancel = false, Cancelled = false, TriedMovingExit = false, SawEvidence = false;

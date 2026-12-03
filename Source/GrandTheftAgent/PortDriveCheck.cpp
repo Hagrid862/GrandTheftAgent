@@ -88,7 +88,7 @@ bool APortDriveCheck::Drive(APlayerController *PC, APortGame *G, const TArray<FV
     Key(PC, EKeys::D, !Brake && Err > 3);
     return Brake && G->Van->Stopped();
 }
-void APortDriveCheck::SampleBridge(const FVector &Position)
+void APortDriveCheck::SampleBridge(const FVector &Position, float Speed)
 {
     const double Now = FPlatformTime::Seconds();
     if (LastFrameTime != 0)
@@ -99,6 +99,9 @@ void APortDriveCheck::SampleBridge(const FVector &Position)
         {
             double &Peak = Position.X < 6800 ? SolnyMaxMs : WagiMaxMs;
             Peak = FMath::Max(Peak, Ms);
+            double &CrossingTime = Position.X < 6800 ? SolnySeconds : WagiSeconds;
+            CrossingTime += Ms / 1000.;
+            MaxBridgeSpeed = FMath::Max(MaxBridgeSpeed, FMath::Abs(double(Speed)) * .036);
         }
     }
     LastFrameTime = Now;
@@ -115,6 +118,9 @@ void APortDriveCheck::ReportBridge()
            TEXT("GROBLA_PROFILE pass=%d frames=%d p50_ms=%.2f p95_ms=%.2f p99_ms=%.2f max_ms=%.2f solny_max_ms=%.2f "
                 "wagi_max_ms=%.2f rss_mib=%.0f"),
            ++ProfilePass, FrameTimes.Num(), Q(.50), Q(.95), Q(.99), FrameTimes.Last(), SolnyMaxMs, WagiMaxMs, PeakMiB);
+    UE_LOG(LogTemp, Display, TEXT("GROBLA_CROSSINGS pass=%d solny_s=%.2f wagi_s=%.2f top_kmh=%.1f"), ProfilePass,
+           SolnySeconds, WagiSeconds, MaxBridgeSpeed);
+    SolnySeconds = WagiSeconds = MaxBridgeSpeed = 0;
     FrameTimes.Reset();
     LastFrameTime = 0;
     SolnyMaxMs = WagiMaxMs = PeakMiB = 0;
@@ -377,7 +383,7 @@ void APortDriveCheck::Tick(float D)
         static const TArray<FVector2D> Route{{1510, 2070},  {1700, 5000},  {1700, 9100},  {2050, 9650},
                                              {11000, 9650}, {11900, 9220}, {11900, 6500}, {11900, 3400}};
         if (bProfile)
-            SampleBridge(G->Van->GetActorLocation());
+            SampleBridge(G->Van->GetActorLocation(), G->Van->Speed);
         if (!bProfile && Point == 2 && !Held.Contains(EKeys::Tab))
             Key(PC, EKeys::Tab, true);
         if (Point == 2 && G->Van->GetActorLocation().Y > 6800 && !SawMap)
