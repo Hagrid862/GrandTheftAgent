@@ -1,8 +1,8 @@
-# GrandTheftAgent · Głębia 2123
+# GrandTheftAgent · Brzegowo 2123
 
-**„Na pusto”** to nowy scenariusz kampanii. Kierowczyni Iga Lis kradnie holownik podczas aukcji transmitowanej na żywo. Jej brat odzywa się z pływającej stoczni. Zostanie z pasażerami, dopóki sami nie zdecydują, gdzie wysiąść. Pełny projekt obejmuje osiem rozdziałów z 96 misjami głównymi i 48 pobocznymi.
+**„Na pusto”** to nowy scenariusz kampanii. Kierowczyni Iga Majewska kradnie holownik podczas aukcji transmitowanej na żywo. Jej brat odzywa się z pływającej stoczni. Zostanie z pasażerami, dopóki sami nie zdecydują, gdzie wysiąść. Pełny projekt obejmuje osiem rozdziałów z 96 misjami głównymi i 48 pobocznymi.
 
-[Scenariusz całej gry](docs/glebia-2123/scenariusz.md) · [Historie poboczne](docs/glebia-2123/kampania/historie-poboczne.md) · [Analiza GTA, Cyberpunka, RDR2 i Mad Maxa](docs/glebia-2123/analiza-gier.md) · [Plan grywalnych prób](docs/glebia-2123/plan.md)
+[Scenariusz całej gry](docs/glebia-2123/scenariusz.md) · [Kto jest kim w Brzegowie](docs/glebia-2123/nazwy.md) · [Historie poboczne](docs/glebia-2123/kampania/historie-poboczne.md) · [Analiza GTA, Cyberpunka, RDR2 i Mad Maxa](docs/glebia-2123/analiza-gier.md) · [Plan grywalnych prób](docs/glebia-2123/plan.md)
 
 ## W aktualnej grze na Maca
 

@@ -2,7 +2,7 @@
 
 Scenariusz kampanii gry jednoosobowej. Głębia, polskie miasto portowe u ujścia fikcyjnej rzeki Soły Północnej, listopad 2123 roku. Gracz prowadzi Igę Lis pieszo i za kierownicą. Pierwsze dwie misje tworzą grywalny odcinek. Rozdziały 03–12 i trzy historie poboczne mają poniżej scenariusze do produkcji. Rozmieszczenie scen pokazuje [atlas miasta](atlas.html), a kolejność wdrażania opisuje [plan produkcji](stan-wody-plan.md).
 
-> Dokument poprzedniej kampanii. Nowa historia Głębi to [„Na pusto”](scenariusz.md).
+> Dokument poprzedniej kampanii. W Brzegowie rozgrywa się nowa kampania [„Na pusto”](scenariusz.md).
 
 ## Co się stało przed pierwszą sceną
 

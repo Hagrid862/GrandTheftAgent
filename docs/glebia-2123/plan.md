@@ -4,31 +4,31 @@ To plan przejścia od działającego prototypu „Stan wody” do nowej kampanii
 
 ## Co przenosimy do pierwszej próby
 
-W prototypie działają piesza Iga, furgon, oba mosty, rozmowy z polskimi napisami, interakcje i plan ulic pod Tab. Pakiet zawiera dwie misje o księdze i odwołaniu. Mapa portu pozwala już poprowadzić gracza z Basenu Siedem na Groblę. Pod nowe misje trzeba zaprojektować ciężarówkę z przewożoną łodzią, ruch ochrony po ustalonej trasie, slip i ludzi na barce. W pierwszej próbie barka stoi przy nabrzeżu. Wodowanie może być krótką animacją, ale przejazd, wybór drogi, uruchomienie radia i spotkanie z Maksem mają należeć do gracza. [Plan istniejących ulic](plan-ulic.svg) · [Wynik testu poprzedniego pakietu](proba-macos.md)
+W prototypie „Stan wody” działają piesza Iga, furgon, oba mosty, rozmowy z polskimi napisami, interakcje i plan ulic pod Tab. Pakiet zawiera dwie misje o księdze i odwołaniu. W prototypie można już przejechać z dzielnicy oznaczonej na starej mapie jako „Basen Siedem” na Groblę. Pod nowe misje trzeba zaprojektować ciężarówkę z przewożoną łodzią, ruch ochrony po ustalonej trasie, slip i ludzi na barce. W pierwszej próbie barka stoi przy nabrzeżu. Wodowanie może być krótką animacją, ale przejazd, wybór drogi, uruchomienie radia i spotkanie z Maksem mają należeć do gracza. [Plan istniejących ulic](plan-ulic.svg) · [Wynik testu poprzedniego pakietu](proba-macos.md)
 
 | Dzielnica | Dokąd jedzie gracz w nowej historii | Po co miałby wrócić z własnej woli |
 | --- | --- | --- |
-| Basen Siedem | Aukcja i dwie bramy wyjazdowe. Przy następnej wizycie „Niedziela” zasłania plac, który wcześniej było widać z wieży. | Kto został na aukcji rozpoznany, usłyszy swój pościg w cudzej transmisji. |
-| Grobla | Slip Uli za Mostem Solnym, dawny dom Lisów nad pralnią, na dachu przystanek autobusowy. | Pożyczyć auto, skończyć lekcję jazdy z ojcem Uli, sprawdzić, co zostało pod drzwiami warsztatu. |
-| Targ Cewek | Start wyścigu i dwie odnogi Korony. Z tłumu pod estakadą widać, kto otworzył drogę łodziom. | Wziąć fuchę za gotówkę albo przygotować zabawkę do zawodów Toli. |
-| Podszybie | Śniadanie w kabinie, dolna hala i basen przeładunkowy. | Wrócić po przepis, usiąść po pracy albo obejrzeć wodę spod peronu, po którym potem trzeba będzie biec. |
-| Korona | Punkt Splotu, dyspozytornia Miry i nabrzeże ruchomego pomostu. | Podczas licytacji jedzie tu korowód pojazdów. Z najwyższego piętra widać oba miejsca wysiadki. |
+| Basen nr 7 | Aukcja i dwie bramy wyjazdowe. Przy następnej wizycie „Wanda” zasłania plac, który wcześniej było widać z wieży. | Kto został na aukcji rozpoznany, usłyszy swój pościg w cudzej transmisji. |
+| Grobla | Slip Uli za Mostem Solnym, dawny dom Majewskich nad pralnią, na dachu przystanek autobusowy. | Pożyczyć auto, skończyć lekcję jazdy z ojcem Uli, sprawdzić, co zostało pod drzwiami warsztatu. |
+| Stary Targ | Start wyścigu i estakada prowadząca na Koronę. Z tłumu pod estakadą widać, kto otworzył drogę łodziom. | Wziąć fuchę za gotówkę albo przygotować zabawkę do zawodów Marty. |
+| Dolne Hale | Śniadanie w kabinie, dolna hala i basen przeładunkowy. | Wrócić po przepis, usiąść po pracy albo obejrzeć wodę spod peronu, po którym potem trzeba będzie biec. |
+| Korona | Punkt Splotu, dyspozytornia Elżbiety i nabrzeże ruchomego pomostu. | Podczas licytacji jedzie tu korowód pojazdów. Z najwyższego piętra widać oba miejsca wysiadki. |
 
 ### Trasy kampanii
 
-Na [planie miasta](plan-miasta.svg) Basen Siedem leży na zachodnim brzegu, Grobla na wschodnim, a Korona zamyka kanał od północy. Poniżej są połączenia potrzebne do misji. Pierwsze dwie drogi gracz poznaje podczas ucieczki. W finale pokonuje ten sam odcinek z pełną barką pracowników na holu.
+Na [planie Brzegowa](plan-brzegowa.svg) Basen nr 7 leży na zachodnim brzegu, Grobla na wschodnim, a Korona zamyka kanał od północy. Poniżej są połączenia potrzebne do misji. Pierwsze dwie drogi gracz poznaje podczas ucieczki. W finale pokonuje ten sam odcinek z pełną barką pracowników na holu.
 
 ```mermaid
 flowchart LR
-    A["Basen Siedem · plac aukcyjny"] -->|plac Błysku i Most Wagi| G["Grobla · slip Uli"]
+    A["Basen nr 7 · plac aukcyjny"] -->|plac Kanału 8 i Most Wagowy| G["Grobla · slip Uli"]
     A -->|niska reklama i Most Solny| G
-    G -->|ulicą| T["Targ Cewek · start wyścigu"]
+    G -->|ulicą| T["Stary Targ · start wyścigu"]
     T -->|estakadą| K["Korona · pomost i dyspozytornia"]
-    A -->|peronem| P["Podszybie · ostatni dźwig"]
+    A -->|peronem| P["Dolne Hale · ostatni dźwig"]
     K -->|z pomostem| P
     P -->|za przesuwaną barką| F["Basen zewnętrzny · odprawa"]
     F -->|pierwszy postój| G
-    G -->|drugi postój| D["Suchy Dok · odpłynięcie za falochron"]
+    G -->|drugi postój| D["stocznia pływająca „Gryf” · odpłynięcie za falochron"]
     F -->|prywatny fracht| M["Wyjście w morze"]
 ```
 
@@ -36,19 +36,19 @@ flowchart LR
 
 | Rejon | Pierwsza podróż | Co zmienia powrót |
 | --- | --- | --- |
-| Falochron | Holowanie pływających wagonów w G035. Od strony miasta są osłonięty basen i kino, po przeciwnej stronie zaczyna się otwarta woda. | W G093 z tego samego niskiego pokładu widać trzy oferty. Wyjście Dery prowadzi za falochron, pozostałe dwie trasy wracają do miasta. |
-| Wyspy Solne | Od G049 można płynąć z publicznej przystani przez postój przy latarni do sanatorium Rut. Na miejscu są rynek na promach i domy przylegające do estrady. | Na lądowisku pierwszego pasażerskiego kursu Iga wybiera, czy oddać kobiecie własny samochód. Wieczorem można tu wrócić na koncert przy światłach sceny lub latarkach widzów. |
-| Zatopiona Kolej | Za sanatorium szlak przechodzi w tor dla drezyny i odsłaniany przy niskiej wodzie peron. Gracz najpierw ogląda nastawnię na piechotę. | Po podniesieniu wody zegar wyznacza zakręt przy holowaniu estrady. Dawna kolej bagażowa wiedzie z powrotem nad pralnię i targ. |
-| Przedpole rafinerii | Z Wysp biegnie stary wiadukt serwisowy dla aut. Łodzią dopływa się osłoniętym przejściem między wyspami. W G056 oba szlaki spotykają się przy pływającym garażu Dery. | Można wrócić na próbę aut z Natką. Przedpole to baza zaopatrzenia na wybrzeżu. Właściwa rafineria, do której popłynie stocznia, jest o wiele dalej. |
+| Falochron | Holowanie pływających wagonów w G035. Od strony miasta są osłonięty basen i kino, po przeciwnej stronie zaczyna się otwarta woda. | W G093 z tego samego niskiego pokładu widać trzy oferty. Wyjście Mazura prowadzi za falochron, pozostałe dwie trasy wracają do miasta. |
+| Wyspy Solne | Od G049 można płynąć z publicznej przystani przez postój przy latarni do sanatorium Doroty. Na miejscu są rynek na promach i domy przylegające do estrady. | Na lądowisku pierwszego pasażerskiego kursu Iga wybiera, czy oddać kobiecie własny samochód. Wieczorem można tu wrócić na koncert przy światłach sceny lub latarkach widzów. |
+| Kolej Nadbrzeżna | Za sanatorium szlak przechodzi w tor dla drezyny i odsłaniany przy niskiej wodzie peron. Gracz najpierw ogląda nastawnię na piechotę. | Po podniesieniu wody zegar wyznacza zakręt przy holowaniu estrady. Dawna kolej bagażowa wiedzie z powrotem nad pralnię i targ. |
+| Baza paliwowa | Z Wysp biegnie stary wiadukt serwisowy dla aut. Łodzią dopływa się osłoniętym przejściem między wyspami. W G056 oba szlaki spotykają się przy pływającym garażu Mazura. | Można wrócić na próbę aut z Natalią. Stąd płyną dostawy do rafinerii. Właściwa rafineria, do której popłynie stocznia, jest o wiele dalej. |
 
-Droga z centrum na przedpole przez wyspy i powrót na Groblę tworzą jedną pętlę. Na estakadzie gracz ogląda nastawnię z góry, przy niskiej wodzie może zejść na jej peron, a przy wysokiej widzi z holownika już tylko zegar.
+Droga z centrum do bazy przez wyspy i powrót na Groblę tworzą jedną pętlę. Na estakadzie gracz ogląda nastawnię z góry, przy niskiej wodzie może zejść na jej peron, a przy wysokiej widzi z holownika już tylko zegar.
 
 ```mermaid
 flowchart LR
-    Miasto["Grobla i Basen Siedem"] -->|rejs przez latarnię| Wyspy["Wyspy Solne"]
-    Wyspy -->|drezyna i przejście piesze| Kolej["Zatopiona Kolej"]
+    Miasto["Grobla i Basen nr 7"] -->|rejs przez latarnię| Wyspy["Wyspy Solne"]
+    Wyspy -->|drezyna i przejście piesze| Kolej["Kolej Nadbrzeżna"]
     Kolej -->|kolejka bagażowa| Miasto
-    Wyspy -->|droga serwisowa albo zatoka| Garaz["Przedpole rafinerii"]
+    Wyspy -->|droga serwisowa albo zatoka| Garaz["Baza paliwowa"]
     Garaz -->|prywatny fracht| Falochron["Falochron i osłonięty basen"]
     Falochron -->|powrót na przystań| Miasto
 ```
@@ -63,21 +63,21 @@ Na początku tygodni gracz spotyka na slipie rodzinę i kontrahentów. Rozdział
 
 | Próba | Co dostaje gracz | Kiedy rozbudowywać dalej |
 | --- | --- | --- |
-| Pierwsza sesja, G001 i G002 | Aukcja i ucieczka, dwie ceny skrętu, wodowanie, normalny prom, spotkanie z Maksem i Polą. | Dwie drogi dowożą gracza do tego samego spotkania. Gracz pamięta po spotkaniu imię co najmniej jednej osoby i wie, po co takiej osobie potrzebny jest pomost. |
-| Rozdziały I–II | Powtarzalny przejazd przez oba mosty, jedna wspólna baza, wyścig G022 i trzy drogi do zasobnika w G023. | Przegrana nie zamyka historii. Po wczytaniu stan wozu, wyłączność Sawy i zarobek wciąż odpowiadają przebiegowi zawodów. |
-| Rozdziały III–IV | Warsztat z pracą na dwóch stanowiskach, próbny basen i oba wykonania skoku G045. | Gracz może skończyć skok na lądzie i wodzie. W zapisie znajduje się pojedynczy pomost. Dziedziczone skutki umowy z Sawą nie blokują żadnej trasy. |
-| Regionalne podróże z V | Kurs z płacącymi pasażerami, drezyna, ta sama nastawnia na piechotę i spod ciężkiego holu, przedpole rafinerii. | Po powrocie na łódź gracz rozpoznaje zakręt z wcześniejszego spaceru. Pojazdy, pieniądze i osoby na pokładzie zachowują stan przy przejściu między rejonami. |
+| Pierwsza sesja, G001 i G002 | Aukcja i ucieczka, dwie ceny skrętu, wodowanie, normalny prom, spotkanie z Maksem i Agnieszką. | Dwie drogi dowożą gracza do tego samego spotkania. Gracz pamięta po spotkaniu imię co najmniej jednej osoby i wie, po co takiej osobie potrzebny jest pomost. |
+| Rozdziały I–II | Powtarzalny przejazd przez oba mosty, jedna wspólna baza, wyścig G022 i trzy drogi do zasobnika w G023. | Przegrana nie zamyka historii. Po wczytaniu stan wozu, wyłączność Sawickiego i zarobek wciąż odpowiadają przebiegowi zawodów. |
+| Rozdziały III–IV | Warsztat z pracą na dwóch stanowiskach, próbny basen i oba wykonania skoku G045. | Gracz może skończyć skok na lądzie i wodzie. W zapisie znajduje się pojedynczy pomost. Dziedziczone skutki umowy z Sawickim nie blokują żadnej trasy. |
+| Regionalne podróże z V | Kurs z płacącymi pasażerami, drezyna, ta sama nastawnia na piechotę i spod ciężkiego holu, bazę paliwową. | Po powrocie na łódź gracz rozpoznaje zakręt z wcześniejszego spaceru. Pojazdy, pieniądze i osoby na pokładzie zachowują stan przy przejściu między rejonami. |
 | Piątek i sobotni ranek, VI–VII | G061 na zwykłym przystanku, G067–G068 na poruszającej się barce, trzy stanowiska przy radiu, całonocna praca i odprawa. | Obie role przy dźwigu da się rozegrać od zapisu. Spóźniona próba daje inne dojście. Po przerwie w G082 trzy wizyty można dokończyć w każdej kolejności. |
-| VIII i epilogi | Pełny manewr, możliwość odwrotu przed przyjęciem liny i trzy odmienne ostatnie zmiany. | Połączenie finału, stanu lawety i umowy z Tolą zgadza się po wczytaniu. Na ekranie pasażerów w każdej wersji zostaje 29 plus 17, a Maks figuruje osobno. |
+| VIII i epilogi | Pełny manewr, możliwość odwrotu przed przyjęciem liny i trzy odmienne ostatnie zmiany. | Połączenie finału, stanu lawety i umowy z Martą zgadza się po wczytaniu. Na ekranie pasażerów w każdej wersji zostaje 29 plus 17, a Maks figuruje osobno. |
 | Otwarte historie P001–P048 | Po jednej całej czteroodcinkowej historii na próbę, potem kolejne na mapie. | Pełna kampania działa przy pominięciu wszystkich przysług. Po powrocie na zapis sprzed piątku można dokończyć każdą z dwunastu historii bez utraty zapisu po finale. |
 
 Najdroższe próby to równoległy pościg samochodu i barki, przeładunek z dwóch grywalnych pozycji oraz prowadzenie ciężkiego holu na zalanej kolei. Każdą trzeba zmierzyć osobno na docelowym sprzęcie, zanim powstaną finalne tłumy i oprawa. Chwilowe zasłonięcie barki przez estakadę ma być czytelne także przy polskich napisach. Stare pomiary furgonu dotyczą wyłącznie poprzedniej wersji portu.
 
 ## Co sprawdzić z ludźmi
 
-W pierwszej próbie trzy osoby osobno otrzymują tylko polecenie „Zacznij zmianę i graj do rozmowy przy barce”. Zanotować, kiedy każda zauważyła, że to kradzież, ile razy poprawiała skręt i gdzie szukała miejsca na wózek Poli. Dwie z trzech powinny umieć wyjaśnić, dlaczego Maks został na nocną zmianę i co utrudnia Poli samodzielny przejazd. Przy późniejszej próbie G059–G063 zapytać te same osoby, kto odwołał prom i kto pierwszy powiedział pracownikom prawdę o powrocie.
+W pierwszej próbie trzy osoby osobno otrzymują tylko polecenie „Zacznij zmianę i graj do rozmowy przy barce”. Zanotować, kiedy każda zauważyła, że to kradzież, ile razy poprawiała skręt i gdzie szukała miejsca na wózek Agnieszki. Dwie z trzech powinny umieć wyjaśnić, dlaczego Maks został na nocną zmianę i co utrudnia Agnieszce samodzielny przejazd. Przy późniejszej próbie G059–G063 zapytać te same osoby, kto odwołał prom i kto pierwszy powiedział pracownikom prawdę o powrocie.
 
-Przed budową finałów sprawdzić drugą rzecz. Czy ktoś wybierze ofertę Miry po usłyszeniu wszystkich warunków i umie wskazać osobę, która za nią zapłaci? Gdy wszyscy od razu identyfikują wygodny wariant bez kosztu, trzeba przejść ponownie sam epilog i pokazać skutki na nabrzeżu. W wariancie bez głosu napisy identyfikują osoby, w tym pasażerki przy radiu. Linę i dwie strefy zejścia muszą odróżniać też kształty i napisy. Dotychczasowe testy techniczne i reakcje recenzentów tekstu nie są sesjami graczy tego scenariusza.
+Przed budową finałów sprawdzić drugą rzecz. Czy ktoś wybierze ofertę Elżbiety po usłyszeniu wszystkich warunków i umie wskazać osobę, która za nią zapłaci? Gdy wszyscy od razu identyfikują wygodny wariant bez kosztu, trzeba przejść ponownie sam epilog i pokazać skutki na nabrzeżu. W wariancie bez głosu napisy identyfikują osoby, w tym pasażerki przy radiu. Linę i dwie strefy zejścia muszą odróżniać też kształty i napisy. Dotychczasowe testy techniczne i reakcje recenzentów tekstu nie są sesjami graczy tego scenariusza.
 
 ## Miejsce w kolejce GitHuba
 

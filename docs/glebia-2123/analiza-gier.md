@@ -1,6 +1,6 @@
 # Co napad robi z ludźmi, którzy go przeżyli
 
-Notatki do nowej kampanii Głębi, 3 grudnia 2026. **Spoilery** do GTA V, GTA VI, Cyberpunk 2077, Widma wolności i RDR2. Podstawą analizy są wypowiedzi autorów, materiały studiów i zapisy konkretnych misji. To analiza źródłowa. Wnioski o tym, co zadziała w Głębi, są decyzjami projektowymi do sprawdzenia z graczami.
+Notatki do nowej kampanii w Brzegowie, 3 grudnia 2026. **Spoilery** do GTA V, GTA VI, Cyberpunk 2077, Widma wolności i RDR2. Podstawą analizy są wypowiedzi autorów, materiały studiów i zapisy konkretnych misji. To analiza źródłowa. Wnioski o tym, co zadziała w Brzegowie, są decyzjami projektowymi do sprawdzenia z graczami.
 
 ## GTA V. Sukces przy kasie, katastrofa po powrocie
 
@@ -10,7 +10,7 @@ Najdroższej konsekwencji Lester w ogóle nie wycenił. W *Mr. Philips* Trevor o
 
 W *Three’s Company* perspektywa przechodzi między pilotem, człowiekiem przy budynku i wspólnikiem na sąsiednim dachu. Michael staje się na chwilę osobą, za którą gracz odpowiada z innego miejsca. Po misji Franklin, Michael i Trevor prowadzą osobne życia. Można wejść w dzień któregoś z nich w połowie czynności. To dwa różne zastosowania tej samej mechaniki. W akcji zmienia ona zakres odpowiedzialności, w mieście pozwala poznać ludzi między zleceniami. [Pokaz Rockstar i rozmowa z Danem Houserem](https://www.theguardian.com/technology/gamesblog/2012/nov/12/grand-theft-auto-v-preview-gta-5) · [Rockstar o przełączaniu postaci](https://www.rockstargames.com/newswire/article/o349k552517929/asked-answered-gtav.html)
 
-W Głębi po kradzieży pomostu Sawa sprzedaje nagranie dyspozytorce. Zanim złodziejki nacieszą się zdobyczą, dyspozytorka rozpoznaje miejsce na taśmie i przenosi barkę. Kolejny pościg wynika z powodzenia poprzedniego skoku. Jedna sterowalna postać wystarczy, o ile wspólnik może sam odmówić wykonania swojej części roboty.
+W Brzegowie po kradzieży pomostu Sawicki sprzedaje nagranie dyspozytorce. Zanim złodziejki nacieszą się zdobyczą, dyspozytorka rozpoznaje miejsce na taśmie i przenosi barkę. Kolejny pościg wynika z powodzenia poprzedniego skoku. Jedna sterowalna postać wystarczy, o ile wspólnik może sam odmówić wykonania swojej części roboty.
 
 ## GTA VI. Co partner powie, kiedy wreszcie zostaniecie sami
 
@@ -20,7 +20,7 @@ Luke Howard przytacza scenę po robocie Lucii dla ekipy Kordella. Jason bierze j
 
 Miasto daje tej parze czas. W drugim rozdziale wizyta na zakupach, wypad na gofry i rozmowa o planach stoją obok przestępczych zleceń. Rupert Humphries i Michael Wiafe mówią o zderzeniu hałasu współczesnego otoczenia z potrzebą bliskości. Dla naszej gry ważne jest miejsce takiej sceny w kolejności wydarzeń. Gofry przed robotą pokazują, jak bohaterowie zwykle się dogadują. Posiłek po złamanej obietnicy pozwala usłyszeć, kto już przestał żartować. [Rozkład misji wydanej gry, PC Gamer](https://www.pcgamer.com/games/grand-theft-auto/gta-6-mission-list/) · [Wypowiedzi scenarzystów Rockstar](https://www.techradar.com/gaming/gta-6-devs-say-the-main-thing-rockstar-wants-you-to-feel-in-the-world-of-leonida-is-connection-we-want-players-to-be-emotionally-in-step-with-jason-and-lucia-going-through-the-highs-and-lows-they-do)
 
-W Głębi miejscem takiej rozmowy będzie siedzenie obok kierowcy. Po skoku gracz odzyskuje swobodę przejazdu. Pasażer może dokończyć zdanie na postoju. Najważniejszą reakcję zagra drobiazg. Czy Tola po tym, co usłyszała przy śniadaniu, sama wręczy Idze klucze do dźwigu?
+W Brzegowie miejscem takiej rozmowy będzie siedzenie obok kierowcy. Po skoku gracz odzyskuje swobodę przejazdu. Pasażer może dokończyć zdanie na postoju. Najważniejszą reakcję zagra drobiazg. Czy Marta po tym, co usłyszała przy śniadaniu, sama wręczy Idze klucze do dźwigu?
 
 ## Cyberpunk 2077. Władza, którą gracz trzyma na rękach
 
@@ -34,7 +34,7 @@ Jeszcze ważniejszy dla kierowczyni jest *Sinnerman*. Wcześniejsza wersja wedł
 
 Myers przeszła z kierowania Militechem na urząd prezydentki. Songbird jest jej potrzebna właśnie z powodu zdolności, przez które nie może swobodnie odejść. Reed widzi obowiązek tam, gdzie So Mi widzi niewolę. Na rozwidleniu ich losów wybór sojusznika prowadzi do innych przestrzeni, między innymi kosmoportu albo podziemnego kompleksu. Projektanci opisują koszt budowy miejsc, których gracz na drugiej drodze nie zobaczy. Zaufanie zmienia miejsce, czasowniki i zachowanie innych osób. [Akta postaci CDPR](https://www.cyberpunk.net/us/en/phantom-liberty) · [Projektanci poziomów o rozgałęzieniach](https://www.cdprojektred.com/en/blog/188/paths-and-possibilities-the-art-of-level-design-transcript-included)
 
-W dzielnicy z ruinami działa także targ na stadionie. Interesuje mnie to współistnienie. Po katastrofie można stracić most. Siedem lat później można odbudować most, postawić na nim bramkę i sprzedawać powrót ludziom, których rano przewieziono do pracy. Pierwsze zdarzenie wyjaśnia krajobraz. Drugie tłumaczy, kto dziś rządzi miastem. To rozróżnienie zastosowaliśmy przy budowie własnej Głębi. [CDPR o targu w Dogtown](https://press.cdprojektred.com/en/news/1306/watch-keanu-reeves-talk-cyberpunk-2077-phantom-liberty-and-take-a-tour-of-dogtown-s-black-market)
+W dzielnicy z ruinami działa także targ na stadionie. Interesuje mnie to współistnienie. Po katastrofie można stracić most. Siedem lat później można odbudować most, postawić na nim bramkę i sprzedawać powrót ludziom, których rano przewieziono do pracy. Pierwsze zdarzenie wyjaśnia krajobraz. Drugie tłumaczy, kto dziś rządzi miastem. To rozróżnienie zastosowaliśmy przy budowie własnego Brzegowa. [CDPR o targu w Dogtown](https://press.cdprojektred.com/en/news/1306/watch-keanu-reeves-talk-cyberpunk-2077-phantom-liberty-and-take-a-tour-of-dogtown-s-black-market)
 
 ## Red Dead Redemption 2. Żeby mogło zabraknąć człowieka, trzeba z nim wcześniej pobyć
 
@@ -48,11 +48,11 @@ Przy projektowaniu pierwszego zarysu zaczęliśmy od jednej powracającej czynno
 
 Po utracie Interceptora Max potrzebuje Chumbucketa, żeby zbudować Magnum Opus. Mechanik naprawia auto i ma własne wyobrażenie o jego wartości. Dla Maxa maszyna ma umożliwić ucieczkę. Dla Chumbucketa jest dziełem życia. Jeden wspólny pojazd wystarcza do wyjaśnienia, dlaczego ci ludzie znoszą swoje towarzystwo. Zmiana jego wyposażenia wpływa również na prowadzenie. To punkt odniesienia dla fizycznej strony życia po katastrofie. [Avalanche o Maxie i Chumbuckecie](https://avalanchestudios.com/stories/watch-the-mad-max-savage-road-trailer) · [Avalanche o ciężarze pojazdu](https://avalanchestudios.com/stories/watch-the-magnum-opus-come-to-life)
 
-W Głębi holownik ma dla czterech osób cztery wartości. Można go sprzedać, pracować na nim, sprowadzić czyjąś rodzinę albo odzyskać kontrolę nad przystanią. Budowanie rozbudowanego drzewa ulepszeń można odłożyć. Konflikt pojawia się już wtedy, gdy mechaniczka zapłaciła za paliwo do pierwszego kursu, a kapitan obiecał komuś drugi.
+W Brzegowie holownik ma dla czterech osób cztery wartości. Można go sprzedać, pracować na nim, sprowadzić czyjąś rodzinę albo odzyskać kontrolę nad przystanią. Budowanie rozbudowanego drzewa ulepszeń można odłożyć. Konflikt pojawia się już wtedy, gdy mechaniczka zapłaciła za paliwo do pierwszego kursu, a kapitan obiecał komuś drugi.
 
 ## Co się powtarza i gdzie kończy się podobieństwo
 
-| Pytanie dla autora | Porównanie | Decyzja dla Głębi |
+| Pytanie dla autora | Porównanie | Decyzja dla Brzegowa |
 | --- | --- | --- |
 | Po co bohater przyjmuje brudną robotę? | Michael ma dług, V i Jackie chcą awansować, Arthur pracuje dla ludzi, których uważa za rodzinę. Ekonomiczny bodziec jest wspólny, emocje za kierownicą są różne. | Iga bierze udział w kradzieży, bo chce wreszcie zarabiać na własnej łodzi. Przed komplikacją pozwalamy jej cieszyć się skokiem. |
 | Kto pamięta sukces jako krzywdę? | Trevor odczytuje napad po swojemu. Songbird i Reed inaczej oceniają ten sam obowiązek. | Osoba pozostawiona kiedyś na brzegu dziś decyduje, czy Iga ma gdzie przybić. |
