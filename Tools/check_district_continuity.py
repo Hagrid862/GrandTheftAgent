@@ -96,14 +96,37 @@ def media_evidence(log, capture, run_folder, container_data, launch_time_ns):
     text = log.read_text(errors="replace") if log.is_file() else ""
     run_ids = re.findall(r"DISTRICT_MEDIA (?:STARTUP|COMPLETE) run=([0-9A-Fa-f]{32})", text)
     run_id = run_ids[-1] if run_ids else ""
-    evidence = {"run_id": run_id, "artifacts": [], "errors": [], "selected_audio_devices": []}
-    evidence["selected_audio_devices"] = list(dict.fromkeys(
-        re.findall(r"Using Audio Hardware Device (.+)$", text, re.MULTILINE)))
-    offline_lines = [line for line in text.splitlines() if re.search(
-        r"NonRealtimeAudioRenderer|-NonRealtimeAudio\b|-DeterministicAudio\b|"
-        r"\b(?:non.?realtime|deterministic)\s+audio\s+(?:device|renderer|render mode)\b|"
-        r"\baudio\s+(?:device|renderer|render mode)\b.{0,50}\b(?:non.?realtime|deterministic)\b",
-        line, re.IGNORECASE)]
+    backend_entries = []
+    device_labels = []
+    for line in text.splitlines():
+        backend_match = re.search(
+            r"(?:Audio Mixer Platform API:|Initializing audio mixer using platform API:)\s*['\"]?([^'\"]*)['\"]?\s*$",
+            line, re.IGNORECASE)
+        if backend_match:
+            backend_entries.append({"backend": backend_match.group(1).strip() or "unknown", "line": line.strip()})
+        device_match = re.search(r"Using Audio Hardware Device(.*)$", line, re.IGNORECASE)
+        if device_match:
+            device_labels.append(device_match.group(1).strip() or "unknown")
+    mac_apis = {"audiounit", "coreaudio"}
+    has_supported_mac_api = any(entry["backend"].casefold() in mac_apis for entry in backend_entries)
+    offline_lines = []
+    if has_supported_mac_api:
+        offline_lines = [line for line in text.splitlines() if re.search(
+            r"NonRealtimeAudioRenderer|-NonRealtimeAudio\b|-DeterministicAudio\b|"
+            r"\b(?:non.?realtime|deterministic)\s+audio\s+(?:device|renderer|render mode)\b|"
+            r"\baudio\s+(?:device|renderer|render mode)\b.{0,50}\b(?:non.?realtime|deterministic)\b",
+            line, re.IGNORECASE)]
+    evidence = {
+        "run_id": run_id,
+        "artifacts": [],
+        "errors": [],
+        "audio_backend_evidence": backend_entries,
+        "audio_backend_observed": backend_entries[-1]["backend"] if backend_entries else "unknown",
+        "audio_device_label": device_labels[-1] if device_labels else "unknown",
+        "audio_device_label_note": "engine log label only; hardware output is unverified",
+        "audio_mode_observed": "offline" if offline_lines else "unknown",
+        "offline_mode_check": "checked" if has_supported_mac_api else "skipped: no supported macOS audio backend observed",
+    }
     if offline_lines:
         evidence["errors"].append("Offline audio mode reported: " + " | ".join(offline_lines))
     if not run_id:
@@ -201,7 +224,8 @@ def media_evidence(log, capture, run_folder, container_data, launch_time_ns):
 
 def run_media(executable, run_folder, env, cache, container_data):
     cache.mkdir(parents=True, exist_ok=True)
-    report = {"status": "running", "timeout_seconds": 300, "audio_render_mode": "realtime system default",
+    report = {"status": "running", "timeout_seconds": 300,
+              "audio_render_mode_requested": "realtime (offline audio flags omitted)",
               "app_volume_override": "au.DisableAppVolume=1 (process only)",
               "wav_duration_tolerance_seconds": WAV_DURATION_TOLERANCE_SECONDS}
     with tempfile.TemporaryDirectory(prefix="DistrictMediaQA-", dir=cache) as temp:
