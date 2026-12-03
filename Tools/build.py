@@ -157,12 +157,12 @@ def check_ewa(executable, folder, env):
             settings = [f'-UserDir="{capture}/profile"', f'-GameUserSettingsINI="{prefs}"',
                         f"-language={language}", "-EwaTest", f"-EwaTestProfile={profile}"]
             branch = ["-EwaMic"] if choice == "speak" else []
-            checkpoint = "Bakery" if choice == "quiet" else "Return"
+            checkpoint = "Bakery" if choice == "quiet" or variant == "-EwaRemoveBoard" else "Return"
             suffix = language + "-" + choice
-            direct = common + ["-map=/Game/Port/L_Rehearsal"] + settings + branch
+            direct = common + ["-map=/Game/Port/L_Rehearsal"] + settings + branch + ([variant] if variant else [])
             start = stage("ewa-" + suffix, common + settings + branch + ["-EwaEntryTest", f"-EwaPauseAt={checkpoint}"],
                           output, env, 240, f"EWA_TEST CHECKPOINT_PASS target={checkpoint}")
-            continued = stage("ewa-active-" + suffix, direct + ([variant] if variant else []) + [f"-EwaContinueFrom={checkpoint}"],
+            continued = stage("ewa-active-" + suffix, direct + [f"-EwaContinueFrom={checkpoint}"],
                               output, env, 240, "EWA_TEST PASS waypoint=10 phase=3")
             if f"EWA_TEST RECOVERY_PASS source={checkpoint}" not in continued.read_text(errors="replace"):
                 raise RuntimeError(f"Active checkpoint did not recover: {continued}")

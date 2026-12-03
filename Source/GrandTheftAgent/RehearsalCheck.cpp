@@ -51,20 +51,21 @@ void ARehearsalCheck::Tick(float D)
     };
     const bool Mic = FParse::Param(FCommandLine::Get(), TEXT("EwaMic"));
     const EMajaChoice ExpectedChoice = Mic ? EMajaChoice::Speak : EMajaChoice::Quiet;
+    const bool bResumingEnd = FParse::Param(FCommandLine::Get(), TEXT("EwaResume"));
+    const bool bExpectMissingBoard = FParse::Param(FCommandLine::Get(), TEXT("EwaRemoveBoard"));
     auto ValidEnd = [&]{
+        const bool bCorrectStop = bExpectMissingBoard
+            ? !Game->Board && Game->bBoardMissing && Game->bBoardAttachmentsRemoved &&
+              FCString::Strcmp(Game->Objective(), TEXT("Goal.DoneShelter")) == 0 &&
+              (bResumingEnd || bShelterVariantVerified)
+            : Game->Board && FVector::Dist2D(Game->Board->GetActorLocation(), Game->Socket) < 70;
         return Game->Progress.Step == ERehearsalStep::Done && Game->HasBusArrived() && !Game->bSaveWarning &&
-               Game->Progress.Choice == ExpectedChoice &&
-               (!FParse::Param(FCommandLine::Get(), TEXT("EwaRemoveBoard")) ||
-                FCString::Strcmp(Game->Objective(), TEXT("Goal.DoneShelter")) == 0) &&
-               Game->Maja->IsHidden() == !Mic &&
-               (!Game->Board || FVector::Dist2D(Game->Board->GetActorLocation(), Game->Socket) < 70) &&
-               (!FParse::Param(FCommandLine::Get(), TEXT("EwaRemoveBoard")) ||
-                (Game->bBoardMissing && Game->bBoardAttachmentsRemoved && bShelterVariantVerified)) &&
+               Game->Progress.Choice == ExpectedChoice && Game->Maja->IsHidden() == !Mic && bCorrectStop &&
                (!FParse::Param(FCommandLine::Get(), TEXT("EwaMoveAnchors")) || Game->bRelocatedAnchor) &&
                (!FParse::Param(FCommandLine::Get(), TEXT("EwaReplaceBoard")) || Game->bReplacedAnchor);
     };
     if (!bConfigurationValid) { Finish(false); return; }
-    if (FParse::Param(FCommandLine::Get(), TEXT("EwaResume"))) { Finish(ValidEnd()); return; }
+    if (bResumingEnd) { Finish(ValidEnd()); return; }
     Age += D;
     if (Age > 100 || RehearsalSave::Path().IsEmpty()) { Finish(false); return; }
     if (bContinueFromCheckpoint && !bRecoveryVerified)

@@ -25,6 +25,8 @@ constexpr FPortScriptLine Quiet[] = {{TEXT("Ewa"), TEXT("Quiet.Pause")}, {TEXT("
 constexpr FPortScriptLine Mic[] = {{TEXT("Maja"), TEXT("Mic.Room")}, {TEXT("Pawel"), TEXT("Mic.Heard")}};
 constexpr FPortScriptLine Children[] = {{TEXT("Lena"), TEXT("Bakery.Rain")}, {TEXT("Driver"), TEXT("Bakery.Board")},
                                {TEXT("Lena"), TEXT("Bakery.Carry")}};
+constexpr FPortScriptLine ChildrenAtShelter[] = {{TEXT("Lena"), TEXT("Bakery.Rain")},
+                                                {TEXT("Driver"), TEXT("Bakery.Meet")}};
 constexpr FPortScriptLine Mount[] = {{TEXT("Lena"), TEXT("Stop.Here")}, {TEXT("Driver"), TEXT("Stop.Tomorrow")}};
 constexpr FPortScriptLine Shelter[] = {{TEXT("Lena"), TEXT("Stop.Shelter")}, {TEXT("Driver"), TEXT("Stop.ShelterTomorrow")}};
 constexpr FPortScriptLine Detour[] = {{TEXT("Timetable"), TEXT("Timetable.Entry")}};
@@ -35,7 +37,7 @@ TConstArrayView<FPortScriptLine> Lines(ERehearsalScene Scene, bool bBoardMissing
     case ERehearsalScene::Curtain: return MakeArrayView(Room);
     case ERehearsalScene::Private: return MakeArrayView(Quiet);
     case ERehearsalScene::OnMic: return MakeArrayView(Mic);
-    case ERehearsalScene::Children: return MakeArrayView(Children);
+    case ERehearsalScene::Children: return bBoardMissing ? MakeArrayView(ChildrenAtShelter) : MakeArrayView(Children);
     case ERehearsalScene::Install: return bBoardMissing ? MakeArrayView(Shelter) : MakeArrayView(Mount);
     case ERehearsalScene::Timetable: return MakeArrayView(Detour);
     default: return {};
@@ -388,7 +390,7 @@ void ARehearsalGame::Use()
     }
     if (Scene != ERehearsalScene::None)
     {
-        if (++Page < Lines(Scene).Num())
+        if (++Page < Lines(Scene, bBoardMissing).Num())
         {
             Speak();
             return;
