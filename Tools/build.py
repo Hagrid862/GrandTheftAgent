@@ -5,6 +5,8 @@ import datetime
 import fcntl
 import json
 import os
+import plistlib
+import shutil
 from pathlib import Path
 import signal
 import subprocess
@@ -58,6 +60,31 @@ def stage(name, command, folder, env, timeout, marker=None):
         raise RuntimeError(f"{name} failed ({code}). See {log}")
     return log
 
+def check_package(executable, folder, env, drive_test):
+    common = [executable, "-RenderOffScreen", "-windowed", "-ResX=1280", "-ResY=800",
+              "-unattended", "-nosplash", "-nosound", "-stdout", "-FullStdOutLogOutput"]
+    stage("startup", common + ["-ExecCmds=quit"], folder, env, 180,
+          "Bringing World /Game/Port/L_Quayside.L_Quayside up for play")
+    if not drive_test:
+        return
+    info = plistlib.loads((executable.parents[1] / "Info.plist").read_bytes())
+    # The sandboxed .app can write screenshots in its own container.
+    cache = Path.home() / "Library/Containers" / info["CFBundleIdentifier"] / "Data/Library/Caches"
+    with tempfile.TemporaryDirectory(prefix="PortQA-", dir=cache) as temp:
+        capture = Path(temp)
+        try:
+            stage("drive", common + ["-PortDriveTest", "-UseFixedTimeStep", "-FPS=60",
+                  f'-PortScreens="{capture}"'], folder, env, 240, "PORT_DRIVE_TEST PASS")
+        finally:
+            for picture in capture.glob("*.png"):
+                shutil.copyfile(picture, folder / picture.name)
+    expected = ["01-dispatch", "02-warehouses", "03-delivery", "04-quayside", "05-missed"]
+    for name in expected:
+        screenshot = folder / (name + ".png")
+        if not screenshot.is_file() or screenshot.stat().st_size == 0:
+            raise RuntimeError(f"Missing packaged screenshot: {screenshot}")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--prepare", action="store_true", help="build editor and regenerate/reopen the level only")
@@ -100,21 +127,22 @@ def main():
         stage("reopen-map", recipe, folder, {**env, "PORT_MAP_VERIFY":"1"}, 600, "PORT_MAP_VERIFIED")
         if not args.prepare:
             archive = folder / "package"
-            stage("package", [BATCH / "RunUAT.sh", "-WaitForUATMutex", "BuildCookRun", f"-project={PROJECT}",
-                "-platform=Mac", "-clientconfig=Development", "-build", "-cook", "-stage", "-pak",
-                "-package", "-archive", f"-archivedirectory={archive}", f"-stagingdirectory={folder}/stage",
-                f'-AdditionalCookerOptions=-UserDir="{folder}/settings" {ddc}' ,
-                "-unattended", "-noP4", "-ubtargs=-NoUBA"], folder, env, 3000)
-            executable, = archive.rglob("GrandTheftAgent.app/Contents/MacOS/GrandTheftAgent")
+            # UAT parses additional cooker options a second time. A temporary
+            # path without spaces keeps user settings isolated through that parse.
+            with tempfile.TemporaryDirectory(prefix="port-cook-", dir="/private/tmp") as settings:
+                cook_options = f"-UserDir={settings} {ddc}".strip()
+                stage("package", [BATCH / "RunUAT.sh", "-WaitForUATMutex", "BuildCookRun",
+                    f"-project={PROJECT}", "-platform=Mac", "-clientconfig=Development",
+                    "-build", "-cook", "-stage", "-pak", "-package", "-archive",
+                    f"-archivedirectory={archive}", f"-stagingdirectory={folder}/stage",
+                    f"-AdditionalCookerOptions={cook_options}", "-unattended", "-noP4",
+                    "-ubtargs=-NoUBA"], folder, env, 3000)
+            matches = list(archive.rglob("GrandTheftAgent.app/Contents/MacOS/GrandTheftAgent"))
+            if len(matches) != 1:
+                raise RuntimeError(f"Expected one executable in {archive}, found {len(matches)}")
+            executable = matches[0]
             record["app"] = str(executable.parents[2])
-            common = [executable, "-RenderOffScreen", "-windowed", "-ResX=1280", "-ResY=800",
-                      "-unattended", "-nosplash", "-nosound", "-stdout", "-FullStdOutLogOutput",
-                      f"-UserDir={folder}/user"]
-            stage("startup", common + ["-ExecCmds=quit"], folder, env, 180,
-                        "Bringing World /Game/Port/L_Quayside.L_Quayside up for play")
-            if args.drive_test:
-                stage("drive", common + ["-PortDriveTest", "-UseFixedTimeStep", "-FPS=60",
-                      f"-PortScreens={folder}"], folder, env, 240, "PORT_DRIVE_TEST PASS")
+            check_package(executable, folder, env, args.drive_test)
         record["status"] = "passed"
     except (OSError, RuntimeError, subprocess.SubprocessError, KeyboardInterrupt) as exc:
         record.update(status="failed", error=str(exc))
