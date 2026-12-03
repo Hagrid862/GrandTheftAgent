@@ -30,7 +30,7 @@ Furgon rusza spod warsztatu, przecina Most Solny i wraca do portu Mostem Wagi. A
 | Pierwsze | 2,24 s | 10,38 ms | 2,24 s | 9,44 ms | 45,0 km/h |
 | Drugie | 2,24 s | 16,59 ms | 2,23 s | 16,92 ms | 45,0 km/h |
 
-Czas przeprawy obejmuje 28 m między brzegami. Pomiar profilu rozpoczął się w nowym procesie, w którym pierwsza grywalna scena pojawiła się po 1,31 s. Oba okrążenia zmieściły się w budżetach z [planu M2](plan.md). Dla tych dwóch dzielnic utrzymujemy oddzielne pakiety map i wspólne wczytanie przy starcie. Przed wykończeniem Targu powtarzamy próbę z pasażerami oraz przy przekraczaniu granicy ładowanej dzielnicy. Przekroczenie budżetu oznacza najpierw ograniczenie liczby aktywnych pojazdów lub detali i ponowny przejazd.
+Czas przeprawy obejmuje 28 m między brzegami. Pomiar profilu rozpoczął się w nowym procesie, w którym pierwsza grywalna scena pojawiła się po 1,31 s. Oba okrążenia zmieściły się w budżetach z [planu M2 dla Stanu wody](stan-wody-plan.md). Dla tych dwóch dzielnic utrzymujemy oddzielne pakiety map i wspólne wczytanie przy starcie. Przed wykończeniem Targu powtarzamy próbę z pasażerami oraz przy przekraczaniu granicy ładowanej dzielnicy. Przekroczenie budżetu oznacza najpierw ograniczenie liczby aktywnych pojazdów lub detali i ponowny przejazd.
 
 ![Plan ulic wywołany klawiszem Tab podczas jazdy przez Most Solny. Biały punkt pokazuje położenie gracza nad kanałem.](klatka-mapa.jpg)
 
