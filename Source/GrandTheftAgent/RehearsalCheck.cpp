@@ -35,6 +35,19 @@ ARehearsalCheck::ARehearsalCheck()
     }
     if (bPauseAtCheckpoint && bContinueFromCheckpoint)
         bConfigurationValid = false;
+    FString BridgeStepName;
+    const bool bPauseOnBridge = FParse::Value(FCommandLine::Get(), TEXT("EwaPauseOnBridge="), BridgeStepName) ||
+                                FParse::Param(FCommandLine::Get(), TEXT("EwaPauseOnBridge"));
+    if (bPauseOnBridge)
+    {
+        if (BridgeStepName.IsEmpty()) BridgeStepName = TEXT("Bakery");
+        ERehearsalStep BridgeStep;
+        bConfigurationValid &= ParseCheckpointStep(BridgeStepName, BridgeStep) &&
+                               FParse::Param(FCommandLine::Get(), TEXT("EwaTest")) &&
+                               !bPauseAtCheckpoint && !bContinueFromCheckpoint &&
+                               !FParse::Param(FCommandLine::Get(), TEXT("EwaResume")) &&
+                               !RehearsalSave::Path().IsEmpty();
+    }
 }
 void ARehearsalCheck::Tick(float D)
 {
@@ -52,6 +65,12 @@ void ARehearsalCheck::Tick(float D)
     const bool Mic = FParse::Param(FCommandLine::Get(), TEXT("EwaMic"));
     const EMajaChoice ExpectedChoice = Mic ? EMajaChoice::Speak : EMajaChoice::Quiet;
     const bool bResumingEnd = FParse::Param(FCommandLine::Get(), TEXT("EwaResume"));
+    FString BridgeStepName;
+    const bool bPauseOnBridge = FParse::Value(FCommandLine::Get(), TEXT("EwaPauseOnBridge="), BridgeStepName) ||
+                                FParse::Param(FCommandLine::Get(), TEXT("EwaPauseOnBridge"));
+    if (bPauseOnBridge && BridgeStepName.IsEmpty()) BridgeStepName = TEXT("Bakery");
+    ERehearsalStep BridgeStep = ERehearsalStep::Bakery;
+    if (bPauseOnBridge && !ParseCheckpointStep(BridgeStepName, BridgeStep)) { Finish(false); return; }
     const bool bReuseBoardId = FParse::Param(FCommandLine::Get(), TEXT("EwaReuseBoardId"));
     const bool bExpectMissingBoard = bReuseBoardId || FParse::Param(FCommandLine::Get(), TEXT("EwaRemoveBoard"));
     auto ValidEnd = [&]{
@@ -150,8 +169,27 @@ void ARehearsalCheck::Tick(float D)
             ++ShelterLineIndex;
         return;
     }
+    if (bPauseOnBridge && Game->Progress.Step == BridgeStep)
+    {
+        const FVector Position = Game->Ewa->GetActorLocation();
+        if (FMath::Abs(Position.X) < 65 && FMath::Abs(Position.Y) < 65)
+        {
+            FRehearsalProgress Persisted;
+            const bool bSavedProgressMatches = RehearsalSave::Load(Persisted) &&
+                Persisted.Step == Game->Progress.Step && Persisted.Choice == ExpectedChoice &&
+                Game->Progress.Choice == ExpectedChoice;
+            if (!bSavedProgressMatches || Game->bSaveWarning) { Finish(false); return; }
+            UE_LOG(LogTemp, Display,
+                   TEXT("EWA_TEST BRIDGE_CHECKPOINT step=%s choice=%s saved=1 position=%.0f,%.0f"),
+                   BridgeStep == ERehearsalStep::Bakery ? TEXT("Bakery") : TEXT("Return"),
+                   Mic ? TEXT("Speak") : TEXT("Quiet"), Position.X, Position.Y);
+            Finish(true);
+            return;
+        }
+    }
     if (Game->Progress.Step == ERehearsalStep::Done)
     {
+        if (bPauseOnBridge) { Finish(false); return; }
         if (Game->HasBusArrived()) Finish(ValidEnd());
         return;
     }
