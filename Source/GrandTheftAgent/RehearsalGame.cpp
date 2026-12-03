@@ -355,7 +355,7 @@ bool ARehearsalGame::BusWouldHitEwaAt(const FVector &BusLocation) const
     if (!Bus || !Ewa)
         return false;
     auto *BusBody = CastChecked<UPrimitiveComponent>(Bus->GetRootComponent());
-    const auto *Capsule = Ewa->GetCapsuleComponent();
+    const auto *Capsule = CastChecked<UCapsuleComponent>(Ewa->GetRootComponent());
     const FVector Position = Capsule->GetComponentLocation();
     const FVector Translation = BusLocation - Bus->GetActorLocation();
     if (Translation.IsNearlyZero())
