@@ -30,13 +30,13 @@ Podejdź do rozmówcy i naciśnij **E**. W rozmowie tym samym klawiszem przechod
 
 Install Unreal Engine 5.9.0 (Epic Games Launcher build 60738873), Xcode 27.2 (27B52) and the Metal Toolchain (27B47). Set UE_DIR if Unreal is outside /Users/Shared/Epic Games/UE_5.9. The build script selects /Applications/Xcode.app/Contents/Developer by default. It requires Python 3 and Git. The editor uses Epic's bundled PythonScriptPlugin.
 
-    python3 Tools/build.py --drive-test --profile
+    python3 Tools/build.py --drive-test --profile --ewa-test
 
 Na Macu pierwsza sesja otwiera okno 1280 × 800. Jeśli starsza wersja zapamiętała pełny ekran i aplikacja zatrzymuje się przed pojawieniem się portu, możesz wymusić okno dla jednego uruchomienia. Zastąp ścieżkę własnym położeniem pakietu.
 
     open "/ścieżka/do/GrandTheftAgent.app" --args -windowed -ResX=1280 -ResY=800
 
-Each run creates a directory under Artifacts. Its result.json names the revision and the packaged app. Open the app in Finder to play. The drive test plays both endings, files the housing appeal and drives both bridges in each language. It switches languages during the opening conversation and takes eight screenshots per language. The English log and images are in the run directory and the Polish set is in its `pl` subdirectory. The separate real-time profile checks both district packages for independent edits and measures two traversals of the same route. The human playtest uses a separate [session brief](docs/prototype-session.md).
+Each run creates a directory under Artifacts. Its result.json names the revision and the packaged app. Open the app in Finder to play. The drive test plays both endings, files the housing appeal and drives both bridges in each language. It switches languages during the opening conversation and takes eight screenshots per language. The English log and images are in the run directory and the Polish set is in its `pl` subdirectory. The separate real-time profile checks both district packages for independent edits and measures two traversals of the same route. `--ewa-test` starts on the port map, presses Q to enter Ewa's episode, and plays both choices in English and Polish. It then opens the rehearsal map directly and checks that each run resumes from the same isolated save slot. The four slot IDs are recorded in `result.json`. Logs are under `ewa/<language>/<choice>` in the run directory. The human playtests use separate [session briefs for the port episode](docs/prototype-session.md) and [Ewa's rehearsal](docs/brzegowo-2123/proba-ewy-macos.md).
 
 For just the packaged startup check, omit --drive-test and --profile. Use --cold for a separate, initially empty Unreal derived data cache. To edit the generated level, prepare the project before opening GrandTheftAgent.uproject.
 

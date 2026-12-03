@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build a fresh macOS package and exercise the default map in the packaged process."""
+"""Build the macOS package and exercise its maps in packaged processes."""
 import argparse
 import datetime
 import fcntl
@@ -15,6 +15,7 @@ import subprocess
 import sys
 import tempfile
 import time
+import uuid
 from port_data import validate_root
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -117,6 +118,49 @@ def check_package(executable, folder, env, drive_test):
                 raise RuntimeError(f"Missing packaged screenshot: {screenshot}")
 
 
+def check_ewa(executable, folder, env):
+    info = plistlib.loads((executable.parents[1] / "Info.plist").read_bytes())
+    cache = Path.home() / "Library/Containers" / info["CFBundleIdentifier"] / "Data/Library/Caches"
+    cache.mkdir(parents=True, exist_ok=True)
+    common = [executable, "-game", "-RenderOffScreen", "-windowed", "-ResX=1280", "-ResY=800",
+              "-unattended", "-nosplash", "-nosound", "-stdout",
+              "-FullStdOutLogOutput", "-UseFixedTimeStep", "-FPS=60"]
+    profiles = {}
+    for language in ("en", "pl"):
+        for choice in ("quiet", "speak"):
+            output = folder / "ewa" / language / choice
+            output.mkdir(parents=True, exist_ok=True)
+            profile = uuid.uuid4().hex
+            profiles[f"{language}/{choice}"] = profile
+            with tempfile.TemporaryDirectory(prefix="EwaQA-", dir=cache) as temp:
+                capture = Path(temp)
+                prefs = capture / "GameUserSettings.ini"
+                prefs.write_text(f"[/Script/Engine.GameUserSettings]\nVersion=5\n\n[Internationalization]\nLanguage={language}\n")
+                settings = [f'-UserDir="{capture}/profile"', f'-GameUserSettingsINI="{prefs}"',
+                            f"-language={language}", "-EwaTest", f"-EwaTestProfile={profile}"]
+                branch = ["-EwaMic"] if choice == "speak" else []
+                marker = "EWA_TEST PASS"
+                stage("ewa-" + language + "-" + choice,
+                      common + settings + ["-EwaEntryTest"] + branch, output, env, 240, marker)
+                stage("ewa-resume-" + language + "-" + choice,
+                      common + ["-map=/Game/Port/L_Rehearsal"] + settings + branch + ["-EwaResume"], output, env, 120, marker)
+                for log_name in ("ewa-" + language + "-" + choice,
+                                 "ewa-resume-" + language + "-" + choice):
+                    log = (output / (log_name + ".log")).read_text(errors="replace")
+                    if f"PORT language={language}" not in log:
+                        raise RuntimeError(f"{log_name} did not select {language}; see {output / (log_name + '.log')}")
+                    if "EWA_TEST PASS" not in log:
+                        raise RuntimeError(f"{log_name} did not finish its Ewa check")
+                entry_log = (output / ("ewa-" + language + "-" + choice + ".log")).read_text(errors="replace")
+                if "EWA_ENTRY_Q SENT from=/Game/Port/L_Quayside" not in entry_log:
+                    raise RuntimeError(f"{language}/{choice} did not enter Ewa's episode with Q")
+                for picture in capture.glob("*.png"):
+                    shutil.copyfile(picture, output / picture.name)
+    if len(set(profiles.values())) != 4:
+        raise RuntimeError("Ewa QA profile IDs must be unique")
+    return profiles
+
+
 def check_district_edits(recipe, folder, env):
     maps = {zone: ROOT / "Content/Port" / name for zone,name in
             (("port","L_Quayside.umap"),("grobla","L_Grobla.umap"))}
@@ -145,6 +189,7 @@ def main():
     parser.add_argument("--district-profile", action="store_true", help="measure repeated streamed district crossings during an active appeal")
     parser.add_argument("--prepare", action="store_true", help="build editor and regenerate/reopen the level only")
     parser.add_argument("--drive-test", action="store_true", help="play the crime episode through both endings and restart")
+    parser.add_argument("--ewa-test", action="store_true", help="exercise Ewa's packaged episode in English and Polish, both choices and saved resume")
     parser.add_argument("--cold", action="store_true", help="use a new isolated Unreal derived data cache")
     parser.add_argument("--artifacts", type=Path, default=ROOT / "Artifacts")
     args = parser.parse_args()
@@ -204,6 +249,8 @@ def main():
             executable = matches[0]
             record["app"] = str(executable.parents[2])
             check_package(executable, folder, env, args.drive_test)
+            if args.ewa_test:
+                record["ewa_profiles"] = check_ewa(executable, folder, env)
             if args.profile:
                 stage("bridge-profile", [executable, "-PortBridgeProfile", "-windowed", "-ResX=1280", "-ResY=800",
                       "-RenderOffScreen", "-NoVSync", "-ExecCmds=t.MaxFPS 0", "-unattended", "-nosound",
