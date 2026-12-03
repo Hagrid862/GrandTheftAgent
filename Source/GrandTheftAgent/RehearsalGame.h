@@ -36,7 +36,7 @@ class ARehearsalGame : public AGameModeBase
     FRehearsalProgress Progress;
     ERehearsalScene Scene = ERehearsalScene::None;
     bool bReady = false, bVoice = true, bSaveWarning = false;
-    bool bRecoveredAnchor = false, bRelocatedAnchor = false, bReplacedAnchor = false;
+    bool bBoardMissing = false, bRelocatedAnchor = false, bReplacedAnchor = false;
     UPROPERTY() TObjectPtr<APortPerson> Ewa;
     UPROPERTY() TObjectPtr<APortPerson> Maja;
     UPROPERTY() TObjectPtr<APortPerson> Lena;

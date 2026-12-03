@@ -6,6 +6,7 @@
 #include "Components/InputComponent.h"
 #include "Engine/StaticMeshActor.h"
 #include "Engine/StaticMesh.h"
+#include "Components/StaticMeshComponent.h"
 #include "EngineUtils.h"
 #include "Kismet/GameplayStatics.h"
 #include "Kismet/KismetSystemLibrary.h"
@@ -39,21 +40,50 @@ TConstArrayView<FPortScriptLine> Lines(ERehearsalScene Scene)
     }
 }
 
-AStaticMeshActor *RecoveryAnchor(UWorld *World, const TCHAR *Tag, const FVector &Location, const FVector &Scale)
+AStaticMeshActor *ReplaceTaggedBoard(UWorld *World, AActor *OldActor)
 {
-    auto *Actor = World->SpawnActor<AStaticMeshActor>(Location, FRotator::ZeroRotator);
-    auto *Cube = LoadObject<UStaticMesh>(nullptr, TEXT("/Engine/BasicShapes/Cube.Cube"));
-    if (!Actor || !Cube)
+    auto *OldMesh = Cast<AStaticMeshActor>(OldActor);
+    if (!OldMesh || !OldMesh->GetStaticMeshComponent()->GetStaticMesh())
+        return nullptr;
+    auto *NewActor = World->SpawnActor<AStaticMeshActor>(OldActor->GetActorLocation(), OldActor->GetActorRotation());
+    if (!NewActor)
+        return nullptr;
+
+    auto *OldComponent = OldMesh->GetStaticMeshComponent();
+    auto *NewComponent = NewActor->GetStaticMeshComponent();
+    NewComponent->SetStaticMesh(OldComponent->GetStaticMesh());
+    for (int32 Index = 0; Index < OldComponent->GetNumMaterials(); ++Index)
+        NewComponent->SetMaterial(Index, OldComponent->GetMaterial(Index));
+    NewComponent->SetMobility(OldComponent->Mobility);
+    NewComponent->SetCollisionProfileName(OldComponent->GetCollisionProfileName());
+    NewActor->SetActorScale3D(OldActor->GetActorScale3D());
+    NewActor->Tags = OldActor->Tags;
+
+    TArray<AActor *> AttachedActors;
+    OldActor->GetAttachedActors(AttachedActors);
+    for (AActor *Attached : AttachedActors)
+        Attached->AttachToActor(NewActor, FAttachmentTransformRules::KeepWorldTransform);
+    TArray<AActor *> NewAttachedActors;
+    NewActor->GetAttachedActors(NewAttachedActors);
+    const bool bCopiedContents = NewComponent->GetStaticMesh() == OldComponent->GetStaticMesh() &&
+                                 NewActor->Tags == OldActor->Tags && NewAttachedActors.Num() == AttachedActors.Num();
+    if (!bCopiedContents)
     {
-        if (Actor)
-            Actor->Destroy();
+        for (AActor *Attached : NewAttachedActors)
+            Attached->AttachToActor(OldActor, FAttachmentTransformRules::KeepWorldTransform);
+        NewActor->Destroy();
         return nullptr;
     }
-    Actor->GetStaticMeshComponent()->SetStaticMesh(Cube);
-    Actor->GetStaticMeshComponent()->SetMobility(EComponentMobility::Movable);
-    Actor->SetActorScale3D(Scale);
-    Actor->Tags.Add(FName(Tag));
-    return Actor;
+    OldActor->Tags.Remove(TEXT("EwaBoard"));
+    if (!OldActor->Destroy())
+    {
+        OldActor->Tags.Add(TEXT("EwaBoard"));
+        for (AActor *Attached : AttachedActors)
+            Attached->AttachToActor(OldActor, FAttachmentTransformRules::KeepWorldTransform);
+        NewActor->Destroy();
+        return nullptr;
+    }
+    return NewActor;
 }
 }
 
@@ -77,66 +107,83 @@ void ARehearsalGame::Tick(float D)
         bProtectSave = !RehearsalSave::Load(Progress);
         bSaveWarning = bProtectSave;
 #if !UE_BUILD_SHIPPING
-        if (FParse::Param(FCommandLine::Get(), TEXT("EwaRemoveBoard")))
-        {
-            for (TActorIterator<AActor> It(GetWorld()); It; ++It)
-                if (It->ActorHasTag(TEXT("EwaBoard")))
-                {
-                    It->Destroy();
-                    break;
-                }
-        }
+        const bool bRemoveBoard = FParse::Param(FCommandLine::Get(), TEXT("EwaRemoveBoard"));
         const bool bMoveAnchors = FParse::Param(FCommandLine::Get(), TEXT("EwaMoveAnchors"));
         const bool bReplaceBoard = FParse::Param(FCommandLine::Get(), TEXT("EwaReplaceBoard"));
 #endif
         TArray<AActor *> Curtains, Boards, Buses;
         for (TActorIterator<AActor> It(GetWorld()); It; ++It)
         {
-#if !UE_BUILD_SHIPPING
-            if (bMoveAnchors && (It->ActorHasTag(TEXT("EwaCurtain")) || It->ActorHasTag(TEXT("EwaBoard")) ||
-                                 It->ActorHasTag(TEXT("EwaBus"))))
-            {
-                It->SetActorLocation(It->GetActorLocation() + FVector(80, 60, 0));
-                bRelocatedAnchor = true;
-            }
-            if (bReplaceBoard && It->ActorHasTag(TEXT("EwaBoard")))
-            {
-                auto *Replacement = LoadObject<UStaticMesh>(nullptr, TEXT("/Engine/BasicShapes/Sphere.Sphere"));
-                auto *MeshActor = Cast<AStaticMeshActor>(*It);
-                if (Replacement && MeshActor)
-                {
-                    MeshActor->GetStaticMeshComponent()->SetStaticMesh(Replacement);
-                    bReplacedAnchor = true;
-                }
-            }
-#endif
             if (It->ActorHasTag(TEXT("EwaCurtain"))) Curtains.Add(*It);
             if (It->ActorHasTag(TEXT("EwaBoard"))) Boards.Add(*It);
             if (It->ActorHasTag(TEXT("EwaBus"))) Buses.Add(*It);
         }
-        auto ResolveAnchor = [&](TArray<AActor *> &Matches, const TCHAR *Tag, FVector Location, FVector Scale) -> AActor * {
-            if (Matches.Num() == 1)
-                return Matches[0];
-            for (AActor *Match : Matches)
-                Match->Destroy();
-            bRecoveredAnchor = true;
-            UE_LOG(LogTemp, Warning, TEXT("REHEARSAL anchor-recovery tag=%s cause=%s checkpoint=%d choice=%d"), Tag,
-                   Matches.IsEmpty() ? TEXT("missing") : TEXT("duplicate"), int32(Progress.Step), int32(Progress.Choice));
-            return RecoveryAnchor(GetWorld(), Tag, Location, Scale);
-        };
-        Curtain = ResolveAnchor(Curtains, TEXT("EwaCurtain"), FVector(-2750, -473, 131.5), FVector(4.08, .13, 2.15));
-        Board = ResolveAnchor(Boards, TEXT("EwaBoard"), FVector(2530, -378, 142.5), FVector(.64, .06, .55));
-        Bus = ResolveAnchor(Buses, TEXT("EwaBus"), FVector(-3430, 160, 123), FVector(5.8, 1.86, 1.52));
-        if (!Curtain || !Board || !Bus)
+        if (Curtains.Num() > 1 || Boards.Num() > 1 || Buses.Num() > 1)
         {
-            UE_LOG(LogTemp, Error, TEXT("REHEARSAL required scene anchors could not be recovered; save retained"));
-            bSaveWarning = true;
+            UE_LOG(LogTemp, Error,
+                   TEXT("REHEARSAL duplicate stable actor tag. curtain=%d board=%d bus=%d step=%d choice=%d. "
+                        "Fix the level tags. The save and all actors were left unchanged."),
+                   Curtains.Num(), Boards.Num(), Buses.Num(), int32(Progress.Step), int32(Progress.Choice));
+            bProtectSave = bSaveWarning = true;
             SetActorTickEnabled(false);
             return;
         }
+        if (Curtains.IsEmpty() || Buses.IsEmpty())
+        {
+            UE_LOG(LogTemp, Error, TEXT("REHEARSAL required actor missing. step=%d choice=%d. Save retained."),
+                   int32(Progress.Step), int32(Progress.Choice));
+            bProtectSave = bSaveWarning = true;
+            SetActorTickEnabled(false);
+            return;
+        }
+#if !UE_BUILD_SHIPPING
+        if (bRemoveBoard && Boards.Num() == 1)
+        {
+            Boards[0]->Destroy();
+            Boards.Reset();
+        }
+        if (bMoveAnchors)
+        {
+            TArray<AActor *> Anchors = Curtains;
+            Anchors.Append(Boards);
+            Anchors.Append(Buses);
+            for (AActor *Anchor : Anchors)
+                Anchor->SetActorLocation(Anchor->GetActorLocation() + FVector(80, 60, 0));
+            bRelocatedAnchor = Anchors.Num() == 3;
+        }
+        if (bReplaceBoard && Boards.Num() == 1)
+        {
+            const uint32 OldId = Boards[0]->GetUniqueID();
+            auto *Replacement = ReplaceTaggedBoard(GetWorld(), Boards[0]);
+            if (Replacement)
+            {
+                Boards.Reset();
+                for (TActorIterator<AActor> It(GetWorld()); It; ++It)
+                    if (It->ActorHasTag(TEXT("EwaBoard")))
+                        Boards.Add(*It);
+                bReplacedAnchor = Boards.Num() == 1 && Boards[0] == Replacement;
+                TArray<AActor *> AttachedActors;
+                Replacement->GetAttachedActors(AttachedActors);
+                UE_LOG(LogTemp, Display,
+                       TEXT("EWA_TEST BOARD_REPLACEMENT old_actor=%u new_actor=%u attachments=%d success=%d"), OldId,
+                       Replacement->GetUniqueID(), AttachedActors.Num(), bReplacedAnchor);
+            }
+        }
+#endif
+        if (Boards.IsEmpty())
+        {
+            bBoardMissing = true;
+            UE_LOG(LogTemp, Warning,
+                   TEXT("REHEARSAL route sign is missing. Continuing at checkpoint step=%d choice=%d without it."),
+                   int32(Progress.Step), int32(Progress.Choice));
+        }
+        Curtain = Curtains[0];
+        Bus = Buses[0];
+        Board = Boards.IsEmpty() ? nullptr : Boards[0];
         ClosedCurtain = Curtain->GetActorLocation();
         ParkedBus = Bus->GetActorLocation();
-        BoardAtBakery = Board->GetActorLocation();
+        if (Board)
+            BoardAtBakery = Board->GetActorLocation();
         Ewa->Dress(EPortRole::Ewa);
         auto Person = [&](FVector Where, EPortRole Role, double Size, float Yaw) {
             auto *P = GetWorld()->SpawnActor<APortPerson>(Where, FRotator(0, Yaw, 0));
@@ -266,7 +313,8 @@ void ARehearsalGame::Arrange(bool bResuming)
     Trail.Reset();
     Lena->SetActorEnableCollision(Step != ERehearsalStep::Return);
     Lena->SetActorLocation(Step == ERehearsalStep::Done ? LenaStop : LenaBakery);
-    Board->SetActorLocation(Step == ERehearsalStep::Done ? FVector(Socket.X, Socket.Y, 115) : BoardAtBakery);
+    if (Board)
+        Board->SetActorLocation(Step == ERehearsalStep::Done ? FVector(Socket.X, Socket.Y, 115) : BoardAtBakery);
     if (Step != ERehearsalStep::Done || bResuming)
         Bus->SetActorLocation(bResuming && Step == ERehearsalStep::Done ? FVector(BusStopX, ParkedBus.Y, ParkedBus.Z) : ParkedBus);
     if (bResuming)
@@ -293,7 +341,8 @@ void ARehearsalGame::FollowEwa()
         Lena->SetActorLocation(FVector(Foot.X, Foot.Y, 70));
         Trail.RemoveAt(0, 1, EAllowShrinking::No);
     }
-    Board->SetActorLocation(Lena->GetActorLocation() + Lena->GetActorRightVector() * 33 + FVector(0, 0, 45));
+    if (Board)
+        Board->SetActorLocation(Lena->GetActorLocation() + Lena->GetActorRightVector() * 33 + FVector(0, 0, 45));
 }
 void ARehearsalGame::Use()
 {
