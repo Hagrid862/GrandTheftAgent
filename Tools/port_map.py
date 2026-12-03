@@ -103,6 +103,15 @@ def garage():
     shutter = mesh("Warsztat Lis shutter", -335, 840, 6, 892, 34, 287, "slate", True)
     shutter.static_mesh_component.set_mobility(ue.ComponentMobility.MOVABLE)
     shutter.tags = [ue.Name("PortShutter")]
+    panel = mesh("Concession lock panel", -330, 811, 112, 415, 14, 108, "navy")
+    stripe = mesh("Lock light", -330, 799, 216, 414, 9, 8, "pinklit")
+    line1 = word("MERIDIAN   /   2123", -330, 798, 175, 30, -90)
+    line2 = word("LOKAL W ZASTAWIE", -330, 798, 126, 35, -90)
+    for part in (panel, stripe, line1, line2):
+        part.root_component.set_mobility(ue.ComponentMobility.MOVABLE)
+        keep = ue.AttachmentRule.KEEP_WORLD
+        part.attach_to_actor(shutter, "", keep, keep, keep, False)
+
     mesh("Mechanic's bench", -638, 1440, 10, 290, 95, 98, "rust", True)
     mesh("Bench top", -638, 1440, 108, 310, 110, 12, "tiles")
     for x in (-371, -295, -219):
@@ -158,15 +167,15 @@ def city():
     for row in range(2):
         for i in range(28):
             x = -9000 + i * 1170
-            y = (-1 if row else 1) * (11000 + i * 391 % 4400)
-            h = 620 + (i*367 + row*493) % 1470
+            y = (-11500 if row else 21500) + i * 391 % 2900
+            h = 1100 + (i*367 + row*493) % 2550
             width = 450 + (i*182) % 620
             mesh("Harbour skyline", x, y, -140, width, 850, h, "haze" if i%3 else "slate")
             if i%3 == 0:
                 mesh("Water tower", x+80, y, h-142, 175, 175, 198, "steel", shape="Cylinder")
             for z in range(215, int(h)-220, 350):
                 mesh("Distant window strip", x, y+(-425 if row==0 else 425), z,
-                     width*.71, 8, 54, "tiles" if i%4==0 else "glass")
+                     width*.71, 8, 54, "amberlit" if i%4==0 else "cyanlit")
     for i in range(10):
         mesh("Far quay elevator", 24000 + i%3*870, -7000+i*1490, -140,
              1150, 940, 880+i*371%1600, "haze")
@@ -208,10 +217,25 @@ def make_sky_material():
     channel.set_editor_property("g", True)
     edit.connect_material_expressions(uv, "", channel, "")
     gradient = node(ue.MaterialExpressionLinearInterpolate)
-    edit.connect_material_expressions(rgb(.068, .18, .32), "", gradient, "A")
-    edit.connect_material_expressions(rgb(.96, .64, .40), "", gradient, "B")
+    edit.connect_material_expressions(rgb(.012, .023, .074), "", gradient, "A")
+    edit.connect_material_expressions(rgb(.28, .115, .29), "", gradient, "B")
     edit.connect_material_expressions(channel, "", gradient, "Alpha")
     edit.connect_material_property(gradient, "", ue.MaterialProperty.MP_EMISSIVE_COLOR)
+    edit.recompile_material(mat)
+    assert assets.save_loaded_asset(mat, only_if_is_dirty=False)
+    return mat
+
+
+def luminous_material(name, rgb):
+    path = ROOT + "/M_" + name
+    mat = assets.load_asset(path) if assets.does_asset_exist(path) else asset_tools.create_asset(
+        "M_" + name, ROOT, ue.Material, ue.MaterialFactoryNew())
+    edit = ue.MaterialEditingLibrary
+    edit.delete_all_material_expressions(mat)
+    mat.set_editor_property("shading_model", ue.MaterialShadingModel.MSM_UNLIT)
+    c = edit.create_material_expression(mat, ue.MaterialExpressionConstant3Vector)
+    c.constant = ue.LinearColor(*rgb, 1)
+    edit.connect_material_property(c, "", ue.MaterialProperty.MP_EMISSIVE_COLOR)
     edit.recompile_material(mat)
     assert assets.save_loaded_asset(mat, only_if_is_dirty=False)
     return mat
@@ -275,8 +299,13 @@ def make_port():
     # The low parapet is both the visual edge and the driving collision boundary.
     for x in (-1690, 13990):
         mesh("End barrier", x, 0, 0, 75, 11450, 95, "rust", True)
-    for y in (-5700, 5700):
-        mesh("Quay barrier", 6150, y, 0, 15780, 75, 95, "rust", True)
+    mesh("Quay barrier", 6150, -5700, 0, 15780, 75, 95, "rust", True)
+    mesh("Meridian flood franchise", -335, 815, 451, 1030, 48, 108, "navy")
+    word("GŁĘBIA   /   2123", -335, 786, 471, 69, -90)
+    mesh("Workshop tube", -335, 790, 442, 1060, 24, 11, "pinklit")
+    for x,y,z,width in ((3990,1360,360,2600),(7660,4,445,1920),(7660,1670,355,2100)):
+        mesh("Industrial status ribbon",x,y,z,width,19,19,"cyanlit")
+
     actors.spawn_actor_from_class(ue.PlayerStart, point(-665, 310, 104))
     sky_light = actors.spawn_actor_from_class(ue.SkyLight, point(0, 0, 2000))
     fill = sky_light.get_component_by_class(ue.SkyLightComponent)
@@ -294,9 +323,13 @@ def make_port():
 
 def verify():
     filename = ue.Paths.project_content_dir() + "Port/L_Quayside.umap"
-    assert ue.EditorLoadingAndSavingUtils.load_map(filename), filename
+    world = ue.EditorLoadingAndSavingUtils.load_map(filename)
+    assert world, filename
+    levels = {lvl.get_outermost().get_name() for lvl in ue.EditorLevelUtils.get_levels(world)}
+    assert levels == {MAP, ROOT + "/L_Grobla"}, levels
     labels = [a.get_actor_label() for a in actors.get_all_level_actors()]
-    for label in ("Ferry gate lintel", "Warehouse 03", "Warsztat Lis shutter", "Radio Rysa outside broadcast van"):
+    for label in ("Ferry gate lintel", "Warehouse 03", "Warsztat Lis shutter", "Radio Rysa outside broadcast van",
+                  "MOST SOLNY", "MOST WAGI", "Basia door B14", "Grobla appeals office"):
         assert label in labels, label
     for tag in ("PortShutter", "PortOnAir"):
         tagged = [a for a in actors.get_all_level_actors() if a.actor_has_tag(tag)]
@@ -328,8 +361,16 @@ else:
     import_sounds(ue, ROOT)
     import_portraits()
     materials["sky"] = make_sky_material()
+    for name, rgb in (("cyanlit", (.08,1.35,1.55)), ("amberlit", (1.72,.69,.19)), ("pinklit", (1.76,.12,.65))):
+        materials[name] = luminous_material(name,rgb)
     for name in ("Cube", "Cylinder", "Sphere"):
         shapes[name] = assets.load_asset("/Engine/BasicShapes/" + name)
+    from grobla import build as build_grobla
+    build_grobla(mesh, word, lane)
+    assert ue.EditorLoadingAndSavingUtils.save_map(world, ROOT + "/L_Grobla")
+    world = ue.EditorLoadingAndSavingUtils.new_blank_map(False)
     make_port()
+    district = ue.EditorLevelUtils.add_level_to_world(world, ROOT + "/L_Grobla", ue.LevelStreamingAlwaysLoaded)
+    assert district, "Grobla sublevel"
     assert ue.EditorLoadingAndSavingUtils.save_map(world, MAP)
     ue.log("PORT_MAP_CREATED")

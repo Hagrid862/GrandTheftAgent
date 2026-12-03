@@ -53,7 +53,8 @@ void APortHUD::DrawHUD()
     const bool End = G->Chapter == EChapter::Home || G->Chapter == EChapter::OnAir;
     Rect(25, 23, 480, G->Talking() ? 73 : 99, Ink);
     Rect(25, 23, 5, G->Talking() ? 73 : 99, Yellow);
-    Text(TEXT("BASEN SIEDEM    /    MARTWA ZMIANA"), 43, 32, 1.04, Yellow);
+    Text(End ? TEXT("GŁĘBIA 2123    /    DWIE TABLICZKI") : TEXT("GŁĘBIA 2123    /    MARTWA ZMIANA"), 43, 32, 1.04,
+         Yellow);
     Text(G->Talking() ? FString(TEXT("Iga Lis  •  mechaniczka portowa")) : G->Objective(), 43, 58, 1.65, White);
     if (!G->Talking())
     {
@@ -78,6 +79,18 @@ void APortHUD::DrawHUD()
         default:
             break;
         }
+        if (End)
+        {
+            if (G->Appeal == EAppeal::Window)
+                Note = G->Chapter == EChapter::Home ? TEXT("Warsztat jest twój. Basia dzwoni z Grobli.")
+                                                    : TEXT("Ala zeznała w radiu. Basia czeka na Grobli.");
+            if (G->Appeal == EAppeal::Address)
+                Note = TEXT("Basia prosi o numer na blasze pod czytnikiem.");
+            if (G->Appeal == EAppeal::Submit)
+                Note = TEXT("Lokal B-14. Czytnik przypisał pustą suszarnię B-41.");
+            if (G->Appeal == EAppeal::Filed)
+                Note = TEXT("Wniosek przyjęty. Możesz zostać w mieście.");
+        }
         Text(Note, 43, 98, .90, Pale);
     }
     if (G->Talking())
@@ -85,12 +98,14 @@ void APortHUD::DrawHUD()
         const FSpokenLine Line = G->CurrentLine();
         const float Width = FMath::Min(W - 60.f, 1000.f), X = (W - Width) / 2;
         constexpr float PortraitSize = 138;
-        const float Column = Portraits ? PortraitSize + 27 : 26;
+        const bool ShowPortrait =
+            Portraits && FCString::Strcmp(Line.Who, TEXT("BASIA")) && FCString::Strcmp(Line.Who, TEXT("WAGOWNIA"));
+        const float Column = ShowPortrait ? PortraitSize + 27 : 26;
         const auto Lines = Wrap(Line.Words, Width - Column - 24, 1.72);
         const float Height = 112 + Lines.Num() * 29, Y = H - Height - 26;
         Rect(X, Y, Width, Height, Ink);
         Rect(X, Y, 5, Height, Yellow);
-        if (Portraits)
+        if (ShowPortrait)
         {
             const FString Who = Line.Who;
             const int32 Index = Who == TEXT("IGA") ? 0 : Who == TEXT("KORDA") ? 1 : Who == TEXT("ALA") ? 2 : 3;
@@ -114,9 +129,15 @@ void APortHUD::DrawHUD()
     else
     {
         const FVector Player = PC->GetPawn()->GetActorLocation();
-        const float MX = 27, MY = H - 211;
-        Rect(MX, MY, 208, 158, Ink);
-        auto Map = [&](FVector Pos) { return FVector2D(MX + 102 + Pos.Y * .015, MY + 119 - Pos.X * .0068); };
+        const bool Expanded = PC->IsInputKeyDown(EKeys::Tab);
+        const float Zoom = Expanded ? 3.15f : 1.f;
+        const float MX = Expanded ? (W - 208 * Zoom) / 2 : 27, MY = Expanded ? (H - 158 * Zoom) / 2 : H - 211;
+        Rect(MX, MY, 208 * Zoom, 158 * Zoom, Ink);
+        auto Map = [&](FVector Pos) {
+            return FVector2D(MX + (52 + Pos.Y * .0079) * Zoom, MY + (117 - Pos.X * .00615) * Zoom);
+        };
+        auto CanalA = Map({14100, 5700, 0}), CanalB = Map({-1700, 8500, 0});
+        Rect(CanalA.X, CanalA.Y, CanalB.X - CanalA.X, CanalB.Y - CanalA.Y, FLinearColor(.035, .18, .23));
         auto Road = [&](const TArray<FVector> &Points) {
             for (int i = 1; i < Points.Num(); ++i)
             {
@@ -126,12 +147,23 @@ void APortHUD::DrawHUD()
         };
         Road({{0, 0, 0}, {1580, 2080, 0}, {5310, 2080, 0}, {6750, 760, 0}, {8950, 760, 0}, {11740, 0, 0}});
         Road({{0, 0, 0}, {1600, -3480, 0}, {9050, -3480, 0}, {11740, 0, 0}});
+        Road({{1700, 2080, 0}, {1700, 13400, 0}, {11900, 13400, 0}, {11900, 2850, 0}, {13020, 1450, 0}, {11900, 0, 0}});
+        Road({{1700, 9600, 0}, {11900, 9600, 0}});
+        if (Expanded)
+        {
+            Text(TEXT("BASEN SIEDEM"), MX + 34, MY + 58, .96, Yellow);
+            Text(TEXT("GROBLA"), MX + 409, MY + 58, .96, Blue);
+            const auto NorthBridge = Map({11900, 7100, 0});
+            const auto SouthBridge = Map({1700, 7100, 0});
+            Text(TEXT("7   Most Wagi"), NorthBridge.X - 37, NorthBridge.Y + 5, .88, Blue);
+            Text(TEXT("LIS   Most Solny"), SouthBridge.X - 37, SouthBridge.Y + 5, .88, Blue);
+        }
         auto Mark = [&](FVector Where, const TCHAR *Badge, const TCHAR *Name, FLinearColor C) {
             auto Dot = Map(Where);
             Rect(Dot.X - 7, Dot.Y - 7, 15, 15, Ink);
             Text(Badge, Dot.X - 5, Dot.Y - 8, .95, C);
             FVector2D Seen;
-            if (PC->ProjectWorldLocationToScreen(Where + FVector(0, 0, 120), Seen))
+            if (!Expanded && PC->ProjectWorldLocationToScreen(Where + FVector(0, 0, 120), Seen))
             {
                 Seen /= S;
                 if (Seen.X > 90 && Seen.X < W - 90 && Seen.Y > 130 && Seen.Y < H - 105)
@@ -156,13 +188,19 @@ void APortHUD::DrawHUD()
         }
         if (G->Chapter == EChapter::Keys)
             Mark(APortGame::Garage, TEXT("W"), TEXT("Warsztat Lis"), Yellow);
+        if (End && G->Appeal != EAppeal::Filed)
+            Mark(G->AppealTarget(), G->Appeal == EAppeal::Address ? TEXT("B") : TEXT("O"),
+                 G->Appeal == EAppeal::Address ? TEXT("B-14 / zegar") : TEXT("Wagownia / odwołania"), Blue);
         auto Dot = Map(Player);
         Rect(Dot.X - 3, Dot.Y - 3, 7, 7, FLinearColor::White);
-        Text(TEXT("PORT   /   BASEN 7"), MX + 12, MY + 5, .88, Yellow);
-        Text(G->Chapter == EChapter::Choose   ? TEXT("K  Korda       R  Radio")
+        Text(Expanded ? TEXT("GŁĘBIA  /  PLAN ULIC") : TEXT("Tab   Plan ulic"), MX + 12, MY + 5, .88, Yellow);
+        Text(End                              ? (G->Appeal == EAppeal::Filed     ? TEXT("G-014   Wniosek przyjęty")
+                                                 : G->Appeal == EAppeal::Address ? TEXT("B   Klatka pod zegarem")
+                                                                                 : TEXT("O   Wagownia"))
+             : G->Chapter == EChapter::Choose ? TEXT("K  Korda       R  Radio")
              : G->Chapter == EChapter::Ledger ? TEXT("A  Ala, hala 03")
                                               : TEXT("W  Warsztat Lis"),
-             MX + 12, MY + 133, .94, White);
+             MX + 12, MY + 158 * Zoom - 25, .94, White);
         const FString Prompt = G->Prompt();
         if (!Prompt.IsEmpty())
         {
@@ -178,7 +216,7 @@ void APortHUD::DrawHUD()
              39, H - 40, 1.02, White);
         Text(End ? TEXT("R   Zagraj ponownie     Esc   Wyjdź") : TEXT("R   Od początku     Esc   Wyjdź"), W - 265,
              H - 40, 1.0, Pale);
-        if (G->Chapter == EChapter::OnAir)
+        if (G->Chapter == EChapter::OnAir && G->Appeal == EAppeal::Window && !Expanded)
         {
             Rect(W - 440, 23, 415, 80, Ink);
             Text(TEXT("●  RADIO RYSA     88,7 FM"), W - 425, 30, 1.10, Blue);
