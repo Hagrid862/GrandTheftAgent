@@ -141,7 +141,7 @@ def check_ewa(executable, folder, env):
     profiles = {}
     cases = [(language, choice, None) for language in ("en", "pl") for choice in ("quiet", "speak")]
     cases.extend((("en", "quiet", "-EwaMoveAnchors"), ("en", "speak", "-EwaReplaceBoard"),
-                  ("pl", "speak", "-EwaRemoveBoard")))
+                  ("pl", "speak", "-EwaRemoveBoard"), ("en", "quiet", "-EwaReuseBoardId")))
     for language, choice, variant in cases:
         case_id = f"{language}/{choice}"
         if variant:
@@ -234,7 +234,8 @@ def main():
     record["arguments"] = sys.argv[1:]
     record["skipped"] = {}
     for name, enabled in (("Waterline gameplay", args.drive_test), ("Ewa gameplay", args.ewa_test),
-                          ("bridge performance", args.profile), ("district performance", args.district_profile)):
+                          ("save compatibility", args.ewa_test), ("bridge performance", args.profile),
+                          ("district performance", args.district_profile)):
         if args.prepare or not enabled:
             record["skipped"][name] = "editor preparation only" if args.prepare else "option not selected"
     if args.prepare:
