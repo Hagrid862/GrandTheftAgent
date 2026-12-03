@@ -57,10 +57,10 @@ AStaticMeshActor *ReplaceTaggedBoard(UWorld *World, AActor *OldActor)
 
     auto *OldComponent = OldMesh->GetStaticMeshComponent();
     auto *NewComponent = NewActor->GetStaticMeshComponent();
+    NewComponent->SetMobility(OldComponent->Mobility);
     NewComponent->SetStaticMesh(OldComponent->GetStaticMesh());
     for (int32 Index = 0; Index < OldComponent->GetNumMaterials(); ++Index)
         NewComponent->SetMaterial(Index, OldComponent->GetMaterial(Index));
-    NewComponent->SetMobility(OldComponent->Mobility);
     NewComponent->SetCollisionProfileName(OldComponent->GetCollisionProfileName());
     NewActor->SetActorScale3D(OldActor->GetActorScale3D());
     NewActor->Tags = OldActor->Tags;
@@ -200,8 +200,8 @@ void ARehearsalGame::Tick(float D)
                 auto *Cube = LoadObject<UStaticMesh>(nullptr, TEXT("/Engine/BasicShapes/Cube.Cube"));
                 if (Prop && Cube)
                 {
-                    Prop->GetStaticMeshComponent()->SetStaticMesh(Cube);
                     Prop->GetStaticMeshComponent()->SetMobility(EComponentMobility::Movable);
+                    Prop->GetStaticMeshComponent()->SetStaticMesh(Cube);
                     Prop->SetActorScale3D(FVector(1));
                     Prop->Tags.Add(TEXT("EwaBoard"));
                     ReusedBoardTestProp = Prop;
