@@ -1,0 +1,53 @@
+Key,SourceString,pl
+Offer.Brakes,"After four, Basia. I'll get your brakes done today.","Pani Basiu, po czwartej. Hamulce zrobię jeszcze dziś."
+Offer.Customers,You've got customers already. All you need are the keys to the shop.,Klientów już masz. Jeszcze tylko klucze do warsztatu.
+Offer.Interest,Dad's been dead eight months. How long are you going to keep charging him interest?,Ojciec nie żyje od ośmiu miesięcy. Ile jeszcze będziesz mu naliczał odsetki?
+Offer.Payroll,Go see Ala at Warehouse 03. Bring me the payroll ledger at Gate 7 and I'll give you the keys back.,Jedź do Ali do trójki. Przywieź księgę wypłat pod bramę siedem. Oddam ci klucze.
+Offer.FlatKey,Let me see. The flat one too. Without it I can't even put air in a tire.,Pokaż. Ten płaski też. Bez niego nawet koła nie napompuję.
+Offer.Van,The flat one's there. The van's behind you.,Jest płaski. Furgon stoi za tobą.
+Ledger.PaperClip,"Before you give it to him, look under the paper clip. Yesterday's shift.","Zanim mu ją oddasz, zajrzyj pod spinacz. Wczorajsza zmiana."
+Ledger.FathersPay,Jan Lis. Two hundred and eighty zlotys. That's my dad.,Jan Lis. Dwieście osiemdziesiąt złotych. To mój tata.
+Ledger.Signature,That's my signature. Korda took the money. Every Friday. He even docked him for the locker.,Podpis mój. Pieniądze brał Korda. Co piątek. Za szafkę też mu potrącał.
+Ledger.LockerKey,I gave you the locker key after the funeral.,Kluczyk do szafki oddałam ci po pogrzebie.
+Ledger.Witness,I know. Rysa's recording over by the crane. They want the original. Bring it to her and I'll say it on the air.,"Wiem. Rysa nagrywa przy żurawiu. Chcą oryginału. Jak go zaniesiesz, powiem to do mikrofonu."
+Ledger.HandItOver,And Korda keeps the keys. Give me the ledger.,A klucze zostaną u Kordy. Daj mi tę księgę.
+Gate.FlatKey,Here's the flat one. Lift the door with your knee.,Masz płaski. Drzwi trzeba podnieść kolanem.
+Gate.Payroll,I know. I grew up there. I saw what Dad got paid.,Wiem. Wychowałam się tam. Widziałam wypłatę taty.
+Gate.Price,Then you know what these keys cost. Put the ledger down.,"W takim razie wiesz, ile kosztują te klucze. Kładź księgę."
+Radio.Name,Ala's on the line. Can I use your father's name?,Ala czeka na linii. Mogę podać nazwisko twojego ojca?
+Radio.Dates,First tell them when he died. Then read out how much he took home yesterday.,"Najpierw powiedz, kiedy umarł. Potem przeczytaj, ile wczoraj wziął."
+Radio.Original,I need the original. Last time I had to run a correction. People still don't believe me. Ready to go live?,Potrzebuję oryginału. Po ostatnim sprostowaniu już mi nie wierzą. Wchodzimy?
+Workshop.Open,"Basia? The shop's open. No, you don't have to thank me.","Pani Basiu? Już otwarte. Nie, proszę nie dziękować."
+WindowKeys.Phone,I called the shop. I'm glad you picked up. The Weigh House says my whole floor is empty.,"Dzwoniłam do warsztatu. Dobrze, że odebrałaś. Wagownia twierdzi, że moje piętro stoi puste."
+WindowKeys.Repairs,Your car's on my list. Let's get you back on theirs.,Pani auto jest na mojej liście. Na pani liście za chwilę też będzie porządek.
+Window.FindDoor,"Go to the pink clock. My door's straight ahead. Read me the number on the old metal plate, just below the reader.","Przejdź pod różowy zegar. Na wprost masz moje drzwi. Odczytaj starą tabliczkę, tę pod czytnikiem."
+WindowRadio.Privacy,I heard you on the radio. You were right to use your father's name. Keep mine off the air.,Słyszałam cię w radiu. Z nazwiskiem ojca mieliście rację. Mojego nie podawaj.
+WindowRadio.Appeal,I'll only use it for the appeal. What do you need me to check?,Tylko do odwołania. Co mam sprawdzić?
+Door.Numbers,"The plate says B-14. The reader says B-41. Basia, how long have you lived here?","Na blasze jest B-14. Na czytniku B-41. Pani Basiu, od kiedy pani tu mieszka?"
+Door.DryingRoom,Thirty years. Forty-one's an empty drying room. There's no lock on it.,Od trzydziestu lat. Czterdziestka jedynka to pusta suszarnia. Nawet zamka tam nie ma.
+Door.Invoice,I'll put down both numbers. I'll make the bill for the brakes out to you and attach it. You'll sign it yourself.,Wpiszę oba numery. Dołączę imienny rachunek za hamulce. Podpisze go pani sama.
+Appeal.Consent,I'll sign the bill. You can show it at the window. Keep it off the air.,Rachunek podpiszę. Zgadzam się na okazanie w okienku. Na antenę go nie daję.
+Appeal.Refusal,"Biometric scan shows unit B-41 is vacant. Under the concession, the denial stands pending review of the appeal.",Odczyt biometryczny wskazuje pusty lokal B-41. Koncesja utrzymuje odmowę do czasu rozpatrzenia odwołania.
+Appeal.PrintNumber,Then file it. Print the number. I want to hand it to the owner myself.,"To przyjmij odwołanie. Wydrukuj numer, chcę go dać do ręki właścicielce."
+Appeal.Receipt,"G-014. I'll keep it with my key. Finally, a reason to come back in the morning.",G-014. Schowam go z kluczem. Wreszcie mam po co wrócić rano.
+Radio.Broadcast,This is Radio Rysa. Jan Lis died eight months ago. Yesterday he signed the payroll again.,Tu Radio Rysa. Jan Lis zmarł osiem miesięcy temu. Wczoraj znów podpisał listę płac.
+Objective.WeighHouse,Drive to the Weigh House in Grobla,Jedź do wagowni na Grobli
+Objective.Door,Check the door under the clock,Sprawdź drzwi pod zegarem
+Objective.Appeal,File the appeal at the Weigh House,Złóż odwołanie w wagowni
+Objective.Receipt,Basia has receipt G-014,Basia ma kwit G-014
+Objective.Korda,Talk to Korda,Porozmawiaj z Kordą
+Objective.Ala,Find Ala outside Warehouse 03,Znajdź Alę pod halą 03
+Objective.Choose,Choose who gets the ledger,"Zdecyduj, komu oddasz księgę"
+Objective.Unlock,Open your father's shop,Otwórz warsztat ojca
+Objective.Home,The shop is yours again,Warsztat znów należy do ciebie
+Objective.OnAir,Radio Rysa is on the air,Radio Rysa nadaje na żywo
+Prompt.ExitVan,F   Get out,F   Wysiądź
+Prompt.Brake,Space   Brake,Spacja   Hamulec
+Prompt.Intercom,E   Answer the intercom,E   Odbierz domofon
+Prompt.Door,E   Compare the door numbers,E   Porównaj tabliczki
+Prompt.Appeal,E   File the appeal,E   Złóż odwołanie
+Prompt.Unlock,E   Open the shop,E   Otwórz warsztat
+Prompt.Ala,E   Talk to Ala,E   Porozmawiaj z Alą
+Prompt.Rysa,E   Talk to Rysa,E   Porozmawiaj z Rysą
+Prompt.Korda,E   Talk to Korda,E   Porozmawiaj z Kordą
+Prompt.EnterVan,F   Get in the van,F   Wsiądź za kierownicę

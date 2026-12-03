@@ -1,0 +1,55 @@
+Key,SourceString,pl
+Window.Title,Waterline | Głębia 2123,Stan wody | Głębia 2123
+Chapter.DeadShift,GŁĘBIA 2123    /    DEAD SHIFT,GŁĘBIA 2123    /    MARTWA ZMIANA
+Chapter.TwoDoorNumbers,GŁĘBIA 2123    /    TWO DOOR NUMBERS,GŁĘBIA 2123    /    DWIE TABLICZKI
+Character.Iga,Iga Lis  •  Port mechanic,Iga Lis  •  mechaniczka portowa
+Controls.Language,L   Polski,L   English
+Note.Ledger,Korda wants the payroll ledger. Look for the payroll office by Warehouse 03.,Korda chce księgę wypłat. Szukaj biura kadr przy hali 03.
+Note.Choose,Korda has the keys. Radio Rysa wants to go public with the payroll.,Korda ma klucze. Radio Rysa chce ujawnić listę.
+Note.Keys,You have Korda's keys. Head back to the garage where you started.,Masz klucze Kordy. Wróć do garażu przy starcie.
+Note.Home,Korda kept the ledger. The shop door is open.,Księga została u Kordy. Brama warsztatu jest otwarta.
+Note.OnAir,The payroll story aired. Korda still has the keys.,Lista poszła na antenę. Klucze nadal ma Korda.
+Note.WindowHome,The shop is yours. Basia's calling from Grobla.,Warsztat jest twój. Basia dzwoni z Grobli.
+Note.WindowOnAir,Ala spoke on the air. Basia's waiting in Grobla.,Ala zeznała w radiu. Basia czeka na Grobli.
+Note.Address,Basia wants the number on the metal plate below the reader.,Basia prosi o numer na blasze pod czytnikiem.
+Note.Submit,"Basia lives in B-14. The reader lists B-41, an empty drying room.",Lokal B-14. Czytnik przypisał pustą suszarnię B-41.
+Note.Filed,Appeal filed. You can stay in the city.,Wniosek przyjęty. Możesz zostać w mieście.
+Speaker.Phone,IGA LIS    /    ON THE PHONE WITH A CUSTOMER,IGA LIS    /    TELEFON DO KLIENTKI
+Speaker.WeighHouse,WEIGH HOUSE,WAGOWNIA
+Dialogue.HandOver,E   Hand over the ledger,E   Oddaj księgę
+Dialogue.OpenDoor,E   Lift the garage door,E   Podnieś bramę
+Dialogue.Continue,E   Continue,E   Dalej
+Dialogue.WalkAway,Backspace   Keep the ledger and leave,Backspace   Odejdź z księgą
+Dialogue.Mute,V   Mute voices,V   Wycisz głos
+Dialogue.Unmute,V   Unmute voices,V   Włącz głos
+Map.BasinSeven,BASIN SEVEN,BASEN SIEDEM
+Map.Grobla,GROBLA,GROBLA
+Map.WeighHouseBridge,7   Weigh House Bridge,7   Most Wagi
+Map.SaltBridge,LIS   Salt Bridge,LIS   Most Solny
+Map.Title,GŁĘBIA  /  STREET MAP,GŁĘBIA  /  PLAN ULIC
+Map.Show,Tab   Street map,Tab   Plan ulic
+Map.Receipt,G-014   Appeal filed,G-014   Wniosek przyjęty
+Map.Clock,B   Door under the clock,B   Klatka pod zegarem
+Map.WeighHouse,O   Weigh House,O   Wagownia
+Map.Choice,K  Korda       R  Radio,K  Korda       R  Radio
+Map.Ala,"A  Ala, Warehouse 03","A  Ala, hala 03"
+Map.Shop,W  Lis Auto Repair,W  Warsztat Lis
+Marker.Distance,{0}   {1} m,{0}   {1} m
+Marker.Van,Iga's van,Furgon Igi
+Marker.Ala,Ala / Warehouse 03,Ala / hala 03
+Marker.Korda,Korda / Gate 7,Korda / brama 7
+Marker.Radio,Radio Rysa,Radio Rysa
+Marker.Shop,Lis Auto Repair,Warsztat Lis
+Marker.Clock,B-14 / clock,B-14 / zegar
+Marker.Appeals,Weigh House / Appeals,Wagownia / odwołania
+Controls.Drive,WASD / Arrows   Drive       Space   Brake       F   Get out when stopped,WASD / strzałki   Jazda       Spacja   Hamulec       F   Wysiądź po zatrzymaniu
+Controls.Walk,WASD   Move       Mouse   Look       Shift   Run       F   Van       E   Talk,WASD   Ruch       Mysz   Rozglądaj się       Shift   Bieg       F   Furgon       E   Rozmowa
+Controls.Replay,R   Play again     Esc   Quit,R   Zagraj ponownie     Esc   Wyjdź
+Controls.Restart,R   Restart     Esc   Quit,R   Od początku     Esc   Wyjdź
+Radio.Station,●  RADIO RYSA     88.7 FM,"●  RADIO RYSA     88,7 FM"
+Radio.Death,Jan Lis died eight months ago.,Jan Lis zmarł osiem miesięcy temu.
+Radio.Signature,Yesterday he signed the payroll again.,Wczoraj znów podpisał listę płac.
+Ledger.Location,PORT AUTHORITY   /   WAREHOUSE 03,ZAKŁAD PORTOWY   /   HALA 03
+Ledger.Title,PAYROLL,LISTA WYPŁAT
+Ledger.Entry,YESTERDAY     /     JAN LIS,WCZORAJ     /     JAN LIS
+Ledger.Signature,PLN 280.00      Signed: J. Lis,"280,00 zł      Podpis: J. Lis"

@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Build a fresh macOS package and exercise the default map in the packaged process."""
 import argparse
+import csv
 import datetime
 import fcntl
 import hashlib
@@ -22,6 +23,23 @@ BATCH = ENGINE / "Build/BatchFiles"
 
 def git(*args):
     return subprocess.check_output(["git", "-C", ROOT, *args], text=True).strip()
+
+def check_text_tables():
+    for name in ("Dialog", "UI", "Signs"):
+        path = ROOT / "Content/PortText" / f"{name}.csv"
+        with path.open(encoding="utf-8-sig", newline="") as stream:
+            rows = csv.DictReader(stream)
+            if rows.fieldnames != ["Key", "SourceString", "pl"]:
+                raise ValueError(f"{path}: expected Key,SourceString,pl")
+            keys = set()
+            for row in rows:
+                if None in row or not all((value or "").strip() for value in row.values()):
+                    raise ValueError(f"{path}:{rows.line_num}: missing text or extra column")
+                if row["Key"] in keys:
+                    raise ValueError(f"{path}:{rows.line_num}: duplicate key {row['Key']}")
+                keys.add(row["Key"])
+            if not keys:
+                raise ValueError(f"{path}: empty table")
 
 def stop(process):
     # A launcher can exit before a child that ignores TERM. Signal the whole
@@ -71,19 +89,30 @@ def check_package(executable, folder, env, drive_test):
     info = plistlib.loads((executable.parents[1] / "Info.plist").read_bytes())
     # The sandboxed .app can write screenshots in its own container.
     cache = Path.home() / "Library/Containers" / info["CFBundleIdentifier"] / "Data/Library/Caches"
-    with tempfile.TemporaryDirectory(prefix="PortQA-", dir=cache) as temp:
-        capture = Path(temp)
-        try:
-            stage("drive", common + ["-PortDriveTest", "-UseFixedTimeStep", "-FPS=60",
-                  f'-PortScreens="{capture}"'], folder, env, 420, "PORT_STORY_TEST PASS")
-        finally:
-            for picture in capture.glob("*.png"):
-                shutil.copyfile(picture, folder / picture.name)
     expected = ["01-korda", "02-drive", "03-ledger", "04-garage", "05-broadcast", "06-address", "07-receipt", "08-bridges"]
-    for name in expected:
-        screenshot = folder / (name + ".png")
-        if not screenshot.is_file() or screenshot.stat().st_size == 0:
-            raise RuntimeError(f"Missing packaged screenshot: {screenshot}")
+    for language in ("en", "pl"):
+        output = folder if language == "en" else folder / "pl"
+        output.mkdir(exist_ok=True)
+        with tempfile.TemporaryDirectory(prefix="PortQA-", dir=cache) as temp:
+            capture = Path(temp)
+            previous = "pl" if language == "en" else "en"
+            prefs = capture / "GameUserSettings.ini"
+            prefs.write_text(f"[/Script/Engine.GameUserSettings]\nVersion=5\n\n[Internationalization]\nLanguage={previous}\n")
+            settings = [f'-UserDir="{capture}/profile"', f'-GameUserSettingsINI="{prefs}"']
+            try:
+                stage("previous-language", common + settings + ["-ExecCmds=quit"], output, env, 180,
+                      f"PORT language={previous}")
+                stage("drive", common + settings + [f"-language={language}", "-PortDriveTest", "-UseFixedTimeStep", "-FPS=60",
+                      f'-PortScreens="{capture}"'], output, env, 420, "PORT_STORY_TEST PASS")
+                stage("saved-language", common + settings + ["-ExecCmds=quit"], output, env, 180,
+                      f"PORT language={language}")
+            finally:
+                for picture in capture.glob("*.png"):
+                    shutil.copyfile(picture, output / picture.name)
+        for name in expected:
+            screenshot = output / (name + ".png")
+            if not screenshot.is_file() or screenshot.stat().st_size == 0:
+                raise RuntimeError(f"Missing packaged screenshot: {screenshot}")
 
 
 def check_district_edits(recipe, folder, env):
@@ -138,6 +167,7 @@ def main():
     manifest.write_text(json.dumps(record, indent=2))
     editor = ENGINE / "Binaries/Mac/UnrealEditor-Cmd"
     try:
+        check_text_tables()
         stage("editor", [BATCH / "Mac/Build.sh", "GrandTheftAgentEditor", "Mac", "Development",
                          f"-Project={PROJECT}", "-NoUBA", "-WaitMutex"], folder, env, 1200)
         recipe = [editor, PROJECT, "-run=pythonscript", f"-script={ROOT}/Tools/port_map.py",
@@ -176,7 +206,7 @@ def main():
                       "-RenderOffScreen", "-NoVSync", "-ExecCmds=t.MaxFPS 0", "-unattended", "-nosound",
                       "-stdout", "-FullStdOutLogOutput"], folder, env, 180, "GROBLA_PROFILE PASS")
         record["status"] = "passed"
-    except (OSError, RuntimeError, subprocess.SubprocessError, KeyboardInterrupt) as exc:
+    except (OSError, ValueError, RuntimeError, subprocess.SubprocessError, KeyboardInterrupt) as exc:
         record.update(status="failed", error=str(exc))
         return 1
     finally:

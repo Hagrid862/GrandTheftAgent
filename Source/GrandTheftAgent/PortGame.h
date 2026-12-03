@@ -39,7 +39,7 @@ enum class EAppeal
 struct FSpokenLine
 {
     const TCHAR *Who;
-    const TCHAR *Words;
+    FString Words;
 };
 UCLASS()
 class APortGame : public AGameModeBase
@@ -54,6 +54,7 @@ class APortGame : public AGameModeBase
     void ResetMission();
     void Cancel();
     void Voice();
+    void ToggleLanguage();
     bool Talking() const
     {
         return Scene != EScene::None;
@@ -113,6 +114,7 @@ class APortControls : public APlayerController
     void Replay();
     void Back();
     void Mute();
+    void ToggleLanguage();
     void Quit();
 };
 UCLASS()

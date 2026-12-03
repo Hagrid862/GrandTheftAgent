@@ -7,6 +7,8 @@ import unreal as ue
 
 ROOT = "/Game/Port"
 MAP = ROOT + "/L_Quayside"
+SIGN_FONT = ROOT + "/F_PortSigns"
+POLISH_GLYPHS = "ĄĆĘŁŃÓŚŹŻąćęłńóśźż"
 actors = ue.get_editor_subsystem(ue.EditorActorSubsystem)
 assets = ue.EditorAssetLibrary
 palette = {
@@ -19,6 +21,45 @@ palette = {
 }
 materials = {}
 shapes = {}
+
+def make_sign_font():
+    if assets.does_asset_exist(SIGN_FONT):
+        return assets.load_asset(SIGN_FONT)
+    # TextRender needs an offline atlas. The engine's default atlas lacks Polish letters.
+    engine_content = ue.Paths.convert_relative_path_to_full(ue.Paths.engine_content_dir())
+    source = Path(engine_content) / "Slate/Fonts/Roboto-Bold.ttf"
+    if sys.platform == "darwin":
+        # UE's Mac offline font importer looks up a PostScript name through Core Text.
+        import ctypes
+        cf = ctypes.CDLL("/System/Library/Frameworks/CoreFoundation.framework/CoreFoundation")
+        core_text = ctypes.CDLL("/System/Library/Frameworks/CoreText.framework/CoreText")
+        cf.CFURLCreateFromFileSystemRepresentation.restype = ctypes.c_void_p
+        filename = os.fsencode(source)
+        url = ctypes.c_void_p(cf.CFURLCreateFromFileSystemRepresentation(None, filename, len(filename), False))
+        core_text.CTFontManagerRegisterFontsForURL(url, 1, None)  # This editor process only.
+        cf.CFRelease(url)
+        face = "Roboto-Bold"
+    elif sys.platform == "win32":
+        import ctypes
+        assert ctypes.windll.gdi32.AddFontResourceExW(str(source), 0x10, None)  # FR_PRIVATE
+        face = "Roboto"
+    else:
+        face = str(source)  # UE's Linux importer takes a file path.
+    factory = ue.TrueTypeFontFactory()
+    options = factory.get_editor_property("import_options")
+    data = options.get_editor_property("data")
+    settings = {
+        "font_name": face, "enable_bold": True, "height": 28,
+        "chars": "".join(chr(c) for c in range(32, 127)) + POLISH_GLYPHS, "include_ascii_range": False,
+        "use_distance_field_alpha": True, "distance_field_scale_factor": 4,
+        "texture_page_width": 512, "texture_page_max_height": 512,
+    }
+    for key, value in settings.items():
+        data.set_editor_property(key, value)
+    options.set_editor_property("data", data)
+    font = asset_tools.create_asset("F_PortSigns", ROOT, ue.Font, factory)
+    assert font and assets.save_loaded_asset(font, only_if_is_dirty=False)
+    return font
 
 def point(x, y, z):
     return ue.Vector(float(x), float(y), float(z))
@@ -35,11 +76,14 @@ def mesh(label, x, y, z, length, width, height, color, solid=False, yaw=0, shape
     actor.set_actor_scale3d(point(length / 100, width / 100, height / 100))
     return actor
 
-def word(label, x, y, z, size, yaw=180):
+def word(key, x, y, z, size, yaw=180, *, invariant=False):
     actor = actors.spawn_actor_from_class(ue.TextRenderActor, point(x, y, z), ue.Rotator(yaw=yaw))
-    actor.set_actor_label(label)
+    actor.set_actor_label(key)
     comp = actor.get_component_by_class(ue.TextRenderComponent)
-    comp.set_text(label)
+    comp.set_font(sign_font)
+    text = (ue.TextLibrary.make_invariant_text(key) if invariant
+            else ue.TextLibrary.text_from_string_table("Port.Signs", key))
+    comp.set_text(text)
     comp.set_world_size(size)
     comp.set_horizontal_alignment(ue.HorizTextAligment.EHTA_CENTER)
     comp.set_text_render_color(ue.Color(r=255, g=230, b=171, a=255))
@@ -52,7 +96,7 @@ def warehouse(x, y, length, width, height, color, number):
         mesh("Roof seam", x + dx, y, height + 35, 14, width, 9, "glass")
     for dy in (-width * .27, width * .27):
         mesh("Loading door", x - length / 2 - 7, y + dy, 0, 12, 340, height * .64, "navy")
-    word(number, x - length / 2 - 18, y, height * .80, 145)
+    word(number, x - length / 2 - 18, y, height * .80, 145, invariant=True)
 
 def container(x, y, color, z=0):
     mesh("Cargo container", x, y, z, 580, 248, 255, color, True)
@@ -85,11 +129,11 @@ def lane(points, width, stripe, z):
         # Rounded junction so the pavement remains continuous at bends.
         mesh("Junction", x2, y2, z-.4, width, width, 1, "lane", shape="Cylinder")
 
-def sign(text, x, y, width, color):
+def sign(key, x, y, width, color):
     for dy in (-width*.39, width*.39):
         mesh("Sign post", x, y+dy, 0, 20, 20, 220, "steel")
     mesh("Direction board", x, y, 150, 25, width, 140, color)
-    word(text, x-16, y, 169, 82)
+    word(key, x-16, y, 169, 82)
 
 def garage():
     for x in (-821, 151):
@@ -97,7 +141,7 @@ def garage():
     mesh("Workshop rear wall", -335, 1705, 5, 1000, 40, 323, "green", True)
     mesh("Workshop roof", -335, 1252, 330, 1060, 968, 42, "navy")
     mesh("Workshop sign fascia", -335, 812, 293, 1010, 55, 116, "navy")
-    word("WARSZTAT  LIS", -335, 779, 308, 81, -90)
+    word("Garage.Shop", -335, 779, 308, 81, -90)
     for x in (-799, 129):
         mesh("Workshop door frame", x, 836, 5, 39, 68, 294, "yellow", True)
     shutter = mesh("Warsztat Lis shutter", -335, 840, 6, 892, 34, 287, "slate", True)
@@ -105,8 +149,8 @@ def garage():
     shutter.tags = [ue.Name("PortShutter")]
     panel = mesh("Concession lock panel", -330, 811, 112, 415, 14, 108, "navy")
     stripe = mesh("Lock light", -330, 799, 216, 414, 9, 8, "pinklit")
-    line1 = word("MERIDIAN   /   2123", -330, 798, 175, 30, -90)
-    line2 = word("LOKAL W ZASTAWIE", -330, 798, 126, 35, -90)
+    line1 = word("Garage.Meridian", -330, 798, 175, 30, -90)
+    line2 = word("Garage.Lien", -330, 798, 126, 35, -90)
     for part in (panel, stripe, line1, line2):
         part.root_component.set_mobility(ue.ComponentMobility.MOVABLE)
         keep = ue.AttachmentRule.KEEP_WORLD
@@ -130,7 +174,7 @@ def payroll_office():
     for x in (6880, 7020, 7160, 7300):
         mesh("Window mullion", x, 13, 150, 12, 12, 109, "navy")
     mesh("Payroll sign fascia", 7080, 18, 270, 790, 26, 107, "navy")
-    word("KADRY   /   03", 7080, 35, 285, 72, 90)
+    word("Warehouse.Payroll", 7080, 35, 285, 72, 90)
     mesh("Payroll desk top", 7100, 103, 99, 194, 70, 9, "tiles", True)
     for x in (7018, 7182):
         mesh("Desk trestle", x, 103, 7, 12, 63, 91, "green", True)
@@ -146,7 +190,7 @@ def radio_truck():
     mesh("Radio studio roof", x, y, 215, 535, 202, 15, "paper")
     mesh("Studio stripe", x, y-98, 83, 515, 4, 12, "paper")
     mesh("Radio cab glass", x+182, y-99, 139, 85, 6, 54, "glass")
-    word("RADIO  RYSA", x-53, y-102, 117, 41, -90)
+    word("Radio.Van", x-53, y-102, 117, 41, -90)
     for dx in (-167, 162):
         for dy in (-100, 100):
             wheel = mesh("Radio van tire", x+dx, y+dy, 7, 72, 72, 26, "rubber", shape="Cylinder")
@@ -156,7 +200,7 @@ def radio_truck():
     for z, span in ((470, 160), (510, 110), (545, 70)):
         mesh("Transmitter aerial", x-146, y, z, span, 10, 7, "steel")
     mesh("On air housing", x+32, y, 232, 224, 52, 70, "navy")
-    live = word("NA ANTENIE", x+32, y-30, 244, 33, -90)
+    live = word("Radio.OnAir", x+32, y-30, 244, 33, -90)
     live.root_component.set_mobility(ue.ComponentMobility.MOVABLE)
     live.tags = [ue.Name("PortOnAir")]
 
@@ -255,8 +299,8 @@ def make_port():
     lane([(-1150,0),(280,0),(1580,2080),(5310,2080),(6750,760),
           (8950,760),(11680,0),(13050,0)], 810, "yellow", 7)
     lane([(280,0),(1600,-3480),(9050,-3480),(11680,0)], 1090, "foam", 10)
-    sign("NABRZEŻE", 1350, -2010, 700, "green")
-    sign("MAGAZYNY", 1350, 1300, 670, "rust")
+    sign("Quay.Waterfront", 1350, -2010, 700, "green")
+    sign("Quay.Warehouses", 1350, 1300, 670, "rust")
     garage()
     city()
     # A continuous open waterfront and a shorter S-shaped route between sheds.
@@ -290,7 +334,7 @@ def make_port():
         mesh("Ferry gate", 11500, y, 0, 92, 92, 750, "yellow", True)
     mesh("Ferry gate lintel", 11500, 0, 750, 105, 1472, 185, "yellow")
     mesh("Number panel", 11438, 0, 750, 14, 220, 185, "navy")
-    word("7", 11426, 0, 764, 185)
+    word("7", 11426, 0, 764, 185, invariant=True)
     mesh("Ferry deck", 16020, 40, -105, 4020, 2410, 157, "navy")
     mesh("Deckhouse", 16670, 40, 52, 1440, 1650, 410, "ivory")
     mesh("Bridge windows", 15937, 40, 285, 30, 1510, 118, "glass")
@@ -301,7 +345,7 @@ def make_port():
         mesh("End barrier", x, 0, 0, 75, 11450, 95, "rust", True)
     mesh("Quay barrier", 6150, -5700, 0, 15780, 75, 95, "rust", True)
     mesh("Meridian flood franchise", -335, 815, 451, 1030, 48, 108, "navy")
-    word("GŁĘBIA   /   2123", -335, 786, 471, 69, -90)
+    word("Quay.Glebia", -335, 786, 471, 69, -90)
     mesh("Workshop tube", -335, 790, 442, 1060, 24, 11, "pinklit")
     for x,y,z,width in ((3990,1360,360,2600),(7660,4,445,1920),(7660,1670,355,2100)):
         mesh("Industrial status ribbon",x,y,z,width,19,19,"cyanlit")
@@ -334,6 +378,25 @@ def verify():
     for tag in ("PortShutter", "PortOnAir"):
         tagged = [a for a in actors.get_all_level_actors() if a.actor_has_tag(tag)]
         assert len(tagged) == 1 and tagged[0].root_component.mobility == ue.ComponentMobility.MOVABLE, tag
+    sign_keys = set()
+    for actor in actors.get_all_level_actors():
+        if isinstance(actor, ue.TextRenderActor):
+            component = actor.get_component_by_class(ue.TextRenderComponent)
+            assert component.get_editor_property("font").get_path_name() == SIGN_FONT + ".F_PortSigns"
+            text = component.get_editor_property("text")
+            if ue.TextLibrary.text_is_culture_invariant(text):
+                assert str(text) in {"01", "02", "03", "7", "G-014", "B-14", "B-41", "04.14"}, str(text)
+            else:
+                table_id, key = ue.TextLibrary.string_table_id_and_key_from_text(text)
+                assert str(table_id) == "Port.Signs", table_id
+                sign_keys.add(key)
+    assert sign_keys and sign_keys == set(ue.StringTableLibrary.get_keys_from_string_table("Port.Signs")), sign_keys
+    probe = ue.new_object(ue.TextRenderComponent)
+    probe.set_font(assets.load_asset(SIGN_FONT))
+    probe.set_world_size(100)
+    for glyph in POLISH_GLYPHS:
+        probe.set_text(ue.TextLibrary.make_invariant_text(glyph))
+        assert probe.get_text_local_size().y > 1, glyph
     assert len(actors.get_all_level_actors()) > 100
     ue.log("PORT_MAP_VERIFIED")
 
@@ -345,6 +408,7 @@ else:
     assert "Color" in [str(n) for n in ue.MaterialEditingLibrary.get_vector_parameter_names(parent)]
     asset_tools = ue.AssetToolsHelpers.get_asset_tools()
     assets.make_directory(ROOT)
+    sign_font = make_sign_font()
     for name, value in palette.items():
         path = ROOT + "/MI_" + name
         mat = assets.load_asset(path) if assets.does_asset_exist(path) else asset_tools.create_asset(
