@@ -2,6 +2,7 @@
 #include "PortVan.h"
 #include "PortPerson.h"
 #include "PortSpeech.h"
+#include "PortText.h"
 #include "PortDriveCheck.h"
 #include "Camera/CameraActor.h"
 #include "Camera/CameraComponent.h"
@@ -15,51 +16,74 @@ namespace
 {
 const FVector Start(-665, 310, 99), CarStart(5, -105, 94), BossStart(-433, 406, 99);
 const FVector Gate(11780, 390, 99), Accountant(7030, 255, 99), Reporter(9380, -3250, 99);
-using L = FSpokenLine;
-const L Offer[] = {
-    {TEXT("IGA"), TEXT("Pani Basiu, po czwartej. Hamulce zrobię jeszcze dziś.")},
-    {TEXT("KORDA"), TEXT("Klientów już masz. Jeszcze tylko klucze do warsztatu.")},
-    {TEXT("IGA"), TEXT("Ojciec nie żyje od ośmiu miesięcy. Ile jeszcze będziesz mu naliczał odsetki?")},
-    {TEXT("KORDA"), TEXT("Jedź do Ali do trójki. Przywieź księgę wypłat pod bramę siedem. Oddam ci klucze.")},
-    {TEXT("IGA"), TEXT("Pokaż. Ten płaski też. Bez niego nawet koła nie napompuję.")},
-    {TEXT("KORDA"), TEXT("Jest płaski. Furgon stoi za tobą.")}};
-const L Book[] = {
-    {TEXT("ALA"), TEXT("Zanim mu ją oddasz, zajrzyj pod spinacz. Wczorajsza zmiana.")},
-    {TEXT("IGA"), TEXT("Jan Lis. Dwieście osiemdziesiąt złotych. To mój tata.")},
-    {TEXT("ALA"), TEXT("Podpis mój. Pieniądze brał Korda. Co piątek. Za szafkę też mu potrącał.")},
-    {TEXT("IGA"), TEXT("Kluczyk do szafki oddałam ci po pogrzebie.")},
-    {TEXT("ALA"), TEXT("Wiem. Rysa nagrywa przy żurawiu. Chcą oryginału. Jak go zaniesiesz, powiem to do mikrofonu.")},
-    {TEXT("IGA"), TEXT("A klucze zostaną u Kordy. Daj mi tę księgę.")}};
-const L Boss[] = {{TEXT("KORDA"), TEXT("Masz płaski. Drzwi trzeba podnieść kolanem.")},
-                  {TEXT("IGA"), TEXT("Wiem. Wychowałam się tam. Widziałam wypłatę taty.")},
-                  {TEXT("KORDA"), TEXT("W takim razie wiesz, ile kosztują te klucze. Kładź księgę.")}};
-const L Radio[] = {
-    {TEXT("RYSA"), TEXT("Ala czeka na linii. Mogę podać nazwisko twojego ojca?")},
-    {TEXT("IGA"), TEXT("Najpierw powiedz, kiedy umarł. Potem przeczytaj, ile wczoraj wziął.")},
-    {TEXT("RYSA"), TEXT("Potrzebuję oryginału. Po ostatnim sprostowaniu już mi nie wierzą. Wchodzimy?")}};
-const L Unlock[] = {{TEXT("IGA"), TEXT("Pani Basiu? Już otwarte. Nie, proszę nie dziękować.")}};
-const L AtWindowKeys[] = {
-    {TEXT("BASIA"),
-     TEXT("Dzwoniłam do warsztatu. Dobrze, że odebrałaś. Wagownia twierdzi, że moje piętro stoi puste.")},
-    {TEXT("IGA"), TEXT("Pani auto jest na mojej liście. Na pani liście za chwilę też będzie porządek.")},
-    {TEXT("BASIA"),
-     TEXT("Przejdź pod różowy zegar. Na wprost masz moje drzwi. Odczytaj starą tabliczkę, tę pod czytnikiem.")}};
-const L AtWindowRadio[] = {
-    {TEXT("BASIA"), TEXT("Słyszałam cię w radiu. Z nazwiskiem ojca mieliście rację. Mojego nie podawaj.")},
-    {TEXT("IGA"), TEXT("Tylko do odwołania. Co mam sprawdzić?")},
-    {TEXT("BASIA"),
-     TEXT("Przejdź pod różowy zegar. Na wprost masz moje drzwi. Odczytaj starą tabliczkę, tę pod czytnikiem.")}};
-const L AtDoor[] = {
-    {TEXT("IGA"), TEXT("Na blasze jest B-14. Na czytniku B-41. Pani Basiu, od kiedy pani tu mieszka?")},
-    {TEXT("BASIA"), TEXT("Od trzydziestu lat. Czterdziestka jedynka to pusta suszarnia. Nawet zamka tam nie ma.")},
-    {TEXT("IGA"), TEXT("Wpiszę oba numery. Dołączę imienny rachunek za hamulce. Podpisze go pani sama.")}};
-const L AtSubmit[] = {
-    {TEXT("BASIA"), TEXT("Rachunek podpiszę. Zgadzam się na okazanie w okienku. Na antenę go nie daję.")},
-    {TEXT("WAGOWNIA"),
-     TEXT("Odczyt biometryczny wskazuje pusty lokal B-41. Koncesja utrzymuje odmowę do czasu rozpatrzenia odwołania.")},
-    {TEXT("IGA"), TEXT("To przyjmij odwołanie. Wydrukuj numer, chcę go dać do ręki właścicielce.")},
-    {TEXT("BASIA"), TEXT("G-014. Schowam go z kluczem. Wreszcie mam po co wrócić rano.")}};
-TConstArrayView<L> Script(EScene S)
+struct FScriptLine
+{
+    const TCHAR *Who;
+    const TCHAR *Key;
+};
+
+constexpr FScriptLine Offer[] = {
+    {TEXT("IGA"), TEXT("Offer.Brakes")},
+    {TEXT("KORDA"), TEXT("Offer.Customers")},
+    {TEXT("IGA"), TEXT("Offer.Interest")},
+    {TEXT("KORDA"), TEXT("Offer.Payroll")},
+    {TEXT("IGA"), TEXT("Offer.FlatKey")},
+    {TEXT("KORDA"), TEXT("Offer.Van")},
+};
+constexpr FScriptLine Book[] = {
+    {TEXT("ALA"), TEXT("Ledger.PaperClip")},
+    {TEXT("IGA"), TEXT("Ledger.FathersPay")},
+    {TEXT("ALA"), TEXT("Ledger.Signature")},
+    {TEXT("IGA"), TEXT("Ledger.LockerKey")},
+    {TEXT("ALA"), TEXT("Ledger.Witness")},
+    {TEXT("IGA"), TEXT("Ledger.HandItOver")},
+};
+constexpr FScriptLine Boss[] = {
+    {TEXT("KORDA"), TEXT("Gate.FlatKey")},
+    {TEXT("IGA"), TEXT("Gate.Payroll")},
+    {TEXT("KORDA"), TEXT("Gate.Price")},
+};
+constexpr FScriptLine Radio[] = {
+    {TEXT("RYSA"), TEXT("Radio.Name")},
+    {TEXT("IGA"), TEXT("Radio.Dates")},
+    {TEXT("RYSA"), TEXT("Radio.Original")},
+};
+constexpr FScriptLine Unlock[] = {
+    {TEXT("IGA"), TEXT("Workshop.Open")},
+};
+constexpr FScriptLine AtWindowKeys[] = {
+    {TEXT("BASIA"), TEXT("WindowKeys.Phone")},
+    {TEXT("IGA"), TEXT("WindowKeys.Repairs")},
+    {TEXT("BASIA"), TEXT("Window.FindDoor")},
+};
+constexpr FScriptLine AtWindowRadio[] = {
+    {TEXT("BASIA"), TEXT("WindowRadio.Privacy")},
+    {TEXT("IGA"), TEXT("WindowRadio.Appeal")},
+    {TEXT("BASIA"), TEXT("Window.FindDoor")},
+};
+constexpr FScriptLine AtDoor[] = {
+    {TEXT("IGA"), TEXT("Door.Numbers")},
+    {TEXT("BASIA"), TEXT("Door.DryingRoom")},
+    {TEXT("IGA"), TEXT("Door.Invoice")},
+};
+constexpr FScriptLine AtSubmit[] = {
+    {TEXT("BASIA"), TEXT("Appeal.Consent")},
+    {TEXT("WAGOWNIA"), TEXT("Appeal.Refusal")},
+    {TEXT("IGA"), TEXT("Appeal.PrintNumber")},
+    {TEXT("BASIA"), TEXT("Appeal.Receipt")},
+};
+
+FString DialogString(const TCHAR *Key)
+{
+    return PortText::Dialog(Key).ToString();
+}
+
+void SpeakBroadcast(bool bOnlyIfSpeaking = false)
+{
+    PortSpeech::Speak(TEXT("RYSA"), DialogString(TEXT("Radio.Broadcast")), bOnlyIfSpeaking);
+}
+
+TConstArrayView<FScriptLine> Script(EScene S)
 {
     switch (S)
     {
@@ -164,7 +188,10 @@ APortPerson *APortGame::Contact() const
 }
 FSpokenLine APortGame::CurrentLine() const
 {
-    return Talking() ? Script(Scene)[Page] : L{TEXT(""), TEXT("")};
+    if (!Talking())
+        return {TEXT(""), {}};
+    const FScriptLine &Line = Script(Scene)[Page];
+    return {Line.Who, DialogString(Line.Key)};
 }
 bool APortGame::LastLine() const
 {
@@ -295,9 +322,7 @@ void APortGame::FinishScene()
         if (OnAirLamp)
             OnAirLamp->SetActorHiddenInGame(false);
         if (bVoice)
-            PortSpeech::Speak(
-                TEXT("RYSA"),
-                TEXT("Tu Radio Rysa. Jan Lis zmarł osiem miesięcy temu. Wczoraj znów podpisał listę płac."));
+            SpeakBroadcast();
         break;
     case EScene::Unlock:
         Chapter = EChapter::Home;
@@ -405,6 +430,16 @@ void APortGame::Voice()
     else if (Talking())
         PresentLine();
 }
+void APortGame::ToggleLanguage()
+{
+    PortText::ToggleLanguage();
+    if (!bVoice)
+        return;
+    if (Talking())
+        PresentLine();
+    else if (Chapter == EChapter::OnAir && Appeal == EAppeal::Window)
+        SpeakBroadcast(true);
+}
 void APortGame::ResetMission()
 {
     if (!Iga)
@@ -446,29 +481,29 @@ FString APortGame::Objective() const
         switch (Appeal)
         {
         case EAppeal::Window:
-            return TEXT("Jedź do wagowni na Grobli");
+            return DialogString(TEXT("Objective.WeighHouse"));
         case EAppeal::Address:
-            return TEXT("Sprawdź drzwi pod zegarem");
+            return DialogString(TEXT("Objective.Door"));
         case EAppeal::Submit:
-            return TEXT("Złóż odwołanie w wagowni");
+            return DialogString(TEXT("Objective.Appeal"));
         case EAppeal::Filed:
-            return TEXT("Basia ma kwit G-014");
+            return DialogString(TEXT("Objective.Receipt"));
         }
     }
     switch (Chapter)
     {
     case EChapter::Offer:
-        return TEXT("Porozmawiaj z Kordą");
+        return DialogString(TEXT("Objective.Korda"));
     case EChapter::Ledger:
-        return TEXT("Znajdź Alę pod halą 03");
+        return DialogString(TEXT("Objective.Ala"));
     case EChapter::Choose:
-        return TEXT("Zdecyduj, komu oddasz księgę");
+        return DialogString(TEXT("Objective.Choose"));
     case EChapter::Keys:
-        return TEXT("Otwórz warsztat ojca");
+        return DialogString(TEXT("Objective.Unlock"));
     case EChapter::Home:
-        return TEXT("Warsztat znów należy do ciebie");
+        return DialogString(TEXT("Objective.Home"));
     default:
-        return TEXT("Radio Rysa nadaje na żywo");
+        return DialogString(TEXT("Objective.OnAir"));
     }
 }
 FString APortGame::Prompt() const
@@ -476,21 +511,19 @@ FString APortGame::Prompt() const
     if (!Iga)
         return {};
     if (Driving())
-        return Van->Stopped() ? TEXT("F   Wysiądź") : TEXT("Spacja   Hamulec");
+        return DialogString(Van->Stopped() ? TEXT("Prompt.ExitVan") : TEXT("Prompt.Brake"));
     if (InGroblaMission() && Appeal != EAppeal::Filed && Near(AppealTarget(), 275))
     {
         if (Appeal == EAppeal::Window)
-            return TEXT("E   Odbierz domofon");
-        return Appeal == EAppeal::Address ? TEXT("E   Porównaj tabliczki") : TEXT("E   Złóż odwołanie");
+            return DialogString(TEXT("Prompt.Intercom"));
+        return DialogString(Appeal == EAppeal::Address ? TEXT("Prompt.Door") : TEXT("Prompt.Appeal"));
     }
     if (Chapter == EChapter::Keys && Near(Garage, 285))
-        return TEXT("E   Otwórz warsztat");
+        return DialogString(TEXT("Prompt.Unlock"));
     if (auto *P = Contact(); P && Near(P->GetActorLocation(), 290))
-        return P == Ala    ? TEXT("E   Porozmawiaj z Alą")
-               : P == Rysa ? TEXT("E   Porozmawiaj z Rysą")
-                           : TEXT("E   Porozmawiaj z Kordą");
+        return DialogString(P == Ala ? TEXT("Prompt.Ala") : P == Rysa ? TEXT("Prompt.Rysa") : TEXT("Prompt.Korda"));
     if (Near(Van->GetActorLocation(), 310))
-        return TEXT("F   Wsiądź za kierownicę");
+        return DialogString(TEXT("Prompt.EnterVan"));
     return {};
 }
 void APortControls::SetupInputComponent()
@@ -501,6 +534,7 @@ void APortControls::SetupInputComponent()
     InputComponent->BindKey(EKeys::R, IE_Pressed, this, &APortControls::Replay);
     InputComponent->BindKey(EKeys::BackSpace, IE_Pressed, this, &APortControls::Back);
     InputComponent->BindKey(EKeys::V, IE_Pressed, this, &APortControls::Mute);
+    InputComponent->BindKey(EKeys::L, IE_Pressed, this, &APortControls::ToggleLanguage);
     InputComponent->BindKey(EKeys::Escape, IE_Pressed, this, &APortControls::Quit);
 }
 void APortControls::Use()
@@ -522,6 +556,10 @@ void APortControls::Back()
 void APortControls::Mute()
 {
     GetWorld()->GetAuthGameMode<APortGame>()->Voice();
+}
+void APortControls::ToggleLanguage()
+{
+    GetWorld()->GetAuthGameMode<APortGame>()->ToggleLanguage();
 }
 void APortControls::Quit()
 {

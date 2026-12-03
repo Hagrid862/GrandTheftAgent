@@ -1,9 +1,18 @@
 #include "PortGame.h"
 #include "PortPerson.h"
+#include "PortText.h"
 #include "PortVan.h"
 #include "Engine/Canvas.h"
 #include "Engine/Engine.h"
 #include "Engine/Texture2D.h"
+
+namespace
+{
+FString HUDText(const TCHAR *Key)
+{
+    return PortText::UI(Key).ToString();
+}
+}
 
 void APortHUD::BeginPlay()
 {
@@ -29,6 +38,11 @@ void APortHUD::DrawHUD()
     auto Text = [&](const FString &T, float X, float Y, float Size, FLinearColor C) {
         DrawText(T, C, X * S, Y * S, Font, Size * S);
     };
+    auto WidthOf = [&](const FString &T, float Size) {
+        float Width, Height;
+        GetTextSize(T, Width, Height, Font, Size);
+        return Width;
+    };
     auto Wrap = [&](const FString &T, float Max, float Size) {
         TArray<FString> Words, Lines;
         T.ParseIntoArrayWS(Words);
@@ -36,9 +50,7 @@ void APortHUD::DrawHUD()
         for (const FString &Word : Words)
         {
             const FString Candidate = Row.IsEmpty() ? Word : Row + TEXT(" ") + Word;
-            float TW, TH;
-            GetTextSize(Candidate, TW, TH, Font, Size);
-            if (!Row.IsEmpty() && TW > Max)
+            if (!Row.IsEmpty() && WidthOf(Candidate, Size) > Max)
             {
                 Lines.Add(Row);
                 Row = Word;
@@ -50,49 +62,60 @@ void APortHUD::DrawHUD()
             Lines.Add(Row);
         return Lines;
     };
-    const bool End = G->Chapter == EChapter::Home || G->Chapter == EChapter::OnAir;
-    Rect(25, 23, 480, G->Talking() ? 73 : 99, Ink);
-    Rect(25, 23, 5, G->Talking() ? 73 : 99, Yellow);
-    Text(End ? TEXT("GŁĘBIA 2123    /    DWIE TABLICZKI") : TEXT("GŁĘBIA 2123    /    MARTWA ZMIANA"), 43, 32, 1.04,
-         Yellow);
-    Text(G->Talking() ? FString(TEXT("Iga Lis  •  mechaniczka portowa")) : G->Objective(), 43, 58, 1.65, White);
+    const bool End = G->InGroblaMission();
+    const FString Chapter = HUDText(End ? TEXT("Chapter.TwoDoorNumbers") : TEXT("Chapter.DeadShift"));
+    const FString Objective = G->Talking() ? HUDText(TEXT("Character.Iga")) : G->Objective();
+    const FString Language = HUDText(TEXT("Controls.Language"));
+    const TCHAR *NoteKey = nullptr;
     if (!G->Talking())
     {
-        FString Note;
         switch (G->Chapter)
         {
         case EChapter::Ledger:
-            Note = TEXT("Korda chce księgę wypłat. Szukaj biura kadr przy hali 03.");
+            NoteKey = TEXT("Note.Ledger");
             break;
         case EChapter::Choose:
-            Note = TEXT("Korda ma klucze. Radio Rysa chce ujawnić listę.");
+            NoteKey = TEXT("Note.Choose");
             break;
         case EChapter::Keys:
-            Note = TEXT("Masz klucze Kordy. Wróć do garażu przy starcie.");
+            NoteKey = TEXT("Note.Keys");
             break;
         case EChapter::Home:
-            Note = TEXT("Księga została u Kordy. Brama warsztatu jest otwarta.");
-            break;
         case EChapter::OnAir:
-            Note = TEXT("Lista poszła na antenę. Klucze nadal ma Korda.");
+            switch (G->Appeal)
+            {
+            case EAppeal::Window:
+                NoteKey = G->Chapter == EChapter::Home ? TEXT("Note.WindowHome") : TEXT("Note.WindowOnAir");
+                break;
+            case EAppeal::Address:
+                NoteKey = TEXT("Note.Address");
+                break;
+            case EAppeal::Submit:
+                NoteKey = TEXT("Note.Submit");
+                break;
+            case EAppeal::Filed:
+                NoteKey = TEXT("Note.Filed");
+                break;
+            default:
+                NoteKey = G->Chapter == EChapter::Home ? TEXT("Note.Home") : TEXT("Note.OnAir");
+                break;
+            }
             break;
         default:
             break;
         }
-        if (End)
-        {
-            if (G->Appeal == EAppeal::Window)
-                Note = G->Chapter == EChapter::Home ? TEXT("Warsztat jest twój. Basia dzwoni z Grobli.")
-                                                    : TEXT("Ala zeznała w radiu. Basia czeka na Grobli.");
-            if (G->Appeal == EAppeal::Address)
-                Note = TEXT("Basia prosi o numer na blasze pod czytnikiem.");
-            if (G->Appeal == EAppeal::Submit)
-                Note = TEXT("Lokal B-14. Czytnik przypisał pustą suszarnię B-41.");
-            if (G->Appeal == EAppeal::Filed)
-                Note = TEXT("Wniosek przyjęty. Możesz zostać w mieście.");
-        }
-        Text(Note, 43, 98, .90, Pale);
     }
+    const FString Note = NoteKey ? HUDText(NoteKey) : FString();
+    const float LanguageWidth = WidthOf(Language, 1.f);
+    const float CardWidth = FMath::Max(480.f, 36.f + FMath::Max3(WidthOf(Chapter, 1.04f) + 32.f + LanguageWidth,
+                                                                 WidthOf(Objective, 1.65f), WidthOf(Note, .90f)));
+    Rect(25, 23, CardWidth, G->Talking() ? 73 : 99, Ink);
+    Rect(25, 23, 5, G->Talking() ? 73 : 99, Yellow);
+    Text(Chapter, 43, 32, 1.04, Yellow);
+    Text(Language, 25 + CardWidth - 18 - LanguageWidth, 32, 1.f, White);
+    Text(Objective, 43, 58, 1.65, White);
+    if (!Note.IsEmpty())
+        Text(Note, 43, 98, .90, Pale);
     if (G->Talking())
     {
         const FSpokenLine Line = G->CurrentLine();
@@ -114,17 +137,20 @@ void APortHUD::DrawHUD()
                         (Index / 2) * .5f + .002f, .496f, .496f, FLinearColor::White, BLEND_Opaque);
         }
         const bool PhoneCall = (G->Scene == EScene::Offer && G->Page == 0) || G->Scene == EScene::Unlock;
-        Text(PhoneCall ? TEXT("IGA LIS    /    TELEFON DO KLIENTKI") : Line.Who, X + Column, Y + 12, 1.25, Yellow);
+        const FString Speaker = PhoneCall ? HUDText(TEXT("Speaker.Phone"))
+                                : FCString::Strcmp(Line.Who, TEXT("WAGOWNIA")) == 0 ? HUDText(TEXT("Speaker.WeighHouse"))
+                                                                                   : FString(Line.Who);
+        Text(Speaker, X + Column, Y + 12, 1.25, Yellow);
         for (int i = 0; i < Lines.Num(); ++i)
             Text(Lines[i], X + Column, Y + 44 + i * 29, 1.72, White);
         const bool Choice = G->Scene == EScene::Korda || G->Scene == EScene::Radio;
-        const TCHAR *Next = Choice && G->LastLine()      ? TEXT("E   Oddaj księgę")
-                            : G->Scene == EScene::Unlock ? TEXT("E   Podnieś bramę")
-                                                         : TEXT("E   Dalej");
+        const FString Next = HUDText(Choice && G->LastLine() ? TEXT("Dialogue.HandOver")
+                                : G->Scene == EScene::Unlock ? TEXT("Dialogue.OpenDoor") : TEXT("Dialogue.Continue"));
         Text(Next, X + Column, Y + Height - 37, 1.14, White);
         if (Choice)
-            Text(TEXT("Backspace   Odejdź z księgą"), X + Column + 195, Y + Height - 37, 1.12, Pale);
-        Text(G->bVoice ? TEXT("V   Wycisz głos") : TEXT("V   Włącz głos"), X + Width - 160, Y + Height - 37, 1.0, Pale);
+            Text(HUDText(TEXT("Dialogue.WalkAway")), X + Column + WidthOf(Next, 1.14f) + 30, Y + Height - 37, 1.12, Pale);
+        const FString Voice = HUDText(G->bVoice ? TEXT("Dialogue.Mute") : TEXT("Dialogue.Unmute"));
+        Text(Voice, X + Width - 24 - WidthOf(Voice, 1.f), Y + Height - 37, 1.0, Pale);
     }
     else
     {
@@ -151,14 +177,15 @@ void APortHUD::DrawHUD()
         Road({{1700, 9600, 0}, {11900, 9600, 0}});
         if (Expanded)
         {
-            Text(TEXT("BASEN SIEDEM"), MX + 34, MY + 58, .96, Yellow);
-            Text(TEXT("GROBLA"), MX + 409, MY + 58, .96, Blue);
+            Text(HUDText(TEXT("Map.BasinSeven")), MX + 34, MY + 58, .96, Yellow);
+            Text(HUDText(TEXT("Map.Grobla")), MX + 409, MY + 58, .96, Blue);
             const auto NorthBridge = Map({11900, 7100, 0});
             const auto SouthBridge = Map({1700, 7100, 0});
-            Text(TEXT("7   Most Wagi"), NorthBridge.X - 37, NorthBridge.Y + 5, .88, Blue);
-            Text(TEXT("LIS   Most Solny"), SouthBridge.X - 37, SouthBridge.Y + 5, .88, Blue);
+            const FString NorthLabel = HUDText(TEXT("Map.WeighHouseBridge")), SouthLabel = HUDText(TEXT("Map.SaltBridge"));
+            Text(NorthLabel, NorthBridge.X - WidthOf(NorthLabel, .88f) / 2, NorthBridge.Y + 5, .88, Blue);
+            Text(SouthLabel, SouthBridge.X - WidthOf(SouthLabel, .88f) / 2, SouthBridge.Y + 5, .88, Blue);
         }
-        auto Mark = [&](FVector Where, const TCHAR *Badge, const TCHAR *Name, FLinearColor C, bool WorldMarker = true) {
+        auto Mark = [&](FVector Where, const TCHAR *Badge, const TCHAR *NameKey, FLinearColor C, bool WorldMarker = true) {
             auto Dot = Map(Where);
             Rect(Dot.X - 7, Dot.Y - 7, 15, 15, Ink);
             Text(Badge, Dot.X - 5, Dot.Y - 8, .95, C);
@@ -169,71 +196,67 @@ void APortHUD::DrawHUD()
                 if (Seen.X > 90 && Seen.X < W - 90 && Seen.Y > 130 && Seen.Y < H - 105)
                 {
                     const int Metres = FMath::RoundToInt32(FVector::Dist2D(Player, Where) / 100.);
-                    FString Label = FString::Printf(TEXT("%s   %d m"), Name, Metres);
-                    float TW, TH;
-                    GetTextSize(Label, TW, TH, Font, 1.05);
-                    Rect(Seen.X - TW / 2 - 7, Seen.Y - 4, TW + 14, 24, Ink);
-                    Text(Label, Seen.X - TW / 2, Seen.Y, 1.05, C);
+                    const FString Label = FText::Format(PortText::UI(TEXT("Marker.Distance")), PortText::UI(NameKey),
+                                                        FText::AsNumber(Metres)).ToString();
+                    const float TW = WidthOf(Label, 1.05f);
+                    const float Left = FMath::Clamp(float(Seen.X) - TW / 2, 14.f, W - TW - 14.f);
+                    Rect(Left - 7, Seen.Y - 4, TW + 14, 24, Ink);
+                    Text(Label, Left, Seen.Y, 1.05, C);
                 }
             }
         };
         if (!G->Driving())
-            Mark(G->Van->GetActorLocation(), TEXT("F"), TEXT("Furgon Igi"), Pale,
+            Mark(G->Van->GetActorLocation(), TEXT("F"), TEXT("Marker.Van"), Pale,
                  FVector::DistSquared2D(Player, G->Van->GetActorLocation()) < FMath::Square(1800.));
         if (G->Chapter == EChapter::Ledger)
-            Mark(G->Ala->GetActorLocation(), TEXT("A"), TEXT("Ala / hala 03"), Yellow);
+            Mark(G->Ala->GetActorLocation(), TEXT("A"), TEXT("Marker.Ala"), Yellow);
         if (G->Chapter == EChapter::Choose)
         {
-            Mark(G->Korda->GetActorLocation(), TEXT("K"), TEXT("Korda / brama 7"), Yellow);
-            Mark(G->Rysa->GetActorLocation(), TEXT("R"), TEXT("Radio Rysa"), Blue);
+            Mark(G->Korda->GetActorLocation(), TEXT("K"), TEXT("Marker.Korda"), Yellow);
+            Mark(G->Rysa->GetActorLocation(), TEXT("R"), TEXT("Marker.Radio"), Blue);
         }
         if (G->Chapter == EChapter::Keys)
-            Mark(APortGame::Garage, TEXT("W"), TEXT("Warsztat Lis"), Yellow);
+            Mark(APortGame::Garage, TEXT("W"), TEXT("Marker.Shop"), Yellow);
         if (End && G->Appeal != EAppeal::Filed)
             Mark(G->AppealTarget(), G->Appeal == EAppeal::Address ? TEXT("B") : TEXT("O"),
-                 G->Appeal == EAppeal::Address ? TEXT("B-14 / zegar") : TEXT("Wagownia / odwołania"), Blue);
+                 G->Appeal == EAppeal::Address ? TEXT("Marker.Clock") : TEXT("Marker.Appeals"), Blue);
         auto Dot = Map(Player);
         Rect(Dot.X - 3, Dot.Y - 3, 7, 7, FLinearColor::White);
-        Text(Expanded ? TEXT("GŁĘBIA  /  PLAN ULIC") : TEXT("Tab   Plan ulic"), MX + 12, MY + 5, .88, Yellow);
-        Text(End                              ? (G->Appeal == EAppeal::Filed     ? TEXT("G-014   Wniosek przyjęty")
-                                                 : G->Appeal == EAppeal::Address ? TEXT("B   Klatka pod zegarem")
-                                                                                 : TEXT("O   Wagownia"))
-             : G->Chapter == EChapter::Choose ? TEXT("K  Korda       R  Radio")
-             : G->Chapter == EChapter::Ledger ? TEXT("A  Ala, hala 03")
-                                              : TEXT("W  Warsztat Lis"),
-             MX + 12, MY + 158 * Zoom - 25, .94, White);
+        Text(HUDText(Expanded ? TEXT("Map.Title") : TEXT("Map.Show")), MX + 12, MY + 5, .88, Yellow);
+        const TCHAR *Legend = End ? (G->Appeal == EAppeal::Filed ? TEXT("Map.Receipt")
+                                     : G->Appeal == EAppeal::Address ? TEXT("Map.Clock") : TEXT("Map.WeighHouse"))
+                              : G->Chapter == EChapter::Choose ? TEXT("Map.Choice")
+                              : G->Chapter == EChapter::Ledger ? TEXT("Map.Ala") : TEXT("Map.Shop");
+        Text(HUDText(Legend), MX + 12, MY + 158 * Zoom - 25, .94, White);
         const FString Prompt = G->Prompt();
         if (!Prompt.IsEmpty())
         {
-            float TW, TH;
-            GetTextSize(Prompt, TW, TH, Font, 1.43);
+            const float TW = WidthOf(Prompt, 1.43f);
             Rect((W - TW) / 2 - 15, H - 111, TW + 30, 46, Ink);
             Text(Prompt, (W - TW) / 2, H - 101, 1.43, Yellow);
         }
         Rect(25, H - 46, W - 50, 31, Ink);
-        Text(G->Driving()
-                 ? TEXT("WASD / strzałki   Jazda       Spacja   Hamulec       F   Wysiądź po zatrzymaniu")
-                 : TEXT("WASD   Ruch       Mysz   Rozglądaj się       Shift   Bieg       F   Furgon       E   Rozmowa"),
-             39, H - 40, 1.02, White);
-        Text(G->Appeal == EAppeal::Filed ? TEXT("R   Zagraj ponownie     Esc   Wyjdź")
-                                         : TEXT("R   Od początku     Esc   Wyjdź"),
-             W - 265, H - 40, 1.0, Pale);
+        Text(HUDText(G->Driving() ? TEXT("Controls.Drive") : TEXT("Controls.Walk")), 39, H - 40, 1.02, White);
+        const FString Restart = HUDText(G->Appeal == EAppeal::Filed ? TEXT("Controls.Replay") : TEXT("Controls.Restart"));
+        Text(Restart, W - 39 - WidthOf(Restart, 1.f), H - 40, 1.0, Pale);
         if (G->Chapter == EChapter::OnAir && G->Appeal == EAppeal::Window && !Expanded)
         {
             Rect(W - 440, 23, 415, 80, Ink);
-            Text(TEXT("●  RADIO RYSA     88,7 FM"), W - 425, 30, 1.10, Blue);
-            Text(TEXT("Jan Lis zmarł osiem miesięcy temu."), W - 425, 55, 1.2, White);
-            Text(TEXT("Wczoraj znów podpisał listę płac."), W - 425, 77, 1.2, White);
+            Text(HUDText(TEXT("Radio.Station")), W - 425, 30, 1.10, Blue);
+            Text(HUDText(TEXT("Radio.Death")), W - 425, 55, 1.2, White);
+            Text(HUDText(TEXT("Radio.Signature")), W - 425, 77, 1.2, White);
         }
     }
     if (G->Scene == EScene::Ledger && G->Page >= 1)
     {
-        const float X = (W - 307) / 2;
-        Rect(X, 130, 307, 142, FLinearColor(.9, .83, .65, .98));
-        Text(TEXT("ZAKŁAD PORTOWY   /   HALA 03"), X + 15, 143, .96, Ink);
-        Text(TEXT("LISTA WYPŁAT"), X + 15, 165, 1.45, Ink);
-        Rect(X + 15, 198, 276, 2, Ink);
-        Text(TEXT("WCZORAJ     /     JAN LIS"), X + 15, 207, 1.2, Ink);
-        Text(TEXT("280,00 zł      Podpis: J. Lis"), X + 15, 238, 1.17, Ink);
+        const FString Location = HUDText(TEXT("Ledger.Location")), Signature = HUDText(TEXT("Ledger.Signature"));
+        const float Width = FMath::Max3(307.f, WidthOf(Location, .96f) + 30.f, WidthOf(Signature, 1.17f) + 30.f);
+        const float X = (W - Width) / 2;
+        Rect(X, 130, Width, 142, FLinearColor(.9, .83, .65, .98));
+        Text(Location, X + 15, 143, .96, Ink);
+        Text(HUDText(TEXT("Ledger.Title")), X + 15, 165, 1.45, Ink);
+        Rect(X + 15, 198, Width - 30, 2, Ink);
+        Text(HUDText(TEXT("Ledger.Entry")), X + 15, 207, 1.2, Ink);
+        Text(Signature, X + 15, 238, 1.17, Ink);
     }
 }

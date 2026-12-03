@@ -1,7 +1,9 @@
 #include "PortDriveCheck.h"
 #include "PortGame.h"
 #include "PortPerson.h"
+#include "PortText.h"
 #include "PortVan.h"
+#include "Components/TextRenderComponent.h"
 #include "Engine/Engine.h"
 #include "Engine/GameViewportClient.h"
 #include "GameFramework/PlayerController.h"
@@ -154,6 +156,29 @@ void APortDriveCheck::Tick(float D)
             Fail(TEXT("initial world"));
             return;
         }
+        if (Run == 0 && (Frames == 8 || Frames == 22 || Frames == 40))
+        {
+            FString StartLanguage;
+            FParse::Value(FCommandLine::Get(), TEXT("language="), StartLanguage);
+            const bool StartedPolish = StartLanguage.StartsWith(TEXT("pl"));
+            const bool ExpectPolish = Frames == 22 ? !StartedPolish : StartedPolish;
+            const auto* Sign = G->OnAirLamp->FindComponentByClass<UTextRenderComponent>();
+            const FString Subtitle(G->CurrentLine().Words);
+            if (PortText::IsPolish() != ExpectPolish || !Sign ||
+                Sign->Text.ToString() != (ExpectPolish ? TEXT("NA ANTENIE") : TEXT("ON AIR")) ||
+                !Subtitle.Contains(ExpectPolish ? TEXT("hamulce") : TEXT("brakes")) ||
+                !G->Objective().Contains(ExpectPolish ? TEXT("Kordą") : TEXT("Korda")) ||
+                !PortText::UI(TEXT("Window.Title")).ToString().StartsWith(ExpectPolish ? TEXT("Stan wody") : TEXT("Waterline")))
+            {
+                UE_LOG(LogTemp, Error, TEXT("PORT language pl=%d subtitle=%s objective=%s sign=%s title=%s"),
+                       PortText::IsPolish(), *Subtitle, *G->Objective(), Sign ? *Sign->Text.ToString() : TEXT("(missing)"),
+                       *PortText::UI(TEXT("Window.Title")).ToString());
+                Fail(TEXT("language, opening subtitle, objective, title or cooked sign"));
+                return;
+            }
+        }
+        if (Run == 0 && (Frames == 12 || Frames == 30 || Frames == 14 || Frames == 32))
+            Key(PC, EKeys::L, Frames == 12 || Frames == 30);
         if (Run == 0 && Frames == 55)
             Photo(TEXT("01-korda"));
         if (Age > .95)
