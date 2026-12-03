@@ -2,6 +2,8 @@
 
 Drugi tydzień. Na Koronie otwiera się salon Splotu. Na wystawie nowa ręka podpisuje imiona przechodniów. Marta kreśli palcem na szybie swoje imię. Zaczyna od dużego M, spod ostatniej litery ciągnie kreskę w lewo. Proteza na wystawie robi to samo. Przez ten rozdział to ona wybiera klientów i robotę, a Iga pracuje u niej.
 
+[Nowe misje tego rozdziału i ich miejsce w historii](../rozszerzenie/glowna-1-4.md#rozdzial-3)
+
 ### G025. Czucie w palcach
 
 Gracz podaje Marcie niemal identyczne części do zasobnika. W połowie pracy wygasa abonament jej mechanicznej dłoni. Marta prosi o wyjęcie monety z wózka. Splot proponuje przywrócić czucie w zamian za nagrania ruchu. Marta sama odmawia. Iga może wyłożyć gotówkę na prywatny montaż albo przyrzec jej pierwszy płatny kurs po finale. Umowę zapisują kredą na burcie.

@@ -2,6 +2,8 @@
 
 Piątek rano. Za tydzień wygasa opcja Mazura na prywatny przewóz. Za trzydzieści kilka godzin wyjdzie w morze „Gryf” z całą „Wandą” przy burcie. Od tej chwili zmiana pory dnia następuje po wspólnej odprawie. Swobodne chodzenie po mieście nigdy samo nie pozbawi ludzi ostatniego rejsu.
 
+[Nowe misje tego rozdziału i ich miejsce w historii](../rozszerzenie/glowna-5-8.md#rozdzial-6)
+
 ### G061. Według rozkładu
 
 Przy tych samych bramkach, przy których gracz kasował bilet w G002, Iga czeka z rodzinami. Może podejść do bariery albo zostać z dziećmi przy szybie. Piątkowy prom mija przystanek z podniesionym trapem. Elżbieta zmieniła kurs po obejrzeniu ujęcia Sawickiego i wpłynięciu listy chętnych do zejścia. Chce mieć pełną obsadę przy odprawie. Ludzie są wciąż na barce, a pieniądze za dwa tygodnie przygotowań w kasie armatora. Maks jest na brzegu z biletami. Gdy obraca je w rękach, gracz widzi na odwrocie zdjęcie Weroniki z korowodu.

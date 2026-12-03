@@ -1,145 +1,488 @@
-id,pl_title,en_title
-G001,Cena wywoławcza,Opening Bid
-G002,Głos z barki,A Voice from the Barge
-G003,Zejście na własne ryzyko,Use Landing at Your Own Risk
-G004,Prawo do zdjęcia,Picture Rights
-G005,Zmiana kierowcy,Change of Driver
-G006,Tort na pokładzie,Cake on Board
-G007,Martwe pole,Blind Spot
-G008,Woda pod drzwiami,Water at the Door
-G009,Do domu z przesiadką,One Transfer from Home
-G010,Wyścig do piekarni,Race to the Bakery
-G011,Lewe światło,The Left Turn Signal
-G012,Pierwszy rozkład,The First Schedule
-G013,Którym jedziesz?,Which One Are You Driving?
-G014,Zimny towar,Keep It Cold
-G015,Meta pod wejściem,Finish at the Sponsors' Entrance
-G016,Taksometr,Cab Meter
-G017,Ruchoma trybuna,Grandstand on Wheels
-G018,Własny komentarz,In Your Own Words
-G019,Wyjeżdżam na pół roku,I'm Going Away for Six Months
-G020,Wpisowe,Entry Fee
-G021,Start z garażu,Start in the Garage
-G022,Oba mosty,Both Bridges
-G023,Odbiór nagrody,Claim Your Prize
-G024,Śniadanie na łodzi,Breakfast on the Boat
-G025,Czucie w palcach,Feeling in My Fingers
-G026,Autograf,Autograph
-G027,Zostawcie przejazd,Leave a Way Through
-G028,Krzywa kreska,A Crooked Line
-G029,Ostatnie auto na placu,Last Car Standing
-G030,Pierwsza zmiana w warsztacie,First Shift at the Workshop
-G031,Po godzinach,After Hours
-G032,Nawet w rękawicach,Even with Gloves On
-G033,Masz szesnaście sekund,You've Got Sixteen Seconds
-G034,Odbiór osobisty,Local Pickup
-G035,Waga własna,Unladen Weight
-G036,Na swoim,In Business for Herself
-G037,Dobre nazwisko,A Good Name
-G038,Koło nie przejdzie,That Wheel Won't Clear It
-G039,Ostatni pasażer salonki,Last Passenger in the Lounge
-G040,Platforma na paradę,A Float for the Parade
-G041,Dwie widownie,Two Audiences
-G042,Próba chóru,Choir Practice
-G043,Autobus w poprzek,A Bus Across the Road
-G044,Kto siedzi za kierownicą,Who's at the Wheel?
-G045,Królowa złomu,Queen of the Scrapyard
-G046,Komentarz do kamery,A Word for the Camera
-G047,Ja pierwsza,I'll Go First
-G048,Kurs zamówiony,A Booking for the Islands
-G049,Bilet w obie strony,A Round-Trip Ticket
-G050,Policz przy mnie,Count It in Front of Me
-G051,Północ jest pod wodą,North Is Underwater
-G052,Schody spod pralni,The Laundry Steps
-G053,Ktoś tu mieszka,Someone Lives Here
-G054,Druga połowa kwitu,The Other Half of the Receipt
-G055,Wyspa na holu,An Island in Tow
-G056,Garaż na wodzie,The Floating Garage
-G057,Dwie taryfy,Two Rates
-G058,Własne miejsce,A Bunk of Your Own
-G059,Ile dostałeś za mnie?,How Much Did You Make Off Me?
-G060,Lista na piątek,Friday's List
-G061,Według rozkładu,Right on Schedule
-G062,Druga kopia,The Second Copy
-G063,Bez biletu służbowego,Without a Crew Pass
-G064,Podróż zakończona,Trip Complete
-G065,Jeszcze jeden gol,One More Goal
-G066,Czerwone okna,Red Windows
-G067,Znikająca kuchnia,The Kitchen Slips Away
-G068,Pod ostatnim dźwigiem,Under the Last Crane
-G069,Siedemnaście,Seventeen
-G070,Dwadzieścia dziewięć,Twenty-Nine
-G071,Prawo do słowa,The Right to Speak
-G072,Nocleg w cenie,Lodging Included
-G073,Herbata po nocce,Tea After the Night Shift
-G074,Czyj to pasek?,Whose Pay Stub Is This?
-G075,Minuta do reklamy,One Minute to the Break
-G076,Wóz po Władka,A Car for Władek
-G077,Na koszt firmy,On the Company's Dime
-G078,Wagony z opery,The Opera Train
-G079,Próba generalna,Dress Rehearsal
-G080,Cena klucza,What the Keys Are Worth
-G081,Jest jedno miejsce,There's One Place Left
-G082,Czynne od szóstej,Open at Six
-G083,Dwie pieczęcie,Two Stamps
-G084,Zamknięcie zmiany,End of Shift
-G085,Autobus do portu,The Bus to the Port
-G086,Bez nazwisk,No Names
-G087,Zmiana za zmianę,One Shift for Another
-G088,Pogłos,Echo
-G089,Krzesło dla pierwszego pasażera,A Chair for the First Passenger
-G090,Przerwa na reklamę,Commercial Break
-G091,Światło od wody,Light off the Water
-G092,Racuchy dla siostry,Fritters for My Sister
-G093,Płynie pusta,She's Running Empty
-G094,Czyją linę bierzesz?,Whose Line Will You Take?
-G095,Port macierzysty,Home Port
-G096,Następna zmiana,Next Shift
-P001,Drugi hamulec,The Second Brake
-P002,Byle dowieźć kwiaty,Just Get the Flowers There
-P003,Dawny fryzjer,The Old Hair Salon
-P004,Własny kluczyk,A Key of His Own
-P005,Cena na spodzie,Price on the Bottom
-P006,Będzie pływać?,Will It Float?
-P007,Konkurs napraw,The Repair Contest
-P008,Wyścig za szybą,The Race Through a Bus Window
-P009,Linia boczna,The Sideline
-P010,Ostatnia akcja,One Last Play
-P011,Cudze barwy,Someone Else's Colors
-P012,Gospodarze,The Home Team
-P013,Potrzymaj kamerę,Hold the Camera
-P014,Dowód osobisty,An ID Photo
-P015,Zagraj jeszcze raz,Play It Again
-P016,Kopia dla młodych,A Copy for the Newlyweds
-P017,Co tam dzwoni?,What's That Ringing?
-P018,Pokazowe mieszkanie,The Model Apartment
-P019,Mistrzyni parkowania,Parking Champion
-P020,Adres na kartce,An Address on a Slip of Paper
-P021,Zdjęcie do ogłoszenia,A Photo for the Listing
-P022,Auto do wygrania,Win This Car
-P023,Miejsce z przodu,A Seat Up Front
-P024,Do podziału,Split It Between You
-P025,Próba projektora,Projector Test
-P026,Kobieta na peronie,The Woman on the Platform
-P027,Zajęte siedzenie,That Seat's Taken
-P028,Napis końcowy,The Last Credit
-P029,Pierwszy serwis,First Serve
-P030,Trening dla dwojga,Practice for Two
-P031,Prawa do finału,Rights to the Final
-P032,Po meczu,After the Match
-P033,Godzina promocji,Time for a Sale
-P034,Wymiana głosów,One Chime for Another
-P035,Przeprawa w ciszy,A Quiet Crossing
-P036,Raz dla żywych,Once for the Living
-P037,Dwie tarcze zegara,Two Clock Faces
-P038,Bilet peronowy,Platform Ticket
-P039,Bufet w ruchu,The Dining Car
-P040,Powrót o dwudziestej,Back at 8 P.M.
-P041,Lustro z sanatorium,The Sanatorium Mirror
-P042,Piątek u fryzjera,Friday at the Salon
-P043,Cztery adresy,Four Addresses
-P044,Rodzinne zdjęcie,The Family Photo
-P045,Fotel dla Natalii,A Seat for Natalia
-P046,Jazda próbna,Test Drive
-P047,Garaż ojca,Dad's Garage
-P048,Za linią brzegową,Past the Shoreline
+id,pl_title,en_title,track,group,minutes,unlock_g
+G001,Cena wywoławcza,Opening Bid,main,1,18,
+G002,Głos z barki,A Voice from the Barge,main,1,12,
+G003,Zejście na własne ryzyko,Use Landing at Your Own Risk,main,1,10,
+N1.01,Cudza woda,Someone Else's Water,main,1,40,G003
+N1.02,Numer z tablicy,Off the Board,main,1,55,G003
+G004,Prawo do zdjęcia,Picture Rights,main,1,7,
+N1.03,Dwanaście razy Karaś,A Dozen Prints of Karaś,main,1,45,G004
+G005,Zmiana kierowcy,Change of Driver,main,1,13,
+N1.04,Kto siedział ostatni,Last One in the Seat,main,1,50,G005
+G006,Tort na pokładzie,Cake on Board,main,1,18,
+N1.05,Połowa zaplecza,Half the Kitchen,main,1,42,G006
+N1.06,Niedzielny parkiet,Sunday Dance Floor,main,1,53,G006
+G007,Martwe pole,Blind Spot,main,1,14,
+N1.07,Człowiek za kreską,Behind the Line,main,1,47,G007
+G008,Woda pod drzwiami,Water at the Door,main,1,16,
+N1.08,Wysoki rachunek,Upstairs Rate,main,1,48,G008
+G009,Do domu z przesiadką,One Transfer from Home,main,1,10,
+N1.09,Kaseta na zmianę,Tape for the Shift,main,1,44,G009
+G010,Wyścig do piekarni,Race to the Bakery,main,1,16,
+N1.10,Ostatni gorący wsad,Last Hot Batch,main,1,51,G010
+G011,Lewe światło,The Left Turn Signal,main,1,10,
+N1.11,Puste gniazda,Empty Sockets,main,1,43,G011
+N1.12,Wolna burta,A Berth Free,main,1,52,G011
+G012,Pierwszy rozkład,The First Schedule,main,1,6,
+G013,Którym jedziesz?,Which One Are You Driving?,main,2,12,
+N2.01,Samochód na oddechy,Rent by the Breath,main,2,44,G013
+G014,Zimny towar,Keep It Cold,main,2,16,
+G015,Meta pod wejściem,Finish at the Sponsors' Entrance,main,2,12,
+N2.02,Drzwi dla wszystkich,Everybody Through,main,2,50,G014+G015
+N2.03,Szuflada z lodem,Cash Drawer on Ice,main,2,43,G014+G015
+G016,Taksometr,Cab Meter,main,2,20,
+N2.04,Pusta rubryka,Blank Fare,main,2,51,G016
+G017,Ruchoma trybuna,Grandstand on Wheels,main,2,16,
+N2.05,Godzina na widowni,An Hour in the Stands,main,2,40,G017
+G018,Własny komentarz,In Your Own Words,main,2,13,
+N2.06,Rachunek za owacje,Applause Fee,main,2,54,G018
+G019,Wyjeżdżam na pół roku,I'm Going Away for Six Months,main,2,11,
+N2.07,Miejsce po zmianie,A Seat After Shift,main,2,42,G019
+N2.08,Tablica za drobne,Board for Change,main,2,52,G019
+N2.09,Składka na zakręt,Corner Money,main,2,45,G019
+N2.10,Ciche boksy,Quiet Pits,main,2,49,G019
+N2.11,Pas pod ciężarówką,Lane Under the Rig,main,2,48,G019
+G020,Wpisowe,Entry Fee,main,2,9,
+N2.12,Zamknięty przejazd,Crossing Closed,main,2,46,G020
+G021,Start z garażu,Start in the Garage,main,2,12,
+G022,Oba mosty,Both Bridges,main,2,34,
+G023,Odbiór nagrody,Claim Your Prize,main,2,13,
+N2.13,Próbka z kasy,Counter Sample,main,2,41,G023
+N2.14,Zanim ostygnie patelnia,Before the Pan Cools,main,2,55,G023
+G024,Śniadanie na łodzi,Breakfast on the Boat,main,2,12,
+G025,Czucie w palcach,Feeling in My Fingers,main,3,13,
+N3.01,Palce na zastępstwo,Loaner Fingers,main,3,45,G025
+N3.02,Pierwsza linia,The First Line,main,3,52,G025
+G026,Autograf,Autograph,main,3,10,
+N3.03,Gablota po zamknięciu,After the Showroom Closes,main,3,43,G026
+N3.04,Zmiana za szybą,Shift Behind Glass,main,3,54,G026
+G027,Zostawcie przejazd,Leave a Way Through,main,3,16,
+N3.05,Wejście od dołu,The Lower Entrance,main,3,47,G027
+N3.06,Cztery bezpieczniki,Four Fuses,main,3,50,G027
+G028,Krzywa kreska,A Crooked Line,main,3,9,
+N3.07,Płyta przez basen,Bedplate Across the Basin,main,3,49,G028
+N3.08,Część bez metki,Part Without a Label,main,3,48,G028
+G029,Ostatnie auto na placu,Last Car Standing,main,3,23,
+G030,Pierwsza zmiana w warsztacie,First Shift at the Workshop,main,3,25,
+G031,Po godzinach,After Hours,main,3,16,
+G032,Nawet w rękawicach,Even with Gloves On,main,3,14,
+N3.09,Odbiór na piechotę,Pickup on Foot,main,3,44,G030+G032
+N3.10,Lista przy szybie,List at the Window,main,3,53,G030+G032
+G033,Masz szesnaście sekund,You've Got Sixteen Seconds,main,3,8,
+N3.11,Telefon po audycji,The Call After the Show,main,3,46,G033
+N3.12,Biały proszek,White Shop Dust,main,3,51,G033
+G034,Odbiór osobisty,Local Pickup,main,3,16,
+N3.13,Rachunek za wiszenie,Storage by the Hook,main,3,50,G034
+N3.14,Metr do sufitu,Three Feet to the Ceiling,main,3,47,G034
+G035,Waga własna,Unladen Weight,main,3,23,
+N3.15,Fala spod wagonu,The Boxcar Wake,main,3,52,G035
+N3.16,Skrzynka na klucz,Key Drop,main,3,49,G035
+G036,Na swoim,In Business for Herself,main,3,7,
+G037,Dobre nazwisko,A Good Name,main,4,14,
+N4.01,Czas za nazwisko,Time for a Name,main,4,46,G037
+N4.02,Siedzenia bez twarzy,Seats Without Faces,main,4,52,G037
+G038,Koło nie przejdzie,That Wheel Won't Clear It,main,4,15,
+N4.03,Cena za kółko,A Fee per Wheel,main,4,43,G038
+N4.04,Ponad rzędem,Over the Queue,main,4,55,G038
+G039,Ostatni pasażer salonki,Last Passenger in the Lounge,main,4,12,
+N4.05,Rzeczy stewarda,The Steward's Things,main,4,45,G039
+N4.06,Cztery takty ciszy,Four Bars of Silence,main,4,53,G039
+N4.07,Czyj to dzwonek?,Whose Bell Is It?,main,4,48,G039
+N4.08,Kasa po przedstawieniu,Box Office After the Show,main,4,50,G039
+G040,Platforma na paradę,A Float for the Parade,main,4,21,
+G041,Dwie widownie,Two Audiences,main,4,17,
+N4.09,Samochód bez kierowcy,The Driverless Car,main,4,47,G040+G041
+N4.10,Prawe siedzenie jest wolne,There's Room on the Right,main,4,51,G040+G041
+N4.11,Miejsce w napisach,Put My Name on It,main,4,44,G040+G041
+N4.12,Raz na żywo,Just This Once,main,4,54,G040+G041
+G042,Próba chóru,Choir Practice,main,4,13,
+N4.13,Powtórka na własny głos,The Encore in Their Own Voices,main,4,49,G042
+N4.14,Okna na wolnym placu,Windows onto the Square,main,4,53,G042
+G043,Autobus w poprzek,A Bus Across the Road,main,4,23,
+G044,Kto siedzi za kierownicą,Who's at the Wheel?,main,4,18,
+G045,Królowa złomu,Queen of the Scrapyard,main,4,36,
+G046,Komentarz do kamery,A Word for the Camera,main,4,13,
+G047,Ja pierwsza,I'll Go First,main,4,14,
+G048,Kurs zamówiony,A Booking for the Islands,main,4,14,
+G049,Bilet w obie strony,A Round-Trip Ticket,main,5,19,
+G050,Policz przy mnie,Count It in Front of Me,main,5,19,
+N5.01,Zdejmij miarę,Take My Measurements,main,5,35,G050
+N5.02,Przedmiot ze zdjęcia,As Pictured,main,5,45,G050
+N5.03,Na cudzym sprzęgle,Somebody Else's Clutch,main,5,40,G050
+G051,Północ jest pod wodą,North Is Underwater,main,5,18,
+N5.04,Ile za metr?,How Much a Yard?,main,5,50,G051
+N5.05,Pranie na stacji,Laundry Day at the Station,main,5,45,G051
+G052,Schody spod pralni,The Laundry Steps,main,5,22,
+N5.06,Miejsce na dole,Bottom Stall,main,5,40,G052
+N5.07,Laweta na korbę,The Hand-Crank Tow Truck,main,5,45,G052
+G053,Ktoś tu mieszka,Someone Lives Here,main,5,12,
+G054,Druga połowa kwitu,The Other Half of the Receipt,main,5,17,
+N5.08,Cztery stuknięcia,Four Knocks,main,5,40,G054
+N5.09,Sprzedaj mi opony,Sell Me the Tires,main,5,50,G054
+N5.10,Żółty raz na obrót,Yellow Once a Turn,main,5,55,G054
+N5.11,Ja z przodu,I'll Drive,main,5,45,G054
+N5.12,Minuta ponad godzinę,A Minute Over,main,5,50,G054
+G055,Wyspa na holu,An Island in Tow,main,5,29,
+N5.13,Lewa strona reklamy,Inside Out,main,5,40,G055
+N5.14,Równy ścieg,Keep It Straight,main,5,45,G055
+N5.15,Kto to zamawiał?,Who Ordered These?,main,5,45,G055
+N5.16,Reszta dla nocnej,Four for the Night Crew,main,5,50,G055
+G056,Garaż na wodzie,The Floating Garage,main,5,17,
+G057,Dwie taryfy,Two Rates,main,5,16,
+N5.17,Cena za literę,By the Letter,main,5,45,G057
+N5.18,Z otwartymi drzwiami,Door Stays Open,main,5,45,G057
+G058,Własne miejsce,A Bunk of Your Own,main,5,12,
+G059,Ile dostałeś za mnie?,How Much Did You Make Off Me?,main,5,9,
+G060,Lista na piątek,Friday's List,main,5,20,
+G061,Według rozkładu,Right on Schedule,main,6,15,
+N6.01,Jeszcze jedzie,It's Still Moving,main,6,40,G061
+G062,Druga kopia,The Second Copy,main,6,11,
+N6.02,Numer po kredzie,Chalk Marks,main,6,45,G062
+G063,Bez biletu służbowego,Without a Crew Pass,main,6,16,
+N6.03,Numer po zapachu,Smells Like Mine,main,6,40,G063
+G064,Podróż zakończona,Trip Complete,main,6,7,
+N6.04,Basen ze sztormem,Storm Tank,main,6,45,G064
+G065,Jeszcze jeden gol,One More Goal,main,6,11,
+N6.05,Bagażowa ciuchcia,Baggage Train,main,6,35,G065
+G066,Czerwone okna,Red Windows,main,6,17,
+G067,Znikająca kuchnia,The Kitchen Slips Away,main,6,22,
+G068,Pod ostatnim dźwigiem,Under the Last Crane,main,6,29,
+N6.06,Rzeczy do odbioru,Baggage Claim,main,6,50,G068
+G069,Siedemnaście,Seventeen,main,6,12,
+N6.07,Lewe i prawe,Lefts and Rights,main,6,45,G069
+G070,Dwadzieścia dziewięć,Twenty-Nine,main,6,15,
+N6.08,Dziecięcy klucz,The Kid's House Key,main,6,45,G070
+G071,Prawo do słowa,The Right to Speak,main,6,13,
+N6.09,Do rąk dziadka,Give It to Grandpa,main,6,35,G071
+N6.10,Ostatni wózek,The Last Cart,main,6,40,G071
+G072,Nocleg w cenie,Lodging Included,main,6,12,
+G073,Herbata po nocce,Tea After the Night Shift,main,7,12,
+N7.01,O zakład,Wanna Bet?,main,7,40,G073
+G074,Czyj to pasek?,Whose Pay Stub Is This?,main,7,12,
+N7.02,Takt Marty,Marta's Timing,main,7,45,G074
+G075,Minuta do reklamy,One Minute to the Break,main,7,17,
+N7.03,Człowiek pod stołem,Under the Table,main,7,50,G075
+G076,Wóz po Władka,A Car for Władek,main,7,17,
+N7.04,Bokiem przez salon,Sideways Through the Showroom,main,7,40,G076
+G077,Na koszt firmy,On the Company's Dime,main,7,12,
+N7.05,Dwa fotele obok siebie,Two Seats Side by Side,main,7,55,G077
+G078,Wagony z opery,The Opera Train,main,7,23,
+G079,Próba generalna,Dress Rehearsal,main,7,20,
+N7.06,Kogo tu brak?,Who Did the Work?,main,7,45,G079
+N7.07,Kreska po kawie,The Coffee Stain,main,7,40,G079
+G080,Cena klucza,What the Keys Are Worth,main,7,16,
+N7.08,W sam raz pod plecy,Fits Just Right,main,7,45,G080
+G081,Jest jedno miejsce,There's One Place Left,main,7,9,
+G082,Czynne od szóstej,Open at Six,main,7,23,
+G083,Dwie pieczęcie,Two Stamps,main,7,13,
+G084,Zamknięcie zmiany,End of Shift,main,7,6,
+G085,Autobus do portu,The Bus to the Port,main,8,8,
+N8.01,Szczupak ze szczerbą na ogonie,A Chip in the Tail,main,8,40,G085
+G086,Bez nazwisk,No Names,main,8,13,
+N8.02,Dola kelnera,The Waiter's Cut,main,8,45,G086
+G087,Zmiana za zmianę,One Shift for Another,main,8,19,
+N8.03,Obiad odpływa,Lunch Is Drifting Away,main,8,50,G087
+G088,Pogłos,Echo,main,8,12,
+G089,Krzesło dla pierwszego pasażera,A Chair for the First Passenger,main,8,15,
+N8.04,Miękkie lądowanie,Soft Landing,main,8,40,G089
+G090,Przerwa na reklamę,Commercial Break,main,8,11,
+N8.05,Metr nad butami,Three Feet off the Floor,main,8,50,G090
+G091,Światło od wody,Light off the Water,main,8,17,
+N8.06,Miska do zwrotu,Bring Back the Dish,main,8,45,G091
+G092,Racuchy dla siostry,Fritters for My Sister,main,8,6,
+G093,Płynie pusta,She's Running Empty,main,8,9,
+G094,Czyją linę bierzesz?,Whose Line Will You Take?,main,8,5,
+G095,Port macierzysty,Home Port,main,8,26,
+G096,Następna zmiana,Next Shift,main,8,9,
+P001,Drugi hamulec,The Second Brake,side,P01,10,G003
+P002,Byle dowieźć kwiaty,Just Get the Flowers There,side,P01,16,G003
+P003,Dawny fryzjer,The Old Hair Salon,side,P01,12,G003
+P004,Własny kluczyk,A Key of His Own,side,P01,12,G003
+P005,Cena na spodzie,Price on the Bottom,side,P02,8,G006
+P006,Będzie pływać?,Will It Float?,side,P02,13,G006
+P007,Konkurs napraw,The Repair Contest,side,P02,17,G006
+P008,Wyścig za szybą,The Race Through a Bus Window,side,P02,16,G006
+P009,Linia boczna,The Sideline,side,P03,15,G007
+P010,Ostatnia akcja,One Last Play,side,P03,12,G007
+P011,Cudze barwy,Someone Else's Colors,side,P03,10,G007
+P012,Gospodarze,The Home Team,side,P03,13,G007
+P013,Potrzymaj kamerę,Hold the Camera,side,P04,15,G010
+P014,Dowód osobisty,An ID Photo,side,P04,8,G010
+P015,Zagraj jeszcze raz,Play It Again,side,P04,12,G010
+P016,Kopia dla młodych,A Copy for the Newlyweds,side,P04,9,G010
+P017,Co tam dzwoni?,What's That Ringing?,side,P05,10,G014
+P018,Pokazowe mieszkanie,The Model Apartment,side,P05,14,G014
+P019,Mistrzyni parkowania,Parking Champion,side,P05,14,G014
+P020,Adres na kartce,An Address on a Slip of Paper,side,P05,8,G014
+P021,Zdjęcie do ogłoszenia,A Photo for the Listing,side,P06,12,G016
+P022,Auto do wygrania,Win This Car,side,P06,24,G016
+P023,Miejsce z przodu,A Seat Up Front,side,P06,16,G016
+P024,Do podziału,Split It Between You,side,P06,12,G016
+P025,Próba projektora,Projector Test,side,P07,13,G035
+P026,Kobieta na peronie,The Woman on the Platform,side,P07,9,G035
+P027,Zajęte siedzenie,That Seat's Taken,side,P07,12,G035
+P028,Napis końcowy,The Last Credit,side,P07,8,G035
+P029,Pierwszy serwis,First Serve,side,P08,11,G030
+P030,Trening dla dwojga,Practice for Two,side,P08,12,G030
+P031,Prawa do finału,Rights to the Final,side,P08,17,G030
+P032,Po meczu,After the Match,side,P08,12,G030
+P033,Godzina promocji,Time for a Sale,side,P09,13,G047
+P034,Wymiana głosów,One Chime for Another,side,P09,18,G047
+P035,Przeprawa w ciszy,A Quiet Crossing,side,P09,13,G047
+P036,Raz dla żywych,Once for the Living,side,P09,8,G047
+P037,Dwie tarcze zegara,Two Clock Faces,side,P10,11,G051
+P038,Bilet peronowy,Platform Ticket,side,P10,9,G051
+P039,Bufet w ruchu,The Dining Car,side,P10,16,G051
+P040,Powrót o dwudziestej,Back at 8 P.M.,side,P10,10,G051
+P041,Lustro z sanatorium,The Sanatorium Mirror,side,P11,14,G050
+P042,Piątek u fryzjera,Friday at the Salon,side,P11,12,G050
+P043,Cztery adresy,Four Addresses,side,P11,15,G050
+P044,Rodzinne zdjęcie,The Family Photo,side,P11,9,G050
+P045,Fotel dla Natalii,A Seat for Natalia,side,P12,12,G056
+P046,Jazda próbna,Test Drive,side,P12,18,G056
+P047,Garaż ojca,Dad's Garage,side,P12,11,G056
+P048,Za linią brzegową,Past the Shoreline,side,P12,9,G056
+U01.01,Czwarte bez balkonu,"Fourth Floor, No Balcony",side,U01,50,G008
+U01.02,Niebieska noga,The Blue Leg,side,U01,60,G008
+U01.03,Klawisz do środka,Keys Facing In,side,U01,55,G008
+U01.04,Kto ma szóstkę?,Who Has Number Six?,side,U01,65,G008
+U01.05,Biega po ścianie,Running Up the Wall,side,U01,55,G008
+U01.06,Za szkłem,Behind Glass,side,U01,60,G008
+U01.07,Dach jedzie pierwszy,The Roof Goes First,side,U01,70,G008
+U01.08,Po ciemnej stronie szafy,The Dark Side of the Wardrobe,side,U01,55,G008
+U01.09,Ostatnie pół godziny,The Last Half Hour,side,U01,65,G008
+U01.10,U kogo śpimy,Whose Place Tonight?,side,U01,65,G008
+U02.01,Brakuje drzwi,Door Not Included,side,U02,55,G015
+U02.02,Słyszę cię za późno,You're Breaking Up in Turn Two,side,U02,60,G015
+U02.03,Wózek Dominiki,Dominika's Cart,side,U02,60,G015
+U02.04,Niska trybuna,The Low Grandstand,side,U02,65,G015
+U02.05,"Dwa pedały, trzy buty","Two Pedals, Three Shoes",side,U02,55,G015
+U02.06,Na pożyczonej gumie,On Borrowed Rubber,side,U02,60,G015
+U02.07,Jeszcze jedno siedzenie,Room for a Passenger,side,U02,65,G015
+U02.08,Po zewnętrznej,Take the Outside,side,U02,70,G015
+U02.09,Cisza w boksie,Quiet in the Pit,side,U02,60,G015
+U02.10,Wspólny numer,One Number Between Us,side,U02,65,G015
+U02.11,Wóz zamykający,The Sweep Car,side,U02,70,G015
+U02.12,Cztery podpisy na mecie,Four Signatures at the Finish,side,U02,85,G015
+U03.01,Czajnik do zbliżeń,The Close-Up Kettle,side,U03,50,G037
+U03.02,Wygrzane krzesło,The Warm Seat,side,U03,55,G037
+U03.03,Zawartość walizki,What's in the Suitcase?,side,U03,60,G037
+U03.04,Ręka manekina,A Mannequin's Hand,side,U03,50,G037
+U03.05,Wyjdzie w praniu,It'll Come Out in the Wash,side,U03,65,G037
+U03.06,Kto dzwoni pierwszy,Our First Caller,side,U03,55,G037
+U03.07,W cudzym płaszczu,In Somebody Else's Coat,side,U03,20,G037
+U03.08,Ta sama rysa,The Same Scratch,side,U03,60,G037
+U03.09,Gdzie są moje urodziny?,Where’s My Birthday?,side,U03,45,G037
+U03.10,"Osobiście, do rąk",Pick Up in Person,side,U03,70,G037
+U04.01,Ogon za szybą,Tail in the Window,side,U04,50,G012
+U04.02,Woda pod parasolem,Wet Under the Umbrella,side,U04,55,G012
+U04.03,Dwanaście porcji,Twelve Portions,side,U04,60,G012
+U04.04,Ślad na lakierze,Paint Transfer,side,U04,60,G012
+U04.05,Żaluzja numer pięć,Shutter Number Five,side,U04,55,G012
+U04.06,Na czas schnięcia,Until the Paint Dries,side,U04,65,G012
+U04.07,Cena zapachu,What a Scent Costs,side,U04,55,G012
+U04.08,Brzuch od środka,Inside the Whale,side,U04,65,G012
+U04.09,Zdjęcie z godziny ósmej,The Eight O'Clock Photo,side,U04,60,G012
+U04.10,Kto siedział na ogonie,Who Sat on the Tail?,side,U04,65,G012
+U04.11,Płetwa na wynos,The Fin to Go,side,U04,70,G012
+U05.01,Jeden wolny rowek,One Groove Left,side,U05,50,G033
+U05.02,Pałki po sąsiadach,Sticks on Loan,side,U05,60,G033
+U05.03,Nie wchodź na raz,Don't Come In on One,side,U05,55,G033
+U05.04,Sąsiad z dołu,The Downstairs Neighbor,side,U05,60,G033
+U05.05,Słowo pod językiem,The Missing Lyric,side,U05,65,G033
+U05.06,Igła skacze,The Needle Skips,side,U05,55,G033
+U05.07,Obraz na rozkładówkę,The Gatefold Picture,side,U05,60,G033
+U05.08,Kto jedzie w trasę,Who Goes on Tour?,side,U05,60,G033
+U05.09,Bez górnej oktawy,Without the Top Octave,side,U05,65,G033
+U05.10,Pierwsze pięćdziesiąt,The First Fifty,side,U05,75,G033
+U06.01,Za słony rosół,Too Much Salt,side,U06,50,G026
+U06.02,Chleb trzeszczy,Listen to the Crust,side,U06,55,G026
+U06.03,Duży obiad dla małej,A Little Girl's Big Lunch,side,U06,55,G026
+U06.04,Gorzki po kawie,Bitter After Coffee,side,U06,60,G026
+U06.05,Dwie kucharki,"Two Cooks, One Range",side,U06,60,G026
+U06.06,Smak w kieszeni,A Taste to Take Home,side,U06,65,G026
+U06.07,Kto zjadł etykietę,Who Ate the Label?,side,U06,55,G026
+U06.08,Stolik bez reklamy,A Table Without Ads,side,U06,60,G026
+U06.09,Poproszę jak ostatnio,"My Usual, Please",side,U06,65,G026
+U07.01,Daleko po gazetę,A Long Way for the Paper,side,U07,55,G016
+U07.02,Małe holowanie,A Small Tow,side,U07,65,G016
+U07.03,Drobne z obu stron,Change at Both Windows,side,U07,60,G016
+U07.04,Goni nas krzyżówka,Chased by a Crossword,side,U07,65,G016
+U07.05,Numer spod lady,The Issue Under the Counter,side,U07,55,G016
+U07.06,Pół kiosku w cieniu,Half the Kiosk in the Shade,side,U07,65,G016
+U07.07,Dzień bez dostawcy,No Delivery Today,side,U07,60,G016
+U07.08,Siedem razy Edek,Seven Men Named Edek,side,U07,60,G016
+U07.09,Kasa po rozwodzie,The Till After the Split,side,U07,65,G016
+U07.10,Kółko na życzenie,One More Block,side,U07,65,G016
+U07.11,Tutaj sprzedaje Mela,Mela Works Here,side,U07,75,G016
+U08.01,Pusta kieszeń,The Empty Pocket,side,U08,50,G030
+U08.02,Wszędzie pachnie rybą,Everything Smells Like Fish,side,U08,55,G030
+U08.03,Trzecie piętro,The Third Floor,side,U08,60,G030
+U08.04,Koc na pół,Half a Blanket,side,U08,55,G030
+U08.05,Nie jej paczka,That's Not Her Parcel,side,U08,60,G030
+U08.06,Noc u woźnego,A Night at Leon's,side,U08,55,G030
+U08.07,Rozpoznaje buty,She Knows Those Boots,side,U08,65,G030
+U08.08,"Do domu, Foka","Let's Go Home, Foka",side,U08,70,G030
+U09.01,"Czarny, granatowy",Black or Navy,side,U09,45,G035
+U09.02,Kieszeń dla leworęcznego,A Left-Handed Pocket,side,U09,55,G035
+U09.03,W półprzysiadzie,Room to Bend,side,U09,60,G035
+U09.04,Pogrzebowa z wypożyczalni,Funeral Suit for Hire,side,U09,50,G035
+U09.05,Podszewka z mapą,A Map in the Lining,side,U09,60,G035
+U09.06,Na moją miarę,Cut for Me,side,U09,60,G035
+U09.07,Z czego się śmiał,What Made Him Laugh,side,U09,55,G035
+U09.08,Pięć centymetrów zapasu,Two Inches to Let Out,side,U09,60,G035
+U09.09,Ostatnia przymiarka,The Final Fitting,side,U09,65,G035
+U10.01,Prawe ramię nie świeci,Her Right Arm Is Out,side,U10,50,G041
+U10.02,Stąd ją widać,You Can See Her from Here,side,U10,55,G041
+U10.03,Czepek z gwiazdą,The Cap with the Star,side,U10,60,G041
+U10.04,Kawa na lustrze,Coffee in the Mirror,side,U10,65,G041
+U10.05,Ktoś tam śpi,Someone Sleeps There,side,U10,55,G041
+U10.06,Ruch z pamięci,The Dive She Remembers,side,U10,60,G041
+U10.07,Siedem pięter bez morza,Seven Floors from the Sea,side,U10,60,G041
+U10.08,Szklana fala,The Glass Wave,side,U10,60,G041
+U10.09,Noc bez skoku,The Night She Didn't Jump,side,U10,65,G041
+U10.10,Może pani zejść,You Can Step Down,side,U10,65,G041
+U11.01,Widok z antresoli,From the Mezzanine,side,U11,50,G056
+U11.02,Kulę poznasz po kciuku,You Know It by the Thumb Hole,side,U11,55,G056
+U11.03,Siedzi pod barem,Stuck Under the Bar,side,U11,60,G056
+U11.04,Kręgiel bez pary,The Odd Pin,side,U11,55,G056
+U11.05,Słychać drugie uderzenie,Listen for the Second Knock,side,U11,65,G056
+U11.06,Rozgrzewka na sucho,Dry-Land Warm-Up,side,U11,60,G056
+U11.07,Automat do butów,The Shoe Machine,side,U11,65,G056
+U11.08,Ślizg po starej klepce,On the Old Boards,side,U11,60,G056
+U11.09,Wypłata w żetonach,Paid in Tokens,side,U11,65,G056
+U11.10,O dwie kule za dużo,Two Balls Too Many,side,U11,70,G056
+U11.11,Chwilę przed rzutem,Before She Lets Go,side,U11,60,G056
+U11.12,Dziewiąty czynny,Lane Nine Is Open,side,U11,80,G056
+U12.01,Dwoje na szóstą,Two People at Six,side,U12,45,G046
+U12.02,Chętnie pójdę pieszo,I'd Love to Walk,side,U12,50,G046
+U12.03,Dwa miejsca przy patelni,Room for Two at the Stove,side,U12,55,G046
+U12.04,Nareszcie bez imion,A Night Without Names,side,U12,60,G046
+U12.05,Rachunek dla jednej osoby,A Check for One,side,U12,55,G046
+U12.06,Trzecia na słuchawce,A Third Voice on the Line,side,U12,55,G046
+U12.07,Kto lubi listopad,Who Likes November?,side,U12,60,G046
+U12.08,Jego kubek,His Coffee Mug,side,U12,55,G046
+U12.09,Pod jednym szyldem,Under One Sign,side,U12,65,G046
+R01.01,Pusty kajak,Empty Kayak,side,R01,45,G035
+R01.02,Noc na dolnym pokładzie,Below Deck at Night,side,R01,75,G035
+R01.03,Dwa wołania,Two Calls,side,R01,50,G035
+R01.04,Na wysokości okna,Level with the Window,side,R01,70,G035
+R01.05,Przejście dla gości,A Way for Guests,side,R01,55,G035
+R01.06,Kuter na pół,Half a Cutter,side,R01,65,G035
+R01.07,Pierwszy samodzielny dyżur,First Watch Alone,side,R01,60,G035
+R02.01,Do odbicia,Play It Off the Wall,side,R02,45,G035
+R02.02,Pływak widmo,Ghost Float,side,R02,75,G035
+R02.03,Na jednym oddechu,In One Breath,side,R02,50,G035
+R02.04,Bez własnej bramki,No Goal of Your Own,side,R02,70,G035
+R02.05,Ważenie kapitanów,Weighing the Skippers,side,R02,55,G035
+R02.06,Wiosło do wynajęcia,Paddle for Hire,side,R02,65,G035
+R02.07,Woda dla publiczności,Crowd on the Water,side,R02,60,G035
+R02.08,Drużyna z ławki,The Bench Team,side,R02,60,G035
+R03.01,Okienko na wodę,Waterside Window,side,R03,45,G035
+R03.02,Pies bez rubryki,No Box for the Dog,side,R03,75,G035
+R03.03,Poprawka w podaniu,A Note in the Margin,side,R03,50,G035
+R03.04,Granica się kołysze,The Border Sways,side,R03,70,G035
+R03.05,Gdzie kończy się głos,End of the Signal,side,R03,55,G035
+R03.06,Wspólny bankiet,A Banquet for Both,side,R03,65,G035
+R03.07,Zguba do wydania,Claim Your Lost Property,side,R03,20,G035
+R03.08,Warta z widokiem,Watch with a View,side,R03,60,G035
+R03.09,"Jeden stół, dwie pieczęcie","One Desk, Two Stamps",side,R03,60,G035
+R04.01,Przesiadka w szlafroku,Bathrobe Transfer,side,R04,45,G049
+R04.02,Nieczynna plaża,The Closed Beach,side,R04,75,G049
+R04.03,Mecz powolnych latawców,Slow Kite Match,side,R04,50,G049
+R04.04,Wakacje na własnej ławce,A Holiday on Your Own Bench,side,R04,70,G049
+R04.05,Pocztówka z deszczu,Postcard from the Rain,side,R04,55,G049
+R04.06,Wyspa na pół buta,Island Half a Shoe Wide,side,R04,65,G049
+R04.07,Obiad do wyboru,Choose Your Lunch,side,R04,45,G049
+R04.08,Gość jest przewodnikiem,Guest Guide,side,R04,75,G049
+R04.09,Zejście na własne życzenie,Disembark at Will,side,R04,55,G049
+R04.10,Przedłużenie pobytu,One More Night,side,R04,65,G049
+R05.01,Apartament bez echa,Suite Without an Echo,side,R05,45,G050
+R05.02,Bryza na zamówienie,Breeze to Order,side,R05,20,G050
+R05.03,Trzecia poduszka,The Third Pillow,side,R05,50,G050
+R05.04,Deszcz w cenie,Rain Included,side,R05,70,G050
+R05.05,Czek bez podpisu,Unsigned Check,side,R05,55,G050
+R05.06,Zasłona do połowy,Curtains Half Drawn,side,R05,65,G050
+R05.07,Paczka bez rzeczy,Nothing in the Box,side,R05,45,G050
+R05.08,Wieczór bez obsługi,An Evening off Duty,side,R05,75,G050
+R05.09,Widok na zaplecze,Backstage View,side,R05,55,G050
+R05.10,Półgodziny niczego,Half an Hour of Nothing,side,R05,65,G050
+R05.11,Pierwszy nocleg portiera,The Porter's First Night,side,R05,60,G050
+R06.01,Drzwi do góry nogami,A Door Upside Down,side,R06,45,G050
+R06.02,Rynek dwustronny,Market on Both Sides,side,R06,75,G050
+R06.03,Niewidzialny chodnik,Invisible Sidewalk,side,R06,50,G050
+R06.04,Gdzie płynęło mleko,Where the Milk Went,side,R06,70,G050
+R06.05,Cztery pory betonu,Four Seasons in Concrete,side,R06,55,G050
+R06.06,Basen ze schodami,Pool with Stairs,side,R06,65,G050
+R06.07,Próba półpiętra,The Half-Landing Test,side,R06,45,G050
+R06.08,Miasto po zmianie,Town After Shift,side,R06,75,G050
+R06.09,Przystanek na papierze,A Stop on Paper,side,R06,50,G050
+R06.10,Pole bez bramki,Field Without a Goal,side,R06,70,G050
+R06.11,Która z map kłamie,Which Map Lies?,side,R06,55,G050
+R06.12,Otwarcie od wody,Open from the Water,side,R06,65,G050
+R07.01,Pierwsza porcja,The First Portion,side,R07,45,G051
+R07.02,Zdalne ręce,Remote Hands,side,R07,75,G051
+R07.03,Głos na zmianę,Voice on Shift,side,R07,50,G051
+R07.04,Przyjęcie reklamacji,Returns Desk,side,R07,70,G051
+R07.05,Siedząca zmiana,Seated Shift,side,R07,55,G051
+R07.06,Półetat na dwie osoby,A Job Shared,side,R07,65,G051
+R07.07,Minuta dla pasażera,A Minute for the Passenger,side,R07,45,G051
+R07.08,Fałszywy egzamin,The Wrong Test,side,R07,75,G051
+R07.09,Robota po cichu,Quiet Work,side,R07,50,G051
+R07.10,Puste pole w życiorysie,A Gap on the Page,side,R07,70,G051
+R07.11,Pracownicy wybierają,Workers Choose,side,R07,55,G051
+R07.12,Zmiana próbna dla szefa,The Boss's Trial Shift,side,R07,65,G051
+R07.13,Paragon za próbę,A Receipt for the Trial,side,R07,60,G051
+R08.01,Chmura pod sufitem,Cloud Under the Ceiling,side,R08,45,G051
+R08.02,Woda nad głową,Water Overhead,side,R08,75,G051
+R08.03,Wiatr na dłoni,Wind in Your Hand,side,R08,50,G051
+R08.04,Ćwiczenie z widnokręgu,Horizon Drill,side,R08,70,G051
+R08.05,Słońce na wynajem,Rent-a-Sun,side,R08,55,G051
+R08.06,Prognoza bez obrazu,Forecast Without a Picture,side,R08,65,G051
+R08.07,Deszcz do góry,Rain Going Up,side,R08,45,G051
+R08.08,Cztery minuty w kabinie,Four Minutes in the Cab,side,R08,75,G051
+R08.09,Fala w betonie,A Wave Through Concrete,side,R08,20,G051
+R08.10,Ogrody z mgły,Fog Gardens,side,R08,70,G051
+R08.11,Przyczepa na dwa cienie,Trailer for Two Shadows,side,R08,55,G051
+R08.12,Prognoza pod podłogą,The Forecast Underfoot,side,R08,65,G051
+R08.13,Dzień bez odczytu,A Day Without a Reading,side,R08,60,G051
+R08.14,Pogoda otwarta,Open Weather,side,R08,60,G051
+R09.01,Wielka gruszka,The Giant Pear,side,R09,45,G051
+R09.02,Plac na brzuchu wieloryba,Plaza on a Whale's Belly,side,R09,75,G051
+R09.03,Pokój z obrotem,Room That Turns,side,R09,50,G051
+R09.04,Krzesło dla dziesięciu,A Chair for Ten,side,R09,70,G051
+R09.05,Pożegnanie fontanny,Farewell to the Fountain,side,R09,55,G051
+R09.06,Plac bez pilnowania,The Unstaffed Yard,side,R09,65,G051
+R10.01,Ciepły przystanek,A Warm Place to Wait,side,R10,45,G056
+R10.02,Nocne pieczywo,Bread at Night,side,R10,75,G056
+R10.03,Woda na palce,Warm Water for Cold Fingers,side,R10,50,G056
+R10.04,Koc w obieg,Blankets on Rotation,side,R10,70,G056
+R10.05,Pokój dla rozsad,Room for Seedlings,side,R10,55,G056
+R10.06,Po godzinach prania,Laundry After Hours,side,R10,15,G056
+R10.07,Warsztat w grubych rękawicach,Workshop in Thick Gloves,side,R10,60,G056
+R10.08,Ciepło do podziału,Heat to Share,side,R10,60,G056
+R11.01,Bokiem do kredy,Sideways to the Chalk,side,R11,45,G056
+R11.02,Z góry widać mniej,Less to See from Above,side,R11,75,G056
+R11.03,Dwa miejsca na paletę,Room for Two Pallets,side,R11,50,G056
+R11.04,Liczy się ostatni centymetr,The Last Inch Counts,side,R11,70,G056
+R11.05,Pilot bez mapy,Co-Driver Without a Map,side,R11,55,G056
+R11.06,Koło na wadze,A Wheel on the Scale,side,R11,65,G056
+R11.07,Przejazd w cudzym tempie,At Someone Else's Pace,side,R11,45,G056
+R11.08,Jeden ślad na dwóch placach,One Line Across Two Yards,side,R11,75,G056
+R11.09,Wóz techniczny,The Support Truck,side,R11,55,G056
+R11.10,Puchar dla pary,A Cup for Two,side,R11,65,G056
+R12.01,Kot w kontenerze,Cat in the Container,side,R12,45,G056
+R12.02,Pasażer w ścianie,Passenger in the Wall,side,R12,75,G056
+R12.03,Zabierz swój stukot,Take Your Footsteps with You,side,R12,50,G056
+R12.04,Winda bez parteru,No Ground Floor,side,R12,70,G056
+R12.05,Kto powtórzy imię,Who Will Say the Name Again?,side,R12,55,G056
+R12.06,Głos z fałszywego morza,Voice from a False Sea,side,R12,65,G056
+R12.07,Rekwizyt na pięć osób,A Prop for Five,side,R12,45,G056
+R12.08,Dialog między zmianami,Dialogue Between Shifts,side,R12,75,G056
+R12.09,Czyj to oddech,Whose Breath Is That?,side,R12,50,G056
+R12.10,Ostatni klient w kolejce,Last Customer in Line,side,R12,70,G056
+R12.11,Zapowiedź bez słów,A Wordless Announcement,side,R12,55,G056
+R12.12,Kurtyna na otwartym placu,Curtain Call in the Yard,side,R12,65,G056
+R13.01,Jeszcze jeden stempel,One More Postmark,side,R13,40,G035
+R13.02,Adres pod wodą,Address Underwater,side,R13,55,G035
+R13.03,Dwa miejsca przy stole,Table for Two,side,R13,30,G035
+R13.04,Ostatnia poczta,The Last Mail Run,side,R13,50,G035

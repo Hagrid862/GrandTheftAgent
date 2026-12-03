@@ -2,6 +2,8 @@
 
 Sobota po południu. Z peronu w Dolnych Halach widać ludzi na „Wandzie”. Na ekranie Kanału 8 nad tą samą barką świeci napis „NA PUSTO”. Firma ubezpieczyła ją jako wyposażenie remontowanej stoczni. Przez ostatni rozdział gracz widzi naraz obie wersje tego samego portu.
 
+[Nowe misje tego rozdziału i ich miejsce w historii](../rozszerzenie/glowna-5-8.md#rozdzial-8)
+
 ### G085. Autobus do portu
 
 W pierwszej scenie Iga wychodzi na zmianę z mieszkania. Na klamce ktoś zostawił zupę. Na ulicy spotyka właścicieli taksówki, autobusu i chłodni, które wcześniej przewinęły się przez warsztat. Przy garażu Weroniki ludzie oglądają powtórkę z pokazu albo razem z nią prostują maskę rozbitej lawety. Może przyjechać do portu jednym z tych aut lub miejskim autobusem. Przy jego drzwiach widnieje nazwa warsztatu, który w G030 zdobył kontrakt.
@@ -25,6 +27,8 @@ Na skutek cofki slip zaczyna przyjmować wodę wyżej niż na próbach. Gracz pr
 ### G090. Przerwa na reklamę
 
 Sawicki chce kupić od Igi zgodę na reklamę w chwili zejścia pasażerów. Gracz z Leną montują krótką próbkę z wcześniej zdobytego materiału. Za sprzedany film Iga dostaje pieniądze, ale słyszy własną kwestię jako dżingiel przy każdym kolejnym wejściu na antenę. Po odmowie Sawicki puszcza starą reklamę, a Lena zaniesie własny mikrofon na burtę. Publiczną przeprawę można wybrać w obu wersjach.
+
+Patrycja przesyła Lenie szkolny film córki. Jeśli w rozdziale IV wybrały kraksę, słychać na nim, jak klasa wywołuje nazwisko Patrycji z telewizji. Po postoju pod oknem widać twarz kierowczyni i dziewczynkę z kamerą w szybie auta. Lena puszcza ten krótki film Idze przed podpisaniem umowy z Sawickim. Decyzja o dzisiejszej reklamie należy do gracza.
 
 ### G091. Światło od wody
 

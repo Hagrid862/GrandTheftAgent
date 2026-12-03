@@ -2,6 +2,8 @@
 
 Piątkowa noc i sobotni ranek. Przy pierwszym odjeździe autobusu ma ruszyć odprawa. Załoga może wywalczyć dwa postoje, ale nikt przy zdrowych zmysłach nie przyjmie obietnicy od kolejnej osoby z mikrofonem. Agnieszka potrzebuje kwoty i czyjegoś podpisu.
 
+[Nowe misje tego rozdziału i ich miejsce w historii](../rozszerzenie/glowna-5-8.md#rozdzial-7)
+
 ### G073. Herbata po nocce
 
 W kuchni na barce pękła rura. Iga rozdaje gorącą wodę z termosu po nocnej zmianie. Każda osoba może pokazać jej jeden odcinek wypłaty. Przy ostatnim na dnie kubka leży żeton na darmowe śniadanie w stoczni. Justyna oddaje go koledze, który chce wrócić na ląd. Na odprawie zażąda od szefa, żeby uznał również tę zmianę przepracowaną przez kolegę.
@@ -37,6 +39,8 @@ Przed powrotem do portu Iga i Marta rozliczają wydatki. Gracz może położyć 
 ### G081. Jest jedno miejsce
 
 O świcie służbowa motorówka Elżbiety podpływa po Maksa. Jego torba z pierwszego rozdziału wróciła z pralni. Iga może mu ją zanieść i wyciągnąć rękę. Maks zostawia na łodzi kopertę z rezygnacją ze szkoły, torbę zabiera z powrotem na barkę. Zapłaci z odzyskanej części czesnego zaliczkę ludziom bez gotówki. To pokryje tylko część należności. Szkoła może już oddać jego miejsce komuś innemu.
+
+Szkoła wymaga zwrotu identyfikatora. Maks przez chwilę obraca go w palcach, aż wypada kartka z numerem Igi. Gracz wyciąga rękę. Brat oddaje jej kartkę i sam zanosi kopertę na motorówkę. „Jak zadzwonią, powiedz im, że byłem tu do końca”. Przy G016 Iga mogła odebrać za niego telefon. Tutaj to Maks podpisuje się pod rezygnacją.
 
 ### G082. Czynne od szóstej
 

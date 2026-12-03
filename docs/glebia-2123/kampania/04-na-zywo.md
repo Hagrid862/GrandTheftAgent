@@ -2,6 +2,8 @@
 
 Trzeci tydzień. Przez miasto przechodzi salonka na kołach. Żegluga Północna wyprzedaje wnętrza starych promów, Kanał 8 transmituje licytację, port żyje z nocnego festynu. Sawicki ma już nabywcę na salonkę. Iga przyszła po część, z której na licytacji nikt nie robi zdjęć.
 
+[Nowe misje tego rozdziału i ich miejsce w historii](../rozszerzenie/glowna-1-4.md#rozdzial-4)
+
 ### G037. Dobre nazwisko
 
 Lena daje Idze przepustkę kierowcy ekipy filmowej. Po raz pierwszy można swobodnie wejść do hali na Koronie. Iga prowadzi grupę statystów przez próbną dekorację, regulując tempo korowodu. Po zdjęciach jeden z nich błaga o odzyskanie jego nazwiska z napisów końcowych. Sawicki oddaje mu je w zamian za jutrzejszy dyżur. Lena daje Idze zobaczyć jego dwie listy płac.

@@ -20,6 +20,8 @@ Use the Polish spelling in English credits, subtitles, and map entries. Keep the
 | Paweł Sawicki | Auction host at Kanał 8. He auctions off the right to pick the shark's color for a minute. Later he sells Elżbieta the wide shot of the landing. |
 | Lena | Sawicki's camera operator. She keeps filming after the broadcast ends. At the barge, she and Iga set up a place where workers can go on camera and keep their faces out of the shot. |
 | Ewa Osińska | "Osa" at the market and on the track. A former rally driver who owns the market's cold storage warehouse. She signs her breakfast invitations "Ewa Osińska." |
+| Alina and Nina | An upholsterer and her twenty-year-old daughter. Their sewing machine is built into the floor of a van Iga repossessed four years ago. |
+| Lidka | Finishes the seats the upholstery machine gets wrong. She and Marta worked the same shift before the company recorded Marta at the bench. |
 | Andrzej Mazur | Private shipowner at the fuel depot. Call him "Mazur" on the radio. His freight pays enough for Iga and Marta to set up in another port. |
 | Weronika Maj | Iga's former boss. Her repossession firm works for creditors. Żegluga pays her an advance to recover *Karaś*. |
 
@@ -27,7 +29,7 @@ Use the Polish spelling in English credits, subtitles, and map entries. Keep the
 | --- | --- |
 | Franek | The nine-year-old from the bus. He knows his toy tug by the bite marks. |
 | Filip and Agata | Brother and sister. Filip has promised Agata a dance at her wedding and agreed to film it. |
-| Patrycja Król | The driver who won the car that Weronika still has keys to. |
+| Patrycja Król | The racer who won the car that Weronika still has keys to. In Chapter IV her daughter watches the station sell tickets to a digital replay of her mother's driving. |
 | Grażyna | The projectionist at the breakwater theater. |
 | Karolina | A night-shift mechanic courted by a professional sports league. Her younger sister gets to choose the last serve. |
 | Irena | A deacon at the chapel on the converted ferry. She knows the cracked bell by its second strike. |

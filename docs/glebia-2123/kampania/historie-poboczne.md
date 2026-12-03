@@ -2,6 +2,8 @@
 
 Dwanaście historii po cztery osobne spotkania. Każde ma miejsce, cel i zakończenie, po którym można wrócić do głównej opowieści. Pierwsze spotkanie otwiera się po wskazanej misji G. Następne wymagają poprzedniego spotkania danej osoby. Przed rozdziałem VI można rozegrać wszystkie 48. W późnym piątku dalekie wyjazdy czekają na osobnym zapisie swobodnej gry. Listy, nagrania i zmienione miejsca zostają w mieście. Żadna przysługa nie jest warunkiem zakończenia.
 
+[Dalsze historie w Brzegowie](../rozszerzenie/poboczne-miasto.md) · [Wyprawy na wybrzeżu](../rozszerzenie/poboczne-region.md)
+
 ## Prawe siedzenie
 
 Po G003, slip na Grobli. Władek Sikora, ojciec Uli, chce sam zabierać żonę z pracy. Zataił przed córką, że umie już jeździć autem z nowym wspomaganiem. Znacznie gorzej pamięta ulicę jej zakładu.
