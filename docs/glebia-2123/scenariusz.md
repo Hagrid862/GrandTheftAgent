@@ -1,172 +1,82 @@
 # Na pusto
 
-Kampania fabularna do gry akcji TPP. Głębia, polskie wybrzeże, 2123 rok. Gracz prowadzi Igę Lis pieszo, samochodem i u steru małego holownika. Poniżej znajduje się pełna historia, łącznie z zakończeniami. Pakiet dostępny obecnie na Macu zawiera wcześniejszy prototyp [„Stan wody”](stan-wody-scenariusz.md).
+Listopad 2123 roku. W porcie Głębia Iga Lis i Tola Wyrzyk kradną na wizji mały czerwony holownik. Chcą żyć z własnych przepraw. Kilka tygodni później redakcja, która zarobiła na ich ucieczce, sprzedaje armatorowi nagranie ich pierwszego przystanku. Brat Igi zostaje na barce z ludźmi, których sam zwerbował. Dwudziestu dziewięciu chce zejść, siedemnastu chce płynąć. Tego wieczoru obie grupy potrzebują tej samej kradzionej łodzi.
 
-## Otwarcie
+Kampania ma **osiem rozdziałów i 96 misji głównych**. Iga pozostaje grywalną postacią także wtedy, gdy siedzi na prawym fotelu i musi zaufać komuś innemu. Każdy z trzech finałów rozgrywa się w misjach G094–G096. Dodatkowe **48 misji pobocznych** tworzy dwanaście historii z własnymi zakończeniami. Łącznie są 144 napisane misje. To projekt pełnej gry. Na Macu dostępny jest wcześniejszy prototyp [„Stan wody”](proba-macos.md).
 
-Pierwszy kadr wypełnia mokra tylna szyba autobusu. Chłopiec na ostatnim siedzeniu pokazuje Idze plastikowy holownik. Gracz obraca kamerę. Za kabiną jego ciężarówki jedzie prawdziwy holownik. Ten sam czerwony kadłub, ten sam rekin namalowany na dziobie. Chłopiec kręci zabawką, żeby pokazać spód. Pod spodem jest cena z firmowego sklepu.
+## Osiem rozdziałów
 
-Iga wiezie łódź na licytację. W uchu ma Tolę, która za własne pieniądze wynajęła pusty slip pod Mostem Solnym. Na placu prowadzący aukcję już sprzedaje widzom prawo, żeby na minutę zmienić kolor rekina. Przychodzi przelew za pracę Igi. Tola patrzy, czy Iga pojedzie przez bramę zgodnie z umową. Iga włącza kierunkowskaz na Groblę.
-
-**Tola** „Lewy ci nie działa.”
-
-**Iga** „Wiem. Nie chciałam, żebyś pomyślała, że się waham.”
-
-Zjeżdżasz ciężarówką z czerwonym holownikiem przez środek transmisji. Przez parę minut to jest doskonały dzień na zostanie złodziejką. Dopiero po wodowaniu ktoś odzywa się na starym kanale rodziny Lisów.
-
-**Maks** „Karaś, ile masz wolnych?”
-
-**Iga** „Dla ciebie zawsze jedno.”
-
-W tle słychać kobietę. „Nie pytaj o siebie. Powiedz jej, ilu nas jest.”
-
-## Co zostało z wybrzeża
-
-Między 2090 a 2116 rokiem morze zalało podstacje na niskim wybrzeżu. Ubezpieczyciele wycofali się z portów po trzeciej zimie bez prądu. Ostatniej nocy wielkiej powodzi na Grobli od schodów pralni do dachu zostało sześć stopni. Dziś na tym dachu kończy się linia autobusowa. Dzieci z Grobli potrafią jeździć na rolkach po tarasach. Żadne z nich nie widziało pociągu, chociaż ich szkoła nadal nazywa się Dworcowa.
-
-Podobnie działa cały łańcuch wyspiarskich portów. **Meridian** ma flotę, głębokie nabrzeża i jedyną regularną żeglugę między ocalałymi miastami. Bilet na zewnątrz mieszkańcy mogą odpracować. Firma płaci za dostawy i przydziela miejsca powrotne. Po dawnych państwach zostały urzędy w głębi lądu. Na szlaku bałtyckim każdy ocalały port uznaje identyfikator pracownika tej samej floty. W Głębi patrol nazywa się jeszcze strażą miejską, lecz paliwo do jego samochodu kupuje Meridian. Przy przystani Uli ochronie kończy się teren służby. Gdy na publicznym pasie zderzają się dwa auta, radiowóz Meridianu przejeżdża obok. Mieszkańcy wyciągają kierowcę sami. Kto wypowie kontrakt na morzu, zwalnia swoją koję i przepada mu odcinek powrotny. Suchy Dok, pływająca stocznia firmy, rusza w sobotę do odległej rafinerii na półroczną zmianę. Dla pasażera bez pieniędzy rampa pod dźwigiem w Głębi jest ostatnią możliwością zejścia.
-
-**Splot** wynajmuje ludziom protezy i uprzęże do pracy. Zachowuje prawa do kalibracji ruchu. Tola ma własną mechaniczną dłoń, lecz co rano płaci za godzinę dokładnego czucia w palcach. Podczas targowego wyścigu zdjęcie kierowcy ściskającego kierownicę pojawia się na reklamie Splotu, zanim auto zdąży za metę. **Błysk** kupuje czas antenowy, organizuje ten wyścig i transmituje licytacje. Jego operatorzy nagrywają policyjny pościg z większym budżetem niż film weselny. Iga po kradzieży ma u tej samej spółki zawieszone konto kierowcy i rosnący rachunek za prawa do powtórek jej ucieczki. Miasto nadal ma urząd i przystań publiczną. Urząd zajmuje piętro nad lombardem, a do przystani od lat nie dopływa regularny prom.
-
-## Co stało się na rodzinnym promie
-
-Podczas powodzi w 2116 roku Iga dostała cztery opaski dla Uli Bury, jej ojca i dwóch sióstr. Zanim prom dopłynął na ich przystanek, sprzedała miejsca czterem technikom Meridianu. Za część pieniędzy kapitan kupił paliwo na drugi kurs. Resztę, wbrew temu, co powiedziała bratu, Iga wpłaciła jako zadatek na swoją pierwszą lawetę. Miała dwadzieścia dwa lata i chciała wreszcie czegoś na własność. Zrobiła potem drugi kurs. Na schodach już nikogo nie było.
-
-Siedemnastoletni Maks został na brzegu i kłamał dla niej do rana. Ojciec Uli zdążył inną łodzią. Dziewczyny trafiły do trzech portów. Wszyscy przeżyli. Rodzina złożyła się z powrotem po czterech latach. Ula dziś prowadzi ostatni publiczny slip. Jej młodsza siostra właśnie podpisała kontrakt z Meridianem. Zabieranie ludziom prawa do złej decyzji Ula zna z domu aż za dobrze.
-
-## Ludzie na tej zmianie
-
-| Osoba | Czego chce i co zrobi sama | Po czym ją poznać |
+| Rozdział | Misje | Co zmienia się w życiu Igi |
 | --- | --- | --- |
-| Iga Lis, 29 lat, kierowczyni odzysku | Chce zarabiać na własnej łodzi, odbudować kontakt z bratem i zachować pieniądze ze skoku. Potrafi nazwać swoją cenę. Gorzej jej idzie pytanie o cudzą. | Przy wysiadaniu zawsze czeka, aż pasażer pierwszy otworzy drzwi. Zdarzenie z opaskami opowiada różnie, zależnie od tego, kto siedzi obok. |
-| Maks Lis, 24 lata, bosman hotelowej barki „Niedziela” | Werbował załogę Suchego Doku. Brał dodatek za każdą umowę i zapewniał, że bilet powrotny jest opłacony. Teraz mówi pasażerom prawdę i obiecuje dwa miejsca wysiadki. Gdy siostra proponuje mu ucieczkę, zostaje na pokładzie. | Gdy boi się odebrać radio, naciska dwukrotnie zamiast mówić. Tego sygnału nauczyła go Iga. |
-| Tola Wyrzyk, mechaniczka | Wyłożyła ostatnią odprawę na slip, paliwo i przygotowanie Karasia. Umawiała się na własny zarobek z transportu w mieście. Ma prawo odmówić poświęcenia łodzi za rodzinę wspólniczki. | Robi jajecznicę lewą ręką. Prawą potrafi odróżnić dwie prawie identyczne śruby na dotyk, kiedy ma opłacone czucie. |
-| Ula Bury, gospodyni publicznej przystani | Chce, żeby młodsza siostra Janka miała dokąd wrócić, nawet jeśli dzisiaj wybiera wyjazd. Otwiera swój brzeg na własnych warunkach. | Trzyma pod ladą stare ulotki zaginionych. Na odwrocie stawia piękne stemple z rybami dzieciom, które proszą o bilet. |
-| Mira Kłos, dyspozytorka floty Meridianu | Tej pierwszej nocy zawracała łodzie po ludzi. Dzisiaj odpowiada za termin odejścia Doku i premię za pełną obsadę. Wie o zabranym prawie powrotu. Zatrudniła Maksa, bo ludzie ufają jego nazwisku. | Poznaje statki po szumie radia. Pamięta numer dachu, z którego zabrała ojca Uli. Załatwiła mu wtedy miejsce obok siebie. |
-| Sawa Bilski, gospodarz aukcji Błysku | Ma kupca na Karasia i obstawił własne transmitowane zawody. Kiedy łódź znika w transmisji, sprzedaje nawet pościg. Będzie trzymał stronę Igi dokładnie tak długo, jak długo ludzie oglądają. | Odruchowo poprawia światło nad twarzą rozmówcy, także przy stole w kuchni. |
+| [I. Czerwony rekin](kampania/01-czerwony-rekin.md) | G001–G012 | Odjeżdża z aukcji z holownikiem. Na pierwszym przystanku orientuje się, że nie ma nawet gdzie postawić wózka pasażerki. Na starej przystani otwiera własną firmę. |
+| [II. Miasto na kredyt](kampania/02-miasto-na-kredyt.md) | G013–G024 | Na nocnych wyścigach może wygrać zasobnik, sprzedać Sawie przegraną albo zastawić samochód, na który przez pół życia zarabiała. |
+| [III. Z drugiej ręki](kampania/03-z-drugiej-reki.md) | G025–G036 | Pracuje w warsztacie Toli. Firma Splot potrafi wypisać jej podpis mechaniczną dłonią nawet wtedy, gdy samej Toli skończył się abonament na czucie w palcach. |
+| [IV. Na żywo](kampania/04-na-zywo.md) | G037–G048 | W trakcie festynu załoga kradnie ruchomy pomost. Gracz wybiera, czy wywiezie go w korowodzie, czy złapie na wodzie. Sawa ma dwóch nabywców tego samego nagrania. |
+| [V. Wyspy Solne](kampania/05-wyspy-solne.md) | G049–G060 | Pierwszy płatny rejs z pasażerami kończy się przy kasie Rut, jednej z osób, którym Iga sprzedała kiedyś miejsca spod nóg. Po powrocie Maks sam wyjawia, na czym zarobił. |
+| [VI. Prom bez przystanku](kampania/06-prom-bez-przystanku.md) | G061–G072 | Zwykły piątkowy prom mija rodziny na brzegu. Iga goni „Niedzielę” po estakadzie, przesiada się na kolejkę i z pomocą Toli przerzuca pomost na odpływającą barkę. |
+| [VII. Dwie tygodniówki](kampania/07-dwie-tygodniowki.md) | G073–G084 | Kiedy ludzie upominają się o zaległe wypłaty, Janka pierwsza podpisuje żądanie i pierwsza zanosi narzędzia na Dok. Maks ma szansę zejść z barki sam. |
+| [VIII. Na pusto](kampania/08-na-pusto.md) | G085–G096 | Iga ma jedno okno na hol i trzy oferty. Gracz osobiście przyjmuje linę. Kilka tygodni później wychodzi do pracy i przekonuje się, komu teraz przypada jego pierwszy zarobek. |
 
-## Akt I. Komu ukradliśmy łódź
+[48 misji pobocznych](kampania/historie-poboczne.md) · [Region, próby i plan produkcji](plan.md) · [Analiza gier, które wpłynęły na scenariusz](analiza-gier.md)
 
-### 01. Cena wywoławcza
+## Pierwsze trzy minuty
 
-Start za kierownicą. Pierwsze światła i autobus z zabawką pozwalają wyczuć gabaryt ciągnika aukcyjnego. Pierwszą własną lawetę Iga zostawiła pod warsztatem. Iga i Tola umówiły się, że wykradną Karasia, zanim pójdzie pod młotek. Sawa ma już na widowni prywatnego kupca. Łódź jest jedynym sprawnym holownikiem w tym basenie, który mieści się przy starych przystankach. Sama firma woli wynajmować duże jednostki na zewnątrz. Tola zakłada, że zanim skończy się spór o własność, załoga zdąży kilka razy dobrze zarobić.
+Mokra tylna szyba autobusu. Chłopak na ostatnim siedzeniu pokazuje Idze plastikowy holownik. Gracz obraca kamerę. Za kabiną jego ciężarówki jedzie taki sam, tylko długi na kilka samochodów, z takim samym czerwonym rekinem na dziobie. Chłopak obraca zabawkę do góry dnem i pokazuje cenę. Światło zmienia się na zielone.
 
-Po zjeździe z aukcji furgon ochrony rusza za graczem. Dwie widoczne trasy prowadzą do slipu. Na placu Błysku zmieści się cała ciężarówka, ale operator utrwali twarz Igi. Przy moście przejedzie pod niską reklamą dopiero po stracie stojaka z drogą kamerą na lawecie. Koszt obu dróg Tola wypowiada przed skrętem. W pierwszej wersji ktoś przy następnym przystanku prosi Igę o zdjęcie ze złodziejką z aukcji. W drugiej Sawa wystawia ekipie rachunek za kamerę. Iga woduje łódź. Przy pierwszym nabrzeżu rzuca cumę Toli, która odbiera ją bez słowa. Na barce Maks ogląda powtórkę wodowania. Poznaje stary slip, przy którym Tola od miesięcy majstruje przy gnieździe ładowania. Odzywa się na ich rodzinnym kanale.
+Prowadzący aukcję już sprzedaje widzom prawo, żeby na minutę zmienić kolor rekina. Przychodzi przelew za pracę Igi. Tola ze slipu widzi kierunkowskaz ciężarówki.
 
-### 02. Głos z Niedzieli
+**Tola** „Lewy ci nie działa”.
 
-Iga zostawia Tolę przy silniku. Ula wciska jej klucze do auta i prosi, żeby sprawdziła, czy na barce jest jej siostra Janka. Iga jedzie drogą wzdłuż czerwonych okien barki. Może zatrzymać się przy dwóch przystankach, podejść pieszo do burty i rozmawiać z pasażerami. Dopiero spod suchej wieży nad Basenem Siedem widzi brata przy trapie. Ma czystą kurtkę Meridianu i torbę gotową do zejścia. Sam podaje torbę osobie potrzebującej ciepłych rzeczy i zostaje.
+**Iga** „Wiem. Nie chciałam, żebyś pomyślała, że się waham”.
 
-Mira poprosiła go o zebranie czterdziestu sześciu osób na sezon. Powiedział, że każdy ma zapewniony powrót. Dziś po raz pierwszy odczytał załodze pełne warunki, które od początku miał w kieszeni. Siedemnaście osób nadal chce jechać, wśród nich Janka, która ma w stoczni wyczekiwane miejsce przy budowie silników. Dwadzieścia dziewięć chce zejść w Głębi. Załoga od dwóch tygodni mieszka i pracuje na wodzie. Lądowy trap zdjęto do naprawy, a na firmowy prom do miasta wpuszczają teraz tylko pracowników ze stałą przepustką. Na służbową łódź schodzi się po pionowej drabince. Pola, brygadzistka malarzy, pokazuje Idze, gdzie dotąd kończył się trap. Jeździ na wózku. Po wycofaniu motorówek z niskim pokładem do wyjścia potrzebuje ruchomego pomostu. Kilkoro ludzi mogłoby wymknąć się osobno. Po zejściu bez odprawy Meridian skreśliłby ich z listy płac. Pola chce też zabrać z tej barki swoje dwie tygodniówki. W sobotę o wieczornym przypływie duży holownik zabierze Dok za zewnętrzny falochron. Na otwartym pokładzie Karasia jest miejsce na osprzęt holowniczy i dwie osoby przy pracy. Żeby przenieść całą zmianę, trzeba pociągnąć „Niedzielę”. Przed odpłynięciem zdąży przeciągnąć całą barkę z ludźmi. Na otwartym morzu nie dogoni Doku. Służbowa łódź, którą Mira oferuje tylko Maksowi, czeka przy trapie.
+Skręt należy do gracza. Z placu Błysku wyjedzie z całą ciężarówką w kadrze. Pod niską reklamą straci stojak kamery. Po wodowaniu w radiu odzywa się brat z pytaniem, ile mają wolnych miejsc. Pierwsza opłata dla Igi dawno już przyszła. Teraz powinna się zastanowić, komu za nią pracuje.
 
-**Iga** „Jechałam tu po ciebie.”
+## Kiedy gracz może wybrać własną kolejność
 
-**Maks** „Słyszałem. Od razu miałaś dla mnie miejsce. Nawet nie spytałaś, dla kogo dzwonię.”
+Po poznaniu Osy można najpierw ułożyć się z targowiskiem w G014 albo pojechać na slalom Poli w G015. Oba spotkania prowadzą na nocną zmianę G016. W warsztacie po G028 niezależnie otwierają się zawody o podnośnik G029 i próba panelu G032. Nocną zmianę G030 można rozegrać zaraz po zdobyciu podnośnika. Audycja G033 czeka na zakończenie pracy w hali i próby Janki. Przed skokiem można w dowolnej kolejności przygotować platformę G040 i obejrzeć miejsce z kamerą Leny w G041. W G082 na mapie są trzy osoby. O kolejności wizyt decyduje gracz. Numer misji służy do odnalezienia jej w scenariuszu.
 
-**Janka, do Maksa** „A moje siedemnaście liczysz z tobą czy beze mnie?”
+Dalsze odjazdy mają konkretne granice. Zmiana pracowników rusza po odprawie. Pościg za barką zaczyna się, kiedy gracz zauważy ruch za oknem kuchni. Jeżeli w czasie swobodnej gry Iga zobaczy z samochodu otwarte kino na falochronie, może zawrócić bez utraty ludzi, frachtu czy ostatniego zapisu.
 
-**Maks** „Bez mnie. Siebie policzę na końcu.”
+## Ludzie, z którymi spędzisz ten miesiąc
 
-### 03. Pierwsza wypłata
+**Iga Lis, 29 lat.** Od powodzi odbierała portowcom niezapłacone auta i łodzie. Za jej pierwszą lawetę częściowo zapłacili technicy, którym w 2116 sprzedała miejsca już obiecane rodzinie Burych. Kapitan dostał pieniądze na powtórny rejs, a Iga po cichu zatrzymała zadatek na wóz. Ludzi nie zastała drugi raz na schodach. Jeśli dziś odda Rut kluczyki, naprawdę utraci możliwość zabezpieczenia nimi pożyczki u Toli.
 
-Tola przy stole sumuje koszt dwóch przystanków. Karaś ma dość energii na krótki kurs portowy. Żeby pociągnąć ciężką barkę pod falochron, muszą zdobyć przemysłowy zasobnik energii. Iga startuje więc na Targu Cewek w nocnym wyścigu samochodów odzysku. Zwycięzca dostaje zasobnik Splotu. Sawa proponuje go też za wyreżyserowaną przegraną na ostatniej prostej. W tym wariancie musi być widać twarz Igi na antenie. Jeżeli gracz wcześniej uniknął kamery, teraz ma powód, żeby rozważyć ten koszt ponownie.
+**Tola Wyrzyk.** Opłaciła slip ostatnią odprawą. Chce mieć warsztat, w którym klient może przynieść zepsutą protezę bez okazania umowy. Zdarza jej się zataić przed Igą ból ręki, bo wie, że Iga gotowa jest oddać za nią cudze pieniądze. Kiedy obie staną pod ostatnim dźwigiem, sama zdecyduje, której z nich odda sterowanie.
 
-Wyścig wykorzystuje oba mosty. Gracz może pojechać uczciwie i wygrać. Po przegranej może spróbować ponownie albo zastawić u pośrednika własną lawetę Igi za zasobnik. Pośrednik zabiera ją spod garażu. Przy umówionym wyniku Sawa dostaje wyłączność na następny skok. Nikt nie musi wygrać wyścigu zręcznościowego, żeby zobaczyć dalszą historię.
+**Maks Lis, 24 lata.** Bosman barki mieszkalnej „Niedziela”. Szkoła pilotów dałaby mu pracę, z której wraca się do domu codziennie. Za 46 podpisów pod umowami dostał po 180 od osoby. Wiedział, że przy rezygnacji bilet powrotny przepada. Powiedział ludziom, że powrót jest opłacony. Pod koniec piątego rozdziału przyznaje się publicznie, kiedy piątkowy prom nadal kursuje w rozkładzie. Na reakcję Miry nie ma wpływu.
 
-### 04. Jajka na dwa
+**Ula, Rut i Janka Bury.** W noc powodzi trzy siostry i ich ojciec czekali przy pralni na cztery sprzedane opaski. Wszyscy przeżyli, rodzina spotkała się ponownie po czterech latach. Ula dziś prowadzi ostatnią publiczną przystań. Rut na Wyspach potrafi rozpoznać pismo na starym bilecie. Janka chce budować silniki w Suchym Doku. Zostanie z siedemnastką nawet wtedy, gdy Ula podstawi jej prywatne auto pod sam trap.
 
-Punkt odbioru zasobnika otworzą o ósmej. Tola zabiera Igę na poranny bazar w Podszybiu. Gracz wybiera muzykę w aucie, podjeżdża po jajka, przytrzymuje rondel na kuchence w kabinie. Kiedy później, już na wodzie, mijają betonową ostrogę, obie przechylają się automatycznie w tę samą stronę, żeby patelnia nie zjechała. Po raz pierwszy widać, jak długo razem pracują. Tola może jeszcze usmażyć drugą porcję dla Maksa. Gracz może usiąść i zjeść z nią w ciszy.
+**Pola.** Prowadzi brygadę malarek i jeździ na wózku. Chce zejść, zabrać dwie tygodniówki i zdążyć do syna. Pozwala ekipie ćwiczyć na jej przystanku do chwili, gdy ktoś bez pytania próbuje ją podnieść. To ona pierwsza przekracza pomost na Grobli i ona ustawia kąt ostatniej próby.
 
-Na brzegu Iga spotyka Ulę. Do drugiego postoju będą potrzebować jej slipu. Ula mówi, kto czekał na cztery opaski w 2116 roku. Gracz może powiedzieć Toli o zadatku w cztery oczy jeszcze przy kuchence albo wyjść i pozwolić, żeby powiedziała jej Ula. Prawda zawsze wychodzi na jaw. Przy pierwszym wariancie Tola później sama pożyczy Idze ciężki sprzęt. Przy drugim do kolejnej roboty pojedzie razem z nią i zachowa klucze.
+**Mira Kłos.** Dyspozytorka Meridianu w czasie powodzi zabrała ojca Uli z dachu i do dziś pamięta numer jego domu. Teraz musi obsadzić półroczną zmianę przy rafinerii. Za brak ludzi straci premię. Publiczny dowód, że firma werbuje ich fałszywą obietnicą powrotu, kosztowałby ją stanowisko. Umie załatwić ratunek jednej rodzinie i potrafi odebrać kilkudziesięciu osobom ostatni postój.
 
-## Akt II. Na czyim jesteś holu
+**Sawa i Lena.** Sawa prowadzi stację Błysk. Najpierw sprzeda na antenie kradzież Karasia, potem ujęcie przystani odkupi od niego Mira. Lena robi oba zdjęcia. Jej własny wybór przyjdzie w montażowni, kiedy poprosi Polę o zgodę na pokazanie twarzy. Przy finale może odejść od służbowej kamery i stanąć z własnym mikrofonem między ludźmi.
 
-### 05. Czucie w palcach
+**Osa i Dera.** Osa stoi po jednej stronie kanału ze swoją chłodnią, zakładami i torami wyścigowymi. Dera stoi po drugiej ze zleceniami, za które płaci gotówką. Osa potrzebuje wracających do miasta klientów. Dera płaci za to, żeby właśnie dziś Iga opuściła Głębię. Tola przywozi z pierwszego spotkania z nim dwa breloki. Jeden wiesza nad pustym siedzeniem Igi.
 
-W punkcie Splotu na Koronie Iga i Tola odbierają zasobnik z targu. Na oczach Igi kończy się opłacona kalibracja dłoni Toli. Chwilę wcześniej dopasowała drobną część do silnika na wyczucie. Teraz prosi Igę o wyjęcie monety z wózka zakupowego. Pracownik proponuje jej pół roku czucia za oddanie nagrań ruchu ręki. Tola pamięta, że taką samą ofertę dostała przed zwolnieniem. Dziś wyuczona na niej mechaniczna ręka pokazuje nowym klientom, jak podpisać umowę.
+**Wera.** Była szefowa Igi utrzymuje firmę z odbierania sprzętu na zlecenie. W I rozdziale pozwala jej wynieść rzeczy z ostatniego auta. W III ma już podpis Meridianu na odbiór Karasia. W IV próbuje pobrać cudzy ciągnik w zamian, a w VII będzie musiała publicznie przepuścić Igę lub ryzykować własnym wozem. Nie zwolni ludzi za przegrany pościg. Lepiej jej wychodzi obciążanie klienta kosztami.
 
-To Tola wybiera. Oddaje zasobnik do montażu poza firmą i rezygnuje z oferty. Gracz podejmuje inną decyzję. Może zapłacić Toli od razu z pieniędzy za dostarczenie Karasia na aukcję. Może też zachować pieniądze i obiecać jej cały przychód z pierwszego płatnego kursu po finale. W obu wypadkach Iga przytrzymuje zasobnik, aż Tola posadzi go w gnieździe. Tola zapisuje na burcie kredą, do kogo należy pierwsza wypłata. W epilogu jedna z nich może zetrzeć napis.
+## Kto tu rządzi
 
-### 06. Królowa złomu
+Między rokiem 2090 a 2116 morze zalało podstacje niskiego wybrzeża. Z dachu dawnej pralni odjeżdżają teraz autobusy. Na szlaku bałtyckim ocalałe porty przyjmują ten sam identyfikator pracownika Meridianu. Armator utrzymuje dalekie promy, trzy głębokie nabrzeża i miejski patrol do granicy własnej koncesji. Przy Grobli radiowóz mija kraksę na publicznym pasie. Kierowcę wyciągają mieszkańcy. Na falochronie nadal działają kino i targ, są też ludzie, którzy stąd nigdy nie wyjechali. Mogą mieć pieniądze na bilet w jedną stronę i wciąż nie dostać miejsca w drodze powrotnej.
 
-Sawa sprzedaje na antenie historyczną salonkę Meridianu. Na czas aukcji nabrzeże Korony otwiera się dla ekip filmowych i przewoźników. Iga chce zabrać stamtąd ruchomy pomost dla pasażerów. Ula podstawia ciągnik przystani. Bez pomostu na publicznym brzegu zejdą tylko ludzie zdolni przeskoczyć szczelinę. Ula zgadza się przyjąć barkę pod warunkiem, że nikt nie będzie musiał wysiadać w ten sposób. Przygotowanie jest widoczne na ziemi. Gracz jedzie obejrzeć dwa końce pomostu. Z jednej strony jest sucha droga dla zestawu ciężarowego, z drugiej stromy zjazd do wody.
+Splot pobiera opłatę za dokładność ruchu roboczych protez. Błysk handluje prawem do pokazywania ludzi, na których zarabiają pozostałe firmy. Przed finałem kamery rozpoznają Karasia po aukcyjnym rekinie, a działający zgodnie z umową system oznacza barkę pełną pracowników jako pusty ładunek.
 
-W dniu aukcji można pojechać w korowodzie zabytkowych aut i wywieźć cały pomost na oczach kamer. Przy podejściu od wody ciągnik prowadzi Tola. Gracz podprowadza Karasia po pomost schodzący z pochylni. W obu wariantach ochrona chce odebrać swoją własność. W pierwszym gracz prowadzi ciężki zestaw przez zamykające się targowisko. W drugim sam dobija do kolejnych odbojnic, podczas gdy ulicą równolegle ściga się Tola. Każde podejście ma własny punkt wznowienia. Sawa kasuje za transmisję. Jeśli Iga dała mu wcześniej wyłączność, pokazuje materiał jako wspólną akcję ekipy i sponsora. Bez wyłączności montuje z niej publiczne upokorzenie Meridianu. W obu wersjach na ostatnim ujęciu widać Ulę, która przymierza koniec pomostu do publicznego brzegu. Do transmisji Sawa bierze zbliżenie Uli. Szeroki plan z adresem przystani zostawia dla drugiego klienta. Płaci za niego dyspozytornia floty.
+## Czas, wybory i trzy poranki
 
-### 07. Cztery obiady
+Pierwsze pięć rozdziałów zajmuje blisko miesiąc. Regularny piątkowy prom, terminal dostępny z ulicy i normalnie działająca kuchnia pozwalają poznać ludzi przed kryzysem. Ostatnie trzy rozdziały zajmują piątek i sobotę. Poza zatoką mała łódź nie dogoni oceanicznego holownika. Okno wyjścia wystarcza na jeden obieg i dwa postoje w porcie albo jeden płatny hol za falochron. Żaden z wcześniejszych wyborów nie blokuje trzeciej oferty Dery.
 
-Maks dostaje godzinę wolnego. Prosi Igę, żeby po drodze zajrzała do dawnego mieszkania nad pralnią. W szafce zostały trzy talerze dziecięce i jeden zwykły. Matka odstawiła je kiedyś dla rodziny Uli, żeby mieli na czym zjeść po przeprawie. Iga przynosi je na Karasia. Tola dobija pod kuchnię „Niedzieli”. Obie wchodzą po drabince. Przy stole z Maksem i Janką Iga nakłada zupę. Można umyć czwarty talerz albo zapakować go z powrotem do torby.
+| Co zrobiła Iga | Kiedy do niej wróci |
+| --- | --- |
+| Pokazała twarz albo sprzedała prawa Sawie | Na magnesie, na trybunie i w materiale ze skoku będzie inna osoba. Lena ma szerokie ujęcie w obu wersjach. |
+| Wygrała kupon, sprzedała wynik albo zastawiła lawetę | Rut na Wyspach może dostać klucze, kwit albo nic. Tola w G080 przyjmuje tylko zabezpieczenie, które wciąż należy do Igi. |
+| Sama wyznała Toli prawdę o powodzi albo zamilkła | Jedna z kobiet obsługuje dźwig, druga przyjmuje pomost z poziomu wody. Gracz w G068 wykonuje inne zadanie. |
+| Wybrała szybki autobus lub chłodnię w warsztacie | Na porannej linii pozostaje oznaczenie wykonawcy. W G085 Iga może wrócić nią do portu i zobaczyć, kto pracuje na jej decyzji. |
+| Wybrała ląd lub wodę przy kradzieży pomostu | W G045 zmieniają się pojazd, trasa, obsada i pościg. Oba warianty prowadzą do tego samego odkrycia Miry. |
+| Zdążyła nagrać słowa Miry albo skończył się czas antenowy | Na odprawie może odtworzyć jej zgodę lub przynieść pokwitowanie z Polą. Pieniądze wypłaca dopiero zatwierdzona ugoda. |
+| Zapłaciła Toli od ręki albo obiecała pierwszy fracht | Po ugodzie Iga spłaca z pensji pozostałe należności. Przy wolnej przeprawie rozlicza z Tolą pierwszy bilet. Na kontrakcie Dery pieniądze dzielą bezpośrednio przy kasie. |
 
-Pod koniec obiadu Maks przyznaje, że za werbunek dostał dodatek. Zapłacił nim za pierwszy semestr szkoły pilotów.
+Po **ugodzie** ludzie dostają wypłaty i oba postoje, a Iga oddaje łódź. W epilogu sama uruchamia sygnał naprawionego firmowego promu. Po **otwarciu publicznej trasy** zachowuje Karasia i sprzedaje pierwszy bilet Uli, lecz załoga czeka na zaległe pieniądze, a Maks płynie do rafinerii. Po **przyjęciu frachtu Dery** Iga i Tola mogą kupić, co chcą, w porcie, w którym nikogo nie znają. Na barce zostało też 29 osób, które chciały zejść. Ostatni ruch gracza w tym wariancie to próba odpowiedzi bratu przez radio.
 
-**Janka** „Ile dostawałeś od osoby?”
-
-**Maks** „Chciałem przestać mieszkać w pracy. Jak masz patent, po zmianie schodzisz na ląd.”
-
-**Janka** „Maks. Ile dostałeś za mnie?”
-
-**Maks** „Sto osiemdziesiąt.”
-
-Janka podaje mu talerz z zupą dla Poli. „Jak zejdziesz na dół, to zacznij od tej liczby.” Iga wstaje, żeby go wyręczyć. Maks bierze talerz pierwszy. Z dołu słychać jeszcze raz „sto osiemdziesiąt”. Tym razem przez pokładowy głośnik.
-
-Po obiedzie Iga decyduje, czy wcześniej odda Uli kluczyki do pierwszego wozu kupionego za cztery miejsca. Jeśli wóz poszedł w zastaw w misji 03, zamiast kluczy Iga oddaje kwit zastawny i prawo do odzyskania go za jej przyszły fracht. Ula czeka na lądzie. Przy przekazaniu wozu lub kwitu mówi, że siostry mają prawo upomnieć się o swoją część. O przeprosinach będzie z nimi rozmawiać sama.
-
-### 08. Dźwięk próbny
-
-Mira puszcza Idze nieemitowane ujęcie Sawy. W oknie mieszkania Uli odbija się koniec pomostu i tablica z godzinami otwarcia. Teraz dyspozytorka wie, przy którym brzegu planują wysadzić ludzi. Żeby uprzedzić drugi skok, flota przenosi „Niedzielę” zza mostu pod zewnętrzny dok o zmianę wcześniej. Załoga traci ostatnią zmianę na przygotowanie. Iga stoi na brzegu przy oknie kuchennym „Niedzieli”. Za szybą Pola wciąż obiera jabłko, kiedy cała kuchnia zaczyna odpływać. Na ulicy rusza pościg. Iga ściga barkę po estakadzie, wysiada pod zamkniętym odcinkiem i biegnie pieszo po starym peronie. Trzeba załadować pomost zdobyty w misji 06 na rufę „Niedzieli”, zanim barka przejdzie pod ostatnim dźwigiem. Tola przywiozła pomost pod dźwig z przystani Uli. Jeżeli Iga wcześniej powiedziała Toli prawdę sama, prowadzi dźwig, a Tola przyjmuje ładunek z pokładu. W przeciwnym razie Tola zatrzymuje klucz do dźwigu, Iga musi wykonać odbiór od strony wody. Gracz widzi skutek wcześniejszej rozmowy w przydziale pracy.
-
-Na rufie ktoś puszcza próbny sygnał końca zmiany. Pasażerowie idą do wyjścia i po raz pierwszy widzą, ilu ludzi staje przy każdym z dwóch zejść. Maks próbuje odezwać się przez głośnik. Janka odkłada mu mikrofon. Sama mówi Mirze, że chce płynąć, a jej sąsiadka chce wracać. Obie chcą dostać wypłatę za przepracowane dwa tygodnie. Mira odwołuje ostatni planowy kurs łodzi służbowej. Od tej chwili jej sternik ruszy tylko na osobiste polecenie dyspozytorki. Duży holownik Meridianu czeka już na otwarcie wyjścia w morze. Do obu brzegów wciąż może podejść Karaś.
-
-## Akt III. Dwa brzegi
-
-### 09. Głos, który cię uratował
-
-Mira zaprasza Igę do swojej kabiny dyspozytorskiej na Koronie. W czasie rozmowy milknie sygnał windy przychodni na Grobli. Na obrazie z taniej kamery starszy mężczyzna trzyma drzwi laską. Mira rozpoznaje ojca Uli. Załatwia mu przewóz. Później Iga mija to auto na moście. Ta kobieta naprawdę umie pomóc człowiekowi na drugim brzegu. Robi to wtedy, kiedy uzna, że warto.
-
-Mira ma sterników potrzebnych do bezpiecznego wyprowadzenia Doku. Brakuje jej ludzi do pierwszej pełnej zmiany przy remoncie rafinerii. Za nieobsadzone stanowiska firma potrąci jej premię. O wiele drożej będzie ją kosztował publiczny dowód, że firma werbuje pasażerów z fałszywą obietnicą powrotu. Proponuje zwykły targ. Meridian wypłaci całej załodze zaległe dwie tygodniówki i wyda rozkaz dwóch postojów, jeśli Iga zwróci Karasia oraz weźmie na siebie kradzież. Drugą ofertę składa tylko jej. Iga może zaraz wrócić z Maksem służbową łodzią. Wywołany brat odmawia obu kobietom podejmowania tej decyzji za niego.
-
-**Mira** „Kiedy zabierałam starego Burego, nie spytałam, czy ma bilet.”
-
-**Iga** „A gdyby dziś stał przy trapie?”
-
-Mira przechodzi na kanał przychodni. „Panie Władku, niech pan już puści te drzwi. Jadą po pana.” Odpowiedź na pytanie o wszystkich pozostałych zostawia Idze.
-
-### 10. Czynne od szóstej
-
-Ula, Tola i Maks udostępniają trzy miejsca spotkań. Można odwiedzić je w dowolnej kolejności. Ula puszcza Igę starą kolejką bagażową wzdłuż zatopionej ulicy. Z góry widać oba miejsca wysiadki. Tola zabiera ją na krótki płatny kurs holowniczy i dopiero przy kasie pokazuje, ile rzeczywiście zarobiłyby w rok. Kupiec oferuje im drugi, dobrze płatny fracht poza Głębię. Maks wpuszcza Igę na dolny pokład. Janka pozwala jej usiąść w szkoleniowej kabinie dźwigu i samodzielnie przenieść pojemnik na drugą stronę namalowanej linii. Chce tu pracować, bo po czterech latach rozłąki wciąż woli żurawie od mieszkania pod opieką sióstr. Idze na drogę do Uli daje wczorajszy talerz, pełen racuchów.
-
-Po tych spotkaniach wszystkie sposoby działania są jawne. Tola godzi się na zwrot statku i wypłatę zaległych pieniędzy pasażerom, jeśli Iga odda jej cały przyszły fracht lub samochód jako zabezpieczenie. Iga i Tola mogą też zatrzymać Karasia i wykonać darmowy rejs na dwa brzegi. Ceną będzie ujawnienie twarzy załogi. Prywatny fracht poza Głębią pozwoli obu kobietom wyjść na swoje zgodnie z pierwotną umową. Tola mówi, pod czym się podpisuje sama. Do ostatniej odprawy gracz może wrócić na ulice i zmienić zamiar.
-
-### 11. Płynie pusta
-
-Na basenie ktoś z Błysku zamontował wielki reklamowy ekran skierowany do widzów na lądzie. Algorytm podpisuje jednostki według zakupionego rodzaju ubezpieczenia. „Niedziela” jest ubezpieczona jako przewożone wyposażenie stoczni. Kamera puszcza na żywo ogromny napis **NA PUSTO** nad głowami ludzi przy oknach. Dziecko z autobusu rozpoznaje czerwonego rekina i pokazuje go matce. Dopiero teraz ten sam dowcip reklamowy co na początku spotyka się z ciszą.
-
-Gracz sam prowadzi Karasia do burty. W trzech miejscach prąd spycha dziób do ściany. Gracz zna ten odcinek z płatnego kursu w misji 10. W osłoniętych miejscach może się zatrzymać. Na barce Maks czeka z cumą w rękach. Tola pyta o jego decyzję i otrzymuje odpowiedź na radiu dostępnym wszystkim. Załoga zdąży zrobić jeden obieg basenu z dwoma krótkimi postojami. Gdy duży holownik wyprowadzi Dok poza falochron, kolejnej próby już nie będzie. Z dziobu Iga widzi trzy miejsca, w których ktoś czeka na linę. Inspektorka z pokwitowaniem dla pracowników chce przejąć Karasia po drugim postoju. Ula podaje mikrofon pasażerom, którzy chcą zaryzykować otwartą przeprawę. Kupiec czeka przy własnym frachcie. Gracz podpływa i wysłuchuje warunków. Może jeszcze odejść od burty. Dopiero przyjęcie odpowiedniej liny zatwierdza przebieg rejsu. Na prośbę Igi inspektorka odczytuje pasażerom zgodę na wypłatę zaległych tygodniówek, zanim Maks poda linę.
-
-### 12. Port macierzysty
-
-**Dwa przystanki na koszt Igi.** Gracz oddaje ster Toli na czas przyjęcia pasażerów i wraca na przód, żeby rozłożyć skradziony pomost. Pierwszy postój przy przystani Uli służy dwudziestu dziewięciu osobom. Drugi przy stoczni siedemnastu. Janka sama wciąga na pokład skrzynkę narzędziową. Maks wraca do Głębi obsadzić pierwszy brzeg. Mira zatwierdza wypłaty i zabiera Karasia. Iga sama wchodzi do auta służbowego na oczach kamer. Po przeskoku o kilka tygodni gracz dostaje krótką, grywalną zmianę Igi przy naprawie firmowego promu, na poczet ugody za kradzież. Może uruchomić sygnał pokładowy, gdy zobaczy Tolę na nabrzeżu. Ta czeka na zapłatę pierwszej raty. Na rozkładzie nadal widnieje tylko jeden armator.
-
-**Wolna burta.** Gracz trzyma Karasia przy barce. Sawa chce zbliżenie Igi. Gracz kieruje reflektor na trap. W transmisji najpierw słychać Jankę, która chce jechać, potem Polę, która chce wrócić do syna. Firma nie może już przedstawić zejścia na ląd jako ucieczki całej załogi. Iga prowadzi barkę przy targowych łodziach do publicznego brzegu. Dwadzieścia dziewięć osób wysiada. Siedemnaście zostaje na pokładzie. Na drugim postoju Maks idzie z nimi do stoczni i przyznaje przed kamerą, ile zarobił na ich podpisach. Płynie na sześć miesięcy jako zwykły robotnik. Załoga zachowuje Karasia, lecz Meridian wstrzymuje zaległe wypłaty do rozstrzygnięcia sporu i wyklucza łódź ze swoich nabrzeży. Kilka tygodni później Karaś pcha małą barkę pasażerską po starej trasie. Iga osobiście sprzedaje Uli bilet. Ula płaci pełną cenę, zabiera dwie opaski i z ostatniego siedzenia pyta, o której wracają. W rozkładzie publicznego przystanku po raz pierwszy jest też rejs powrotny.
-
-**Dobry interes.** Przy burcie Iga słyszy ofertę prywatnego armatora. Wypłaci dość, by pokryć długi obu kobiet, jeśli przejmą jego pływający zasobnik i pociągną go do wyjścia. Fracht jedzie do portu poza szlakiem Meridianu. Tam kupiec zagwarantował kobietom postój i dalszą pracę. To kupiec, którego Tola przedstawiła Idze przy kasie w misji 10. Iga może wziąć na hol zasobnik albo barkę. Drugi holownik właśnie odchodzi w morze, a drugi obieg basenu skończy się po zamknięciu wyjścia. Maks daje Idze ostatnią szansę podania liny. Gracz może zawrócić aż do chwili, gdy własnoręcznie przyjmie linę od kupca. Potem prowadzi łódź obok „Niedzieli”. Siedemnaście osób jedzie tam, gdzie chciało. Pozostałe dwadzieścia dziewięć zostaje na barce, gdy duży holownik wyprowadza ją z dokiem. Maks zostaje razem z nimi. Tola i Iga mają holownik, udział w kontrakcie i wynagrodzenie w gotówce. W Głębi obie są poszukiwane za kradzież, więc pierwszy zarobek muszą wydać w obcym porcie. W epilogu przy obcym nabrzeżu Iga otwiera drugie krzesło dla pasażera. Przychodzi wiadomość głosowa od Maksa. Słychać, jak uczy kogoś obsługi radia, dwa naciśnięcia, przerwa, dwa naciśnięcia. Iga może odpowiedzieć. Tego dnia brat już nie odbiera.
-
-## Co gracz może robić po drodze
-
-- **„Prawe siedzenie”.** Od 04. Ula uczy ojca jeździć autem z nowym wspomaganiem. Gracz najpierw prowadzi przez stare targowisko, potem oddaje mu kierownicę i sam wskazuje miejsca, które pamięta sprzed powodzi. Ojciec raz celowo skręca inaczej. Pod dawnym zakładem fryzjerskim czeka na żonę z małym bukietem. Po lekcji pan Władek pozwala Idze pożyczać auto między zleceniami. Jego bukiet leży na tylnym siedzeniu do wieczora.
-- **„Jutro mam obie ręce”.** Od 05. Na nocnej zmianie Tola obstawia zawody w naprawianiu zepsutych zabawek przy muzyce. Gracz może jej przynieść najdroższy model Błysku albo plastikową łódkę chłopca z autobusu. Pierwszy podpina ekrany sponsora i daje gotówkę. Drugi sprawia, że w 11 dziecko puszcza sprawnego rekina po wodzie zamiast trzymać go za szybą. Tola zostawia pieniądze albo zabawkę właścicielowi według umowy zawartej przed startem.
-- **„Pirat na weselu”.** Od 06. Sawa chce odzyskać wóz transmisyjny, który fotograf wypożyczył na wesele siostry. Gracz odnajduje zabawę na dachu hali. Może natychmiast odprowadzić wóz albo zostać do końca pierwszego tańca i samemu sfilmować parę. Jeśli poczeka, wesele zajmie pierwsze sekundy późniejszej transmisji z pościgu. Nowożeńcy będą dumni. Sawa dopisze Idze koszt czasu antenowego.
-
-Długi rejs zostaje zapowiedziany wcześnie, ale godzina odpłynięcia zmienia się tylko po kolejnych wspólnych odprawach. Między misjami można swobodnie zostawić pojazd, zmienić trasę i przerwać przysługę. W aktywnym pościgu porażka przywraca ostatni postój. Spóźnienie na targowy wyścig lub przegrana w nim zostawiają inne wyjście. Pominięcie trzech przysług pozwala ukończyć każdy finał.
-
-## Co ma pamiętać następna scena
-
-| Zdarzenie | Skutek w rozgrywce | Domknięcie |
-| --- | --- | --- |
-| Transmisja z 01 lub zgoda na ustawiony wynik w 03 | Igę rozpoznają ludzie na targu. Gdy ukryła twarz, do skoku 06 może tu rozmawiać bez gapiów. Rachunek za kamerę obowiązuje oddzielnie. | W 11 Sawa ma do dyspozycji stary materiał albo po raz pierwszy prosi o twarz Igi na żywo z barki. |
-| Wygrana, umowa z Sawą albo zastaw samochodu w 03 | Zasobnik zawsze jest na pokładzie. Własność pierwszego wozu i prawa do transmisji pozostają osobne. | W 07 można oddać tylko to, co się ma. Jeżeli wóz lub kwit trafił do Uli, rekompensata dla Toli w finale pierwszym pochodzi z przyszłych zarobków Igi. |
-| Wyznanie Toli przy kuchence albo milczenie w 04 | W 08 jedna osoba obsługuje dźwig, druga odbiera pomost. | Po wszystkim Tola oddaje Idze klucze z ręki do ręki albo zostawia je na stole. |
-| Zapłata dla Toli w 05 | Albo Iga ma niższe saldo, albo Tola dostanie pełne wynagrodzenie z kolejnego frachtu. | W trzecim finale kupiec płaci od razu. W drugim pierwszy płatny przejazd odbywa się w epilogu. W pierwszym obie należności spłaca Iga z kolejnych zarobków. |
-| Przysługi, dwie drogi w 06, spotkania w 10 | Przysługi dodają krótkie sceny i rekwizyty. Trasa kradzieży wyznacza rodzaj pościgu. Trzy rozmowy przed rejsem są obowiązkowe, ich kolejność dowolna. | Na nabrzeżu 11 zawsze są pomost, zasilanie i obie grupy pasażerów. Ofertę trzeciego finału Iga usłyszy również bez wykonania fuch. |
-
-Pierwsza wersja próbna powinna skończyć się przy trapie w 02. Jeśli po odmowie Maksa gracz sam odwróci kamerę, żeby zobaczyć, kto stoi za jego plecami, następna misja ma już od czego się zacząć.
+[Pierwszy zarys w dwunastu misjach, zachowany z dialogami i wariantami scen](pierwszy-zarys.md)

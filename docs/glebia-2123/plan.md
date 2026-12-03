@@ -16,7 +16,7 @@ W prototypie działają piesza Iga, furgon, oba mosty, rozmowy z polskimi napisa
 
 ### Trasy kampanii
 
-Na [planie miasta](plan-miasta.svg) Basen Siedem leży na zachodnim brzegu, Grobla na wschodnim, a Korona zamyka kanał od północy. Poniżej są połączenia potrzebne do misji. Pierwsze dwie drogi gracz poznaje podczas ucieczki. W finale po raz pierwszy pokonuje ten sam odcinek wody z ludźmi na holu.
+Na [planie miasta](plan-miasta.svg) Basen Siedem leży na zachodnim brzegu, Grobla na wschodnim, a Korona zamyka kanał od północy. Poniżej są połączenia potrzebne do misji. Pierwsze dwie drogi gracz poznaje podczas ucieczki. W finale pokonuje ten sam odcinek z pełną barką pracowników na holu.
 
 ```mermaid
 flowchart LR
@@ -32,27 +32,53 @@ flowchart LR
     F -->|prywatny fracht| M["Wyjście w morze"]
 ```
 
-Przybliżony czas projektowy to trzy godziny na 12 misji przy pierwszym przejściu, plus czas dobrowolnie spędzony w mieście. Do pomiaru służy prototyp z graczem. Rozmiar pięciu dzielnic i ruch uliczny zależą od czasu przejazdu, widoczności i pomiarów sprzętowych. Wczesne wyniki z poprzedniego portu pozwalają wybrać trasę kontrolną. Po dodaniu ciężarówki z łodzią trzeba zmierzyć ją od nowa.
+## Poza pięcioma dzielnicami
+
+| Rejon | Pierwsza podróż | Co zmienia powrót |
+| --- | --- | --- |
+| Falochron | Holowanie pływających wagonów w G035. Od strony miasta są osłonięty basen i kino, po przeciwnej stronie zaczyna się otwarta woda. | W G093 z tego samego niskiego pokładu widać trzy oferty. Wyjście Dery prowadzi za falochron, pozostałe dwie trasy wracają do miasta. |
+| Wyspy Solne | Od G049 można płynąć z publicznej przystani przez postój przy latarni do sanatorium Rut. Na miejscu są rynek na promach i domy przylegające do estrady. | Na lądowisku pierwszego pasażerskiego kursu Iga wybiera, czy oddać kobiecie własny samochód. Wieczorem można tu wrócić na koncert przy światłach sceny lub latarkach widzów. |
+| Zatopiona Kolej | Za sanatorium szlak przechodzi w tor dla drezyny i odsłaniany przy niskiej wodzie peron. Gracz najpierw ogląda nastawnię na piechotę. | Po podniesieniu wody zegar wyznacza zakręt przy holowaniu estrady. Dawna kolej bagażowa wiedzie z powrotem nad pralnię i targ. |
+| Przedpole rafinerii | Z Wysp biegnie stary wiadukt serwisowy dla aut. Łodzią dopływa się osłoniętym przejściem między wyspami. W G056 oba szlaki spotykają się przy pływającym garażu Dery. | Można wrócić na próbę aut z Natką. Przedpole to baza zaopatrzenia na wybrzeżu. Właściwa rafineria, do której popłynie stocznia, jest o wiele dalej. |
+
+Droga z centrum na przedpole przez wyspy i powrót na Groblę tworzą jedną pętlę. Na estakadzie gracz ogląda nastawnię z góry, przy niskiej wodzie może zejść na jej peron, a przy wysokiej widzi z holownika już tylko zegar.
+
+```mermaid
+flowchart LR
+    Miasto["Grobla i Basen Siedem"] -->|rejs przez latarnię| Wyspy["Wyspy Solne"]
+    Wyspy -->|drezyna i przejście piesze| Kolej["Zatopiona Kolej"]
+    Kolej -->|kolejka bagażowa| Miasto
+    Wyspy -->|droga serwisowa albo zatoka| Garaz["Przedpole rafinerii"]
+    Garaz -->|prywatny fracht| Falochron["Falochron i osłonięty basen"]
+    Falochron -->|powrót na przystań| Miasto
+```
+
+## Ile gry projektujemy
+
+96 obowiązkowych misji w ośmiu rozdziałach prowadzi do jednego z trzech grywalnych poranków. Łącznie 48 opcjonalnych zadań ma własne sceny i skutki. Przy założeniu średnio 12–18 minut na misję główną taki projekt celuje w około 19–29 godzin fabuły. Dla pobocznych przy 10–15 minutach wychodzi kolejne 8–12 godzin. Są to założenia do zmierzenia w grze. Krótsze sceny przy stole powinny kończyć się, kiedy rozmowa dobiegnie końca. Duże pościgi, skoki i swobodne wypady dostają więcej miejsca. Do wyniku 144 nie wliczamy powtarzalnych kursów, wariantów zakończeń, swobodnego zwiedzania ani aktywności na placach.
+
+Na początku tygodni gracz spotyka na slipie rodzinę i kontrahentów. Rozdziały I–V wpuszczają go dalej w region. Od piątkowej odprawy w VI ciężar wraca na port. Zapis „Przed piątkowym promem” zachowuje stan przed G061 dla wszystkich dwunastu pobocznych historii. Drugi zapis, „Przed wyjściem”, zachowuje miasto po G084 do rozegrania soboty i innych finałów. Powrót do jednego z tych momentów nie nadpisuje zakończonego epilogu.
 
 ## Kolejność robót
 
-| Odcinek | Pierwsze wykonanie w grze | Warunek odbioru |
+| Próba | Co dostaje gracz | Kiedy rozbudowywać dalej |
 | --- | --- | --- |
-| 01–02, dwie dzielnice | Aukcja, samodzielny wyjazd załadowanym ciągnikiem, dwa skutki ucieczki, głos brata, odmowa zejścia z barki. | Po obu drogach gracz podejdzie do trapu. Po dwóch kolejnych interakcjach odmowa i stan pościgu pozostają spójne. Gracz potrafi powiedzieć, dlaczego rodzeństwo chce czego innego. |
-| 03–04, wyścig i kuchnia | Jeden obieg przez oba mosty. Trzy drogi do zasobnika i rozmowa o prawdzie. | Można przegrać i kontynuować przez zastaw. Jeśli pojazd zostawiono u pośrednika, w 07 do przekazania pozostaje kwit. |
-| 05–06, Splot i skok | Stan dłoni Toli, dwie drogi kradzieży pomostu, droga lądowa i grywalny odbiór od wody. Najpierw sprawdzić sterowanie łodzią na jednym basenie. | Obie trasy dają pomost. Tester opisze różnicę w tym, co sam robił, oraz rozpozna, kto zapłaci za przysługę. |
-| 07–08, obiad i przenosiny | Posiłek na pokładzie, powrót ze sprawą opasek, pościg wzdłuż przesuwanej barki i przeładunek. | W 08 role przy dźwigu zależą od tego, kto w 04 powiedział Toli o zadatku. Powtórzenie sceny nie daje drugiej kopii pomostu. |
-| 09–10, słowo Miry i trzy wizyty | Konkretna oferta dwóch postojów i płac, spotkanie z kupcem, niezależne głosy ludzi, ustawienie warunków finału. | Sześć kolejności wizyt w 10 daje te same trzy dostępne decyzje. Przed wypłynięciem każda z ofert ma cenę widoczną dla gracza. |
-| 11–12, cumowanie i trzy poranki | Jeden basen z dwoma brzegami, możliwość odwrotu do potwierdzenia, osobna grywalna scena dla każdego zakończenia. | Połączenie finału, wcześniejszej umowy z Tolą i stanu auta ma się zgadzać po ponownym wczytaniu. Jedna osoba musi też przejść całość z pominięciem wszystkich przysług. |
+| Pierwsza sesja, G001 i G002 | Aukcja i ucieczka, dwie ceny skrętu, wodowanie, normalny prom, spotkanie z Maksem i Polą. | Dwie drogi dowożą gracza do tego samego spotkania. Gracz pamięta po spotkaniu imię co najmniej jednej osoby i wie, po co takiej osobie potrzebny jest pomost. |
+| Rozdziały I–II | Powtarzalny przejazd przez oba mosty, jedna wspólna baza, wyścig G022 i trzy drogi do zasobnika w G023. | Przegrana nie zamyka historii. Po wczytaniu stan wozu, wyłączność Sawy i zarobek wciąż odpowiadają przebiegowi zawodów. |
+| Rozdziały III–IV | Warsztat z pracą na dwóch stanowiskach, próbny basen i oba wykonania skoku G045. | Gracz może skończyć skok na lądzie i wodzie. W zapisie znajduje się pojedynczy pomost. Dziedziczone skutki umowy z Sawą nie blokują żadnej trasy. |
+| Regionalne podróże z V | Kurs z płacącymi pasażerami, drezyna, ta sama nastawnia na piechotę i spod ciężkiego holu, przedpole rafinerii. | Po powrocie na łódź gracz rozpoznaje zakręt z wcześniejszego spaceru. Pojazdy, pieniądze i osoby na pokładzie zachowują stan przy przejściu między rejonami. |
+| Piątek i sobotni ranek, VI–VII | G061 na zwykłym przystanku, G067–G068 na poruszającej się barce, trzy stanowiska przy radiu, całonocna praca i odprawa. | Obie role przy dźwigu da się rozegrać od zapisu. Spóźniona próba daje inne dojście. Po przerwie w G082 trzy wizyty można dokończyć w każdej kolejności. |
+| VIII i epilogi | Pełny manewr, możliwość odwrotu przed przyjęciem liny i trzy odmienne ostatnie zmiany. | Połączenie finału, stanu lawety i umowy z Tolą zgadza się po wczytaniu. Na ekranie pasażerów w każdej wersji zostaje 29 plus 17, a Maks figuruje osobno. |
+| Otwarte historie P001–P048 | Po jednej całej czteroodcinkowej historii na próbę, potem kolejne na mapie. | Pełna kampania działa przy pominięciu wszystkich przysług. Po powrocie na zapis sprzed piątku można dokończyć każdą z dwunastu historii bez utraty zapisu po finale. |
 
-Najdroższe próby to widoczny z samochodu ruch barki i prowadzenie holownika. Do wczesnego testu wystarczy ruch po oznaczonych odcinkach basenu i zmienne obciążenie przy manewrze. Jeśli fala zasłania ludzi lub trudno ocenić odległość, upraszczamy ruch wody, powiększamy najazd i powtarzamy próbę. Film zamiast grywalnej decyzji przy burcie nie sprawdzi, czy gracz rozumie odmowę brata.
+Najdroższe próby to równoległy pościg samochodu i barki, przeładunek z dwóch grywalnych pozycji oraz prowadzenie ciężkiego holu na zalanej kolei. Każdą trzeba zmierzyć osobno na docelowym sprzęcie, zanim powstaną finalne tłumy i oprawa. Chwilowe zasłonięcie barki przez estakadę ma być czytelne także przy polskich napisach. Stare pomiary furgonu dotyczą wyłącznie poprzedniej wersji portu.
 
 ## Co sprawdzić z ludźmi
 
-W pierwszej próbie trzy osoby osobno otrzymują tylko polecenie „Zacznij zmianę i graj do rozmowy przy barce”. Zanotować, kiedy każda zauważyła, że to kradzież, ile razy poprawiała skręt, czy po rozmowie spróbowała zabrać samego Maksa i kogo potrafi wskazać poza nim. Dwie z trzech powinny umieć wyjaśnić własnymi słowami, dlaczego Maks został. Co najmniej jedna powinna chcieć wrócić do Toli z pytaniem lub własnym pomysłem. Jeśli widzą wyłącznie misję odbioru pasażera, poprawić działanie brata przy trapie oraz ustawienie ludzi, zanim powstaną dalsze rozdziały.
+W pierwszej próbie trzy osoby osobno otrzymują tylko polecenie „Zacznij zmianę i graj do rozmowy przy barce”. Zanotować, kiedy każda zauważyła, że to kradzież, ile razy poprawiała skręt i gdzie szukała miejsca na wózek Poli. Dwie z trzech powinny umieć wyjaśnić, dlaczego Maks został na nocną zmianę i co utrudnia Poli samodzielny przejazd. Przy późniejszej próbie G059–G063 zapytać te same osoby, kto odwołał prom i kto pierwszy powiedział pracownikom prawdę o powrocie.
 
 Przed budową finałów sprawdzić drugą rzecz. Czy ktoś wybierze ofertę Miry po usłyszeniu wszystkich warunków i umie wskazać osobę, która za nią zapłaci? Gdy wszyscy od razu identyfikują wygodny wariant bez kosztu, trzeba przejść ponownie sam epilog i pokazać skutki na nabrzeżu. W wariancie bez głosu napisy identyfikują osoby, w tym pasażerki przy radiu. Linę i dwie strefy zejścia muszą odróżniać też kształty i napisy. Dotychczasowe testy techniczne i reakcje recenzentów tekstu nie są sesjami graczy tego scenariusza.
 
 ## Miejsce w kolejce GitHuba
 
-M0 utrzymuje odtwarzalne źródła i pakiet. W M1 trzeba przeprowadzić odrębną próbę nowego otwarcia. M2 dostaje materiał do prób mechanik i swobody w portowej misji. M3 ma ustalić, czy jazda, hol i przejście pieszo nadają się do użycia w kolejnych odcinkach. W M4 najpierw powstaje grywalny, roboczy przebieg 01–12. Dopiero po nim zamknięcie dialogów, wersje do nagrań, dzielnice w docelowej oprawie i wszystkie odmiany finałów. M5 obejmuje m.in. porzucone przysługi i wznowienie gry. M6 wymaga prób kandydata z graczami na zatwierdzonym sprzęcie. M7 obejmuje wydanie i utrzymanie. [Założenia oraz zależności wcześniejszego planu M0–M7](stan-wody-plan.md) · [Scenariusz w kolejce produkcyjnej, #40](https://github.com/Hagrid862/GrandTheftAgent/issues/40)
+M0 utrzymuje odtwarzalne źródła i pakiet. W M1 trzeba przeprowadzić odrębną próbę nowego otwarcia. M2 dostaje materiał do prób mechanik i swobody w portowej misji. M3 ma ustalić, czy jazda, hol i przejście pieszo nadają się do użycia w kolejnych odcinkach. W M4 najpierw powstaje roboczy przebieg ośmiu rozdziałów z dojściem od G001 do G096, po sprawdzeniu najdroższych misji na odcinkach próbnych. Na tej podstawie zespół dobiera obsadę, liczbę lokacji do wykończenia oraz kolejność nagrań i produkcji pozostałych scen. M5 obejmuje m.in. porzucone przysługi i wznowienie gry. M6 wymaga prób kandydata z graczami na zatwierdzonym sprzęcie. M7 obejmuje wydanie i utrzymanie. [Założenia oraz zależności wcześniejszego planu M0–M7](stan-wody-plan.md) · [Scenariusz w kolejce produkcyjnej, #40](https://github.com/Hagrid862/GrandTheftAgent/issues/40)

@@ -42,7 +42,7 @@ Wieczór Arthura z Lennym w Valentine zostaje w głównej historii. Rob Nelson t
 
 Gdy znika Jack, Dutch osobiście prowadzi ludzi do posiadłości Braithwaite’ów. Później, gdy pomocy potrzebuje Abigail, Dutch odjeżdża. Arthur rusza z Sadie. Ta para scen pozwala ocenić przywódcę według zasady, której sam wcześniej uczył. Arthur może dochować wierności ludziom właśnie przez nieposłuszeństwo wobec szefa. Obok tego działa scena o innej temperaturze. Pod koniec *The New South* można zostać z Dutchem i Hoseą na rybach. Wtedy wiadomo, co Arthur traci poza skutecznym wspólnikiem do napadów. [Poszukiwanie Jacka, zapis misji](https://www.youtube.com/watch?v=nKltfXTJpdI) · [Misja z Abigail](https://www.youtube.com/watch?v=0-hRD9kL0s8) · [The New South](https://www.youtube.com/watch?v=RFhV2UqlPHE)
 
-W trzygodzinnej kampanii nie zbudujemy porównywalnego obozu. Stać nas za to na jedną powracającą czynność. Najpierw człowiek po drugiej stronie nabrzeża łapie cumę dla Igi odruchowo. Przed ostatnim rejsem Maks przytrzyma linę, aż wszyscy na pokładzie usłyszą, dokąd popłyną. Gracz będzie wiedział dlaczego, jeżeli wcześniej spędził z nim zwyczajną zmianę.
+Przy projektowaniu pierwszego zarysu zaczęliśmy od jednej powracającej czynności na nabrzeżu. Najpierw człowiek po drugiej stronie nabrzeża łapie cumę dla Igi odruchowo. Przed ostatnim rejsem Maks przytrzyma linę, aż wszyscy na pokładzie usłyszą, dokąd popłyną. Gracz będzie wiedział dlaczego, jeżeli wcześniej spędził z nim zwyczajną zmianę.
 
 ## Mad Max. Co zostaje z wolności, kiedy tracisz pojazd
 
