@@ -139,18 +139,20 @@ def check_ewa(executable, folder, env):
                 settings = [f'-UserDir="{capture}/profile"', f'-GameUserSettingsINI="{prefs}"',
                             f"-language={language}", "-EwaTest", f"-EwaTestProfile={profile}"]
                 branch = ["-EwaMic"] if choice == "speak" else []
-                marker = "EWA_TEST PASS"
-                stage("ewa-" + language + "-" + choice,
-                      common + settings + ["-EwaEntryTest"] + branch, output, env, 240, marker)
-                stage("ewa-resume-" + language + "-" + choice,
-                      common + ["-map=/Game/Port/L_Rehearsal"] + settings + branch + ["-EwaResume"], output, env, 120, marker)
-                for log_name in ("ewa-" + language + "-" + choice,
-                                 "ewa-resume-" + language + "-" + choice):
-                    log = (output / (log_name + ".log")).read_text(errors="replace")
-                    if f"PORT language={language}" not in log:
-                        raise RuntimeError(f"{log_name} did not select {language}; see {output / (log_name + '.log')}")
-                    if "EWA_TEST PASS" not in log:
-                        raise RuntimeError(f"{log_name} did not finish its Ewa check")
+                checkpoint = "Bakery" if choice == "quiet" else "Return"
+                suffix = language + "-" + choice
+                direct = common + ["-map=/Game/Port/L_Rehearsal"] + settings + branch
+                start = stage("ewa-" + suffix, common + settings + branch + ["-EwaEntryTest", f"-EwaPauseAt={checkpoint}"],
+                              output, env, 240, f"EWA_TEST CHECKPOINT_PASS target={checkpoint}")
+                continued = stage("ewa-active-" + suffix, direct + [f"-EwaContinueFrom={checkpoint}"],
+                                  output, env, 240, "EWA_TEST PASS waypoint=10 phase=3")
+                if f"EWA_TEST RECOVERY_PASS source={checkpoint}" not in continued.read_text(errors="replace"):
+                    raise RuntimeError(f"Active checkpoint did not recover: {continued}")
+                finished = stage("ewa-resume-" + suffix, direct + ["-EwaResume"], output, env, 120,
+                                 "EWA_TEST PASS waypoint=0 phase=3")
+                for log in (start, continued, finished):
+                    if f"PORT language={language}" not in log.read_text(errors="replace"):
+                        raise RuntimeError(f"Expected {language} in {log}")
                 entry_log = (output / ("ewa-" + language + "-" + choice + ".log")).read_text(errors="replace")
                 if "EWA_ENTRY_Q SENT from=/Game/Port/L_Quayside" not in entry_log:
                     raise RuntimeError(f"{language}/{choice} did not enter Ewa's episode with Q")
