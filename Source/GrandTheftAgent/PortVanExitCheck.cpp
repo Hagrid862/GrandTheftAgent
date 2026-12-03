@@ -50,7 +50,7 @@ void APortDriveCheck::CheckVanExits(APlayerController *PC, APortGame *G)
         if (!InVan)
             return Fail(TEXT("could not reboard after the unobstructed exit"));
         // The hull ends at 87 cm. This wall clears the 28 cm capsule at the 185 cm landing spot.
-        ExitBlockers.Add(Block({0, -125, 0}, {65, 7, 90}));
+        ExitBlockers.Add(Block({0, -125, 0}, {125, 7, 90}));
         ExitOrBoard(EExitStep::CheckFallback);
         break;
     case EExitStep::CheckFallback:
@@ -61,9 +61,10 @@ void APortDriveCheck::CheckVanExits(APlayerController *PC, APortGame *G)
     case EExitStep::BlockAll:
         if (!InVan)
             return Fail(TEXT("could not reboard after the fallback exit"));
-        ExitBlockers.Add(Block({0, 185, 0}, {60, 16, 90}));
+        ExitBlockers.Add(Block({0, 185, 0}, {125, 16, 90}));
         ExitBlockers.Add(Block({265, 0, 0}, {16, 60, 90}));
-        RearExitBlocker = Block({-265, 0, 0}, {16, 60, 90});
+        // The rear landing moves 78 cm toward the front wall before we retry it.
+        RearExitBlocker = Block({-245, 0, 0}, {68, 60, 90});
         ExitOrBoard(EExitStep::CheckBlocked);
         break;
     case EExitStep::CheckBlocked:
