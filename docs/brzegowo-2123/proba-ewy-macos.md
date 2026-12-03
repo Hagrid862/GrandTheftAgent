@@ -4,26 +4,25 @@ Ta próba odpowiada na dwa pytania z [#24](https://github.com/Hagrid862/GrandThe
 
 ## Przygotowanie hosta
 
-W Terminalu, z katalogu repozytorium, utwórz świeży profil w kontenerze gry. Zapisz wypisaną ścieżkę przy numerze sesji. Zwykły zapis Ewy trafi do tego profilu, a prywatne ustawienia pozostaną bez zmian.
+W Terminalu, w katalogu repozytorium, przygotuj osobny profil dla uczestnika. Zapisz wypisaną ścieżkę przy numerze sesji.
 
 ```zsh
 APP="$PWD/Builds/Waterline.app"
 CACHE="$HOME/Library/Containers/com.YourCompany.GrandTheftAgent/Data/Library/Caches"
-PROFILE="$(mktemp -d "$CACHE/EwaPlaytest-XXXXXXXX")"
-printf '%s\n' '[/Script/Engine.GameUserSettings]' 'Version=5' 'ResolutionSizeX=1280' 'ResolutionSizeY=800' > "$PROFILE/GameUserSettings.ini"
-printf 'Profil sesji: %s\n' "$PROFILE"
-open -n "$APP" --args -windowed -ResX=1280 -ResY=800 "-UserDir=$PROFILE" "-GameUserSettingsINI=$PROFILE/GameUserSettings.ini" -language=en
+PROFILE=""
+[[ -d "$APP" ]] && mkdir -p "$CACHE" && PROFILE="$(mktemp -d "$CACHE/EwaPlaytest-XXXXXXXX")" &&
+  printf '%s\n' '[/Script/Engine.GameUserSettings]' 'Version=5' > "$PROFILE/GameUserSettings.ini" &&
+  printf '%s\n' "$PROFILE"
 ```
 
-Przy pierwszej rozmowie Waterline naciśnij `Q`. Gdy zacznie się otwarcie Ewy, przekaż sterowanie uczestnikowi, zanim wybierze odpowiedź. Po sesji zamknij grę. Do sprawdzenia znaku, przystanku i wyboru Mai uruchom ponownie ten sam proces:
+Uruchom grę na przygotowanym profilu. Wybierz `-language=en` albo `-language=pl` zgodnie z językiem uczestnika.
 
 ```zsh
-open -n "$APP" --args -windowed -ResX=1280 -ResY=800 "-UserDir=$PROFILE" "-GameUserSettingsINI=$PROFILE/GameUserSettings.ini" -language=en
+[[ -d "$APP" && -n "$PROFILE" && -s "$PROFILE/GameUserSettings.ini" ]] &&
+  open -n "$APP" --args -windowed -ResX=1280 -ResY=800 "-UserDir=$PROFILE" "-GameUserSettingsINI=$PROFILE/GameUserSettings.ini" -language=en
 ```
 
-Jeśli zamkniesz Terminal, ustaw `PROFILE` na zapisaną ścieżkę i `APP` na `"$PWD/Builds/Waterline.app"` przed tym poleceniem. Nie uruchamiaj równocześnie dwóch procesów na tym samym profilu.
-
-Przy przekazaniu sterowania powiedz tylko: "Play until you think Ewa's drill is over. You can do other things along the way."
+Naciśnij `Q` przy pierwszej rozmowie Igi. Oddaj sterowanie na początku odcinka Ewy, przed pierwszym wyborem, i przeczytaj zaproszenie z sekcji „Przebieg”. Po zamknięciu gry drugie polecenie ponownie otwiera tę samą sesję. Możesz wtedy sprawdzić decyzję Mai, znak i miejsce, w którym zatrzymał się autobus.
 
 ## Przygotowanie
 

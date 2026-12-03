@@ -107,28 +107,22 @@ def media_evidence(log, capture, run_folder, container_data, launch_time_ns):
         device_match = re.search(r"Using Audio Hardware Device(.*)$", line, re.IGNORECASE)
         if device_match:
             device_labels.append(device_match.group(1).strip() or "unknown")
-    mac_apis = {"audiounit", "coreaudio"}
-    has_supported_mac_api = any(entry["backend"].casefold() in mac_apis for entry in backend_entries)
-    offline_lines = []
-    if has_supported_mac_api:
-        offline_lines = [line for line in text.splitlines() if re.search(
-            r"NonRealtimeAudioRenderer|-NonRealtimeAudio\b|-DeterministicAudio\b|"
-            r"\b(?:non.?realtime|deterministic)\s+audio\s+(?:device|renderer|render mode)\b|"
-            r"\baudio\s+(?:device|renderer|render mode)\b.{0,50}\b(?:non.?realtime|deterministic)\b",
-            line, re.IGNORECASE)]
+    modes = re.findall(r"Audio device [0-9]+ render mode: (\w+)", text, re.IGNORECASE)
+    reported_modes = {mode.casefold() for mode in modes}
+    backend = backend_entries[-1]["backend"] if backend_entries else "unknown"
+    offline = bool({"nonrealtime", "deterministic"} &
+                   (reported_modes | {entry["backend"].casefold() for entry in backend_entries}))
     evidence = {
         "run_id": run_id,
         "artifacts": [],
         "errors": [],
         "audio_backend_evidence": backend_entries,
-        "audio_backend_observed": backend_entries[-1]["backend"] if backend_entries else "unknown",
+        "audio_backend_observed": backend,
         "audio_device_label": device_labels[-1] if device_labels else "unknown",
-        "audio_device_label_note": "engine log label only; hardware output is unverified",
-        "audio_mode_observed": "offline" if offline_lines else "unknown",
-        "offline_mode_check": "checked" if has_supported_mac_api else "skipped: no supported macOS audio backend observed",
+        "audio_mode_observed": modes[-1] if modes else "unknown",
     }
-    if offline_lines:
-        evidence["errors"].append("Offline audio mode reported: " + " | ".join(offline_lines))
+    if offline or reported_modes != {"realtime"}:
+        evidence["errors"].append(f"Expected realtime audio, observed backend {backend} and render modes {modes}")
     if not run_id:
         evidence["errors"].append("No DISTRICT_MEDIA run ID was logged")
         return evidence
