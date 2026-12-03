@@ -30,7 +30,7 @@ void ARehearsalHUD::DrawHUD()
     }
     DrawText(Game->Speaker(), Gold, X+14*S, Y+7*S, GEngine->GetSmallFont(), S);
     DrawText(Game->Line(), FLinearColor::White, X+14*S, Y+29*S, GEngine->GetMediumFont(), S);
-    const auto* Hint = Game->Choosing() ? TEXT("Choice") :
-        Game->Scene == ERehearsalScene::Replay ? TEXT("Replay.Hint") : TEXT("Continue");
-    DrawText(Text(Hint), Gold, X+14*S, Y+62*S, GEngine->GetSmallFont(), S);
+    const FString Hint = Game->Choosing() ? Text(TEXT("Choice")) :
+                         Game->Scene == ERehearsalScene::Replay ? Text(TEXT("Replay.Hint")) : Text(TEXT("Continue"));
+    DrawText(Hint, Gold, X+14*S, Y+62*S, GEngine->GetSmallFont(), S);
 }

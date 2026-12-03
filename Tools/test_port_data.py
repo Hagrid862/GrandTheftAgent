@@ -3,7 +3,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from port_data import collect_cpp_keys, parse_table, _literal_recipe_keys
+from port_data import collect_cpp_keys, parse_table, read_tables, _literal_recipe_keys
 
 
 def rows(entries):
@@ -31,6 +31,16 @@ class PortDataTests(unittest.TestCase):
                    'FText X = PortText::Dialog(TEXT("Line.One"));')]
         with self.assertRaisesRegex(ValueError, "Missing.Line"):
             collect_cpp_keys(sources, tables)
+
+    def test_missing_ewa_hud_instructions_are_rejected(self):
+        root = Path(__file__).resolve().parents[1]
+        hud = root / "Source/GrandTheftAgent/RehearsalHUD.cpp"
+        for key in ("Choice", "Continue"):
+            with self.subTest(key=key):
+                tables = read_tables(root / "Content/PortText")
+                del tables["Port.Rehearsal"][key]
+                with self.assertRaisesRegex(ValueError, key):
+                    collect_cpp_keys([(hud, hud.read_text())], tables)
 
     def test_ewa_speaker_prefix_and_map_loop_sign(self):
         tables = {"Port.Dialog": rows({"Line.One": "one"}), "Port.UI": rows({"Controls": "Controls"}),
