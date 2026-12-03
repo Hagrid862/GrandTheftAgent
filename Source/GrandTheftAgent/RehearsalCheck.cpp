@@ -52,15 +52,20 @@ void ARehearsalCheck::Tick(float D)
     const bool Mic = FParse::Param(FCommandLine::Get(), TEXT("EwaMic"));
     const EMajaChoice ExpectedChoice = Mic ? EMajaChoice::Speak : EMajaChoice::Quiet;
     const bool bResumingEnd = FParse::Param(FCommandLine::Get(), TEXT("EwaResume"));
-    const bool bExpectMissingBoard = FParse::Param(FCommandLine::Get(), TEXT("EwaRemoveBoard"));
+    const bool bReuseBoardId = FParse::Param(FCommandLine::Get(), TEXT("EwaReuseBoardId"));
+    const bool bExpectMissingBoard = bReuseBoardId || FParse::Param(FCommandLine::Get(), TEXT("EwaRemoveBoard"));
     auto ValidEnd = [&]{
         const bool bCorrectStop = bExpectMissingBoard
             ? !Game->Board && Game->bBoardMissing && Game->bBoardAttachmentsRemoved &&
               FCString::Strcmp(Game->Objective(), TEXT("Goal.DoneShelter")) == 0 &&
               (bResumingEnd || bShelterVariantVerified)
             : Game->Board && FVector::Dist2D(Game->Board->GetActorLocation(), Game->Socket) < 70;
+        const bool bPropUnchanged = !bReuseBoardId ||
+            (Game->bReusedAnchorUntouched && Game->ReusedBoardTestProp &&
+             !Game->ReusedBoardTestProp->IsActorBeingDestroyed() && Game->ReusedBoardTestProp->ActorHasTag(TEXT("EwaBoard")) &&
+             Game->ReusedBoardTestProp->GetActorTransform().Equals(Game->ReusedBoardTestTransform, .001));
         return Game->Progress.Step == ERehearsalStep::Done && Game->HasBusArrived() && !Game->bSaveWarning &&
-               Game->Progress.Choice == ExpectedChoice && Game->Maja->IsHidden() == !Mic && bCorrectStop &&
+               Game->Progress.Choice == ExpectedChoice && Game->Maja->IsHidden() == !Mic && bCorrectStop && bPropUnchanged &&
                (!FParse::Param(FCommandLine::Get(), TEXT("EwaMoveAnchors")) || Game->bRelocatedAnchor) &&
                (!FParse::Param(FCommandLine::Get(), TEXT("EwaReplaceBoard")) || Game->bReplacedAnchor);
     };

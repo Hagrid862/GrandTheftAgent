@@ -36,12 +36,15 @@ class ARehearsalGame : public AGameModeBase
     FRehearsalProgress Progress;
     ERehearsalScene Scene = ERehearsalScene::None;
     bool bReady = false, bVoice = true, bSaveWarning = false, bSetupFailed = false;
-    bool bBoardMissing = false, bBoardAttachmentsRemoved = false, bRelocatedAnchor = false, bReplacedAnchor = false;
+    bool bBoardMissing = false, bBoardAttachmentsRemoved = false, bReusedAnchorUntouched = false;
+    bool bRelocatedAnchor = false, bReplacedAnchor = false;
     UPROPERTY() TObjectPtr<APortPerson> Ewa;
     UPROPERTY() TObjectPtr<APortPerson> Maja;
     UPROPERTY() TObjectPtr<APortPerson> Lena;
     UPROPERTY() TObjectPtr<AActor> Board;
     UPROPERTY() TObjectPtr<AActor> Bus;
+    UPROPERTY() TObjectPtr<AActor> ReusedBoardTestProp;
+    FTransform ReusedBoardTestTransform;
 
   private:
     bool Near(FVector P) const;

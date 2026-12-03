@@ -7,6 +7,8 @@
 #include "Engine/StaticMeshActor.h"
 #include "Engine/StaticMesh.h"
 #include "Components/StaticMeshComponent.h"
+#include "Engine/TextRenderActor.h"
+#include "Components/TextRenderComponent.h"
 #include "EngineUtils.h"
 #include "Kismet/GameplayStatics.h"
 #include "Kismet/KismetSystemLibrary.h"
@@ -89,6 +91,38 @@ AStaticMeshActor *ReplaceTaggedBoard(UWorld *World, AActor *OldActor)
     }
     return NewActor;
 }
+
+bool IsRouteSixBoard(AActor *Candidate)
+{
+    auto *SignActor = Cast<AStaticMeshActor>(Candidate);
+    if (!SignActor || SignActor->GetStaticMeshComponent()->Mobility != EComponentMobility::Movable ||
+        !SignActor->GetStaticMeshComponent()->GetStaticMesh())
+        return false;
+
+    TArray<AActor *> AttachedActors;
+    Candidate->GetAttachedActors(AttachedActors);
+    int32 NumberSigns = 0;
+    int32 Handles = 0;
+    for (AActor *Attached : AttachedActors)
+    {
+        if (auto *TextActor = Cast<ATextRenderActor>(Attached))
+        {
+            const auto *Text = TextActor->GetTextRender();
+            if (!Text || !Text->Text.IsCultureInvariant() || Text->Text.ToString() != TEXT("6"))
+                return false;
+            ++NumberSigns;
+            continue;
+        }
+
+        auto *Handle = Cast<AStaticMeshActor>(Attached);
+        if (!Handle || Handle->GetStaticMeshComponent()->Mobility != EComponentMobility::Movable ||
+            !Handle->GetStaticMeshComponent()->GetStaticMesh() ||
+            !Handle->GetActorScale3D().Equals(FVector(.08, .05, .58), .01))
+            return false;
+        ++Handles;
+    }
+    return NumberSigns == 2 && Handles == 1 && AttachedActors.Num() == 3;
+}
 }
 
 ARehearsalGame::ARehearsalGame()
@@ -112,8 +146,11 @@ void ARehearsalGame::Tick(float D)
         bSaveWarning = bProtectSave;
 #if !UE_BUILD_SHIPPING
         const bool bRemoveBoard = FParse::Param(FCommandLine::Get(), TEXT("EwaRemoveBoard"));
+        const bool bReuseBoardId = FParse::Param(FCommandLine::Get(), TEXT("EwaReuseBoardId"));
         const bool bMoveAnchors = FParse::Param(FCommandLine::Get(), TEXT("EwaMoveAnchors"));
         const bool bReplaceBoard = FParse::Param(FCommandLine::Get(), TEXT("EwaReplaceBoard"));
+#else
+        constexpr bool bReuseBoardId = false;
 #endif
         TArray<AActor *> Curtains, Boards, Buses;
         for (TActorIterator<AActor> It(GetWorld()); It; ++It)
@@ -143,7 +180,7 @@ void ARehearsalGame::Tick(float D)
             return;
         }
 #if !UE_BUILD_SHIPPING
-        if (bRemoveBoard && Boards.Num() == 1)
+        if ((bRemoveBoard || bReuseBoardId) && Boards.Num() == 1)
         {
             TArray<AActor *> AttachedActors;
             Boards[0]->GetAttachedActors(AttachedActors);
@@ -157,6 +194,23 @@ void ARehearsalGame::Tick(float D)
                 Boards.Reset();
             UE_LOG(LogTemp, Display, TEXT("EWA_TEST BOARD_REMOVAL children=%d complete=%d"), AttachedActors.Num(),
                    bBoardAttachmentsRemoved);
+            if (bReuseBoardId && bBoardRemoved)
+            {
+                auto *Prop = GetWorld()->SpawnActor<AStaticMeshActor>(FVector(9000, 9000, 200), FRotator::ZeroRotator);
+                auto *Cube = LoadObject<UStaticMesh>(nullptr, TEXT("/Engine/BasicShapes/Cube.Cube"));
+                if (Prop && Cube)
+                {
+                    Prop->GetStaticMeshComponent()->SetStaticMesh(Cube);
+                    Prop->GetStaticMeshComponent()->SetMobility(EComponentMobility::Movable);
+                    Prop->SetActorScale3D(FVector(1));
+                    Prop->Tags.Add(TEXT("EwaBoard"));
+                    ReusedBoardTestProp = Prop;
+                    ReusedBoardTestTransform = Prop->GetActorTransform();
+                    Boards.Add(Prop);
+                }
+                UE_LOG(LogTemp, Display, TEXT("EWA_TEST BOARD_ID_REUSED prop_created=%d old_attachments_removed=%d"),
+                       Prop && Cube, bBoardAttachmentsRemoved);
+            }
         }
         if (bMoveAnchors)
         {
@@ -186,16 +240,38 @@ void ARehearsalGame::Tick(float D)
             }
         }
 #endif
-        if (Boards.IsEmpty())
+        const bool bRouteBoardPresent = Boards.Num() == 1 && IsRouteSixBoard(Boards[0]);
+        if (Boards.IsEmpty() || !bRouteBoardPresent)
         {
             bBoardMissing = true;
-            UE_LOG(LogTemp, Warning,
-                   TEXT("REHEARSAL route sign is missing. Continuing at checkpoint step=%d choice=%d without it."),
-                   int32(Progress.Step), int32(Progress.Choice));
+            if (Boards.IsEmpty())
+            {
+                UE_LOG(LogTemp, Warning,
+                       TEXT("REHEARSAL route sign is missing. Continuing at checkpoint step=%d choice=%d without it."),
+                       int32(Progress.Step), int32(Progress.Choice));
+            }
+            else
+            {
+                UE_LOG(LogTemp, Warning,
+                       TEXT("REHEARSAL actor reused EwaBoard tag but lacks the route-six sign contents. "
+                            "Leaving that actor unchanged and continuing at sheltered stop step=%d choice=%d."),
+                       int32(Progress.Step), int32(Progress.Choice));
+            }
+            if (bReuseBoardId && Boards.Num() == 1 && Boards[0] == ReusedBoardTestProp)
+            {
+                ReusedBoardTestProp = Boards[0];
+                bReusedAnchorUntouched = !ReusedBoardTestProp->IsActorBeingDestroyed() &&
+                                         ReusedBoardTestProp->GetActorTransform().Equals(ReusedBoardTestTransform);
+                UE_LOG(LogTemp, Display,
+                       TEXT("EWA_TEST BOARD_ID_REUSE_REJECTED progress=%d choice=%d unchanged=%d"), int32(Progress.Step),
+                       int32(Progress.Choice), bReusedAnchorUntouched);
+            }
         }
+        else if (bReuseBoardId)
+            UE_LOG(LogTemp, Error, TEXT("EWA_TEST BOARD_ID_REUSE unexpectedly matched the route-sign identity"));
         Curtain = Curtains[0];
         Bus = Buses[0];
-        Board = Boards.IsEmpty() ? nullptr : Boards[0];
+        Board = bRouteBoardPresent ? Boards[0] : nullptr;
         ClosedCurtain = Curtain->GetActorLocation();
         ParkedBus = Bus->GetActorLocation();
         if (Board)
