@@ -1,8 +1,9 @@
 #pragma once
 #include "CoreMinimal.h"
 
-enum class ERehearsalStep : uint8 { Flat, Bakery, Return, Done };
-enum class EMajaChoice : uint8 { None, Quiet, Speak };
+// Version 1 stores these values on disk. Retire a value permanently if its meaning changes.
+enum class ERehearsalStep : uint8 { Flat = 0, Bakery = 1, Return = 2, Done = 3 };
+enum class EMajaChoice : uint8 { None = 0, Quiet = 1, Speak = 2 };
 
 struct FRehearsalProgress
 {
