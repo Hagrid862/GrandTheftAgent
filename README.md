@@ -12,6 +12,8 @@ Archiwum kampanii „Na pusto” obejmuje [scenariusz Igi](docs/glebia-2123/scen
 
 Pakiet „Stan wody” zawiera „Martwą zmianę” i „Dwie tabliczki”. Po rozmowie z Kordą możesz przejechać przez port i oba mosty na Groblę. [Scenariusz tego pakietu](docs/glebia-2123/stan-wody-scenariusz.md) · [Atlas poprzedniej kampanii](docs/glebia-2123/atlas.html) · [Plan grywalnych ulic](docs/glebia-2123/plan-ulic.svg) · [Próba wersji na Maca](docs/glebia-2123/proba-macos.md)
 
+[Macierz testów alfy](docs/qa/alpha-matrix.md) opisuje przejścia Igi i Ewy na Macu oraz próby przewidziane dla pełnej kampanii Ewy.
+
 Podejdź do rozmówcy i naciśnij **E**. W rozmowie tym samym klawiszem przechodzisz do kolejnej kwestii. Po rozmowie z Kordą możesz wsiąść do furgonu i jechać do hali 03. Na minimapie szukaj litery A. Przy przekazaniu księgi możesz się wycofać, dopóki samodzielnie nie potwierdzisz decyzji.
 
 | Klawisz | Działanie |
