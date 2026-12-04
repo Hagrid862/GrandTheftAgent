@@ -221,11 +221,15 @@ void ARehearsalCheck::Tick(float D)
                 const bool bPassed = Result.GetValue() && ValidEnd();
                 const TCHAR *Stop = Game->bBoardMissing ? TEXT("shelter") : TEXT("route");
                 if (bPassed)
+                {
                     UE_LOG(LogTemp, Display,
                            TEXT("EWA_TEST BUS_YIELD_PASS stop=%s waited=1 resumed=1 parked_blocked=1 junction=1 barrier=1"), Stop);
+                }
                 else
+                {
                     UE_LOG(LogTemp, Display, TEXT("EWA_TEST BUS_YIELD_FAIL stop=%s stage=%d shared=%d junction=%d"),
                            Stop, int32(BusTrial), bSawSharedLeg, bSawJunction);
+                }
                 Finish(bPassed);
             }
             return;
