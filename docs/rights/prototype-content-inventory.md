@@ -15,7 +15,7 @@ Stan sprawdzenia na 4 grudnia 2026 r. Dokument obejmuje bieżący prototyp Igi *
 
 ## Dane zapisywane podczas gry i testów
 
-Gra zapisuje postęp Ewy i wybór gracza lokalnie w `ProjectSavedDir/SaveGames/Ewa.sav`. Flaga `-PortDistrictProfile` uruchamia dodatkowy pomiar i zapisuje wyniki w logu. Flagi `-PortDistrictMedia` i obsługa nagrywania głosu oraz obrazu są wyłączone w kompilacji Shipping. W developerskich sprawdzeniach obrazy trafiają do katalogu zrzutów ekranu, a dźwięk wyjścia silnika do `ProjectSavedDir/BouncedWavFiles`. Narzędzie budowania używa tych trybów w lokalnych sprawdzeniach pakietu. W kodzie rozgrywki nie znalazłem wysyłania tych plików ani danych zapisu do usługi sieciowej. Przed wydaniem sprawdzić konfigurację Shipping i ponowić wyszukiwanie telemetrii w połączonej rewizji.
+Gra zapisuje postęp Ewy i wybór gracza lokalnie w `ProjectSavedDir/SaveGames/Ewa.sav`. W pakiecie Development flaga `-PortDistrictProfile` uruchamia pomiar i zapisuje wyniki w logu. W Shipping ten profil jest wyłączony. Flagi `-PortDistrictMedia` i zapis wyjścia miksera gry i obrazu są wyłączone w kompilacji Shipping. W developerskich sprawdzeniach obrazy trafiają do katalogu zrzutów ekranu, a dźwięk wyjścia silnika do `ProjectSavedDir/BouncedWavFiles`. Narzędzie budowania używa tych trybów w lokalnych sprawdzeniach pakietu. W kodzie rozgrywki nie znalazłem wysyłania tych plików ani danych zapisu do usługi sieciowej. Przed wydaniem sprawdzić konfigurację Shipping i ponowić wyszukiwanie telemetrii w połączonej rewizji.
 
 ## Dystrybucja i pozostałe kroki
 
