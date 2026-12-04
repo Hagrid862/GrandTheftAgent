@@ -1,8 +1,7 @@
 #include "RehearsalCheck.h"
 #include "RehearsalGame.h"
 #include "PortPerson.h"
-#include "Components/CapsuleComponent.h"
-#include "Components/PrimitiveComponent.h"
+#include "RouteSixLane.h"
 #include "Engine/GameViewportClient.h"
 #include "Engine/Engine.h"
 
@@ -54,7 +53,6 @@ ARehearsalCheck::ARehearsalCheck()
     if (bBusYieldTest)
         bConfigurationValid &= FParse::Param(FCommandLine::Get(), TEXT("EwaTest")) &&
                                !bPauseAtCheckpoint && !bContinueFromCheckpoint &&
-                               !FParse::Param(FCommandLine::Get(), TEXT("EwaResume")) &&
                                !bPauseOnBridge && !RehearsalSave::Path().IsEmpty();
 }
 void ARehearsalCheck::Tick(float D)
@@ -97,7 +95,24 @@ void ARehearsalCheck::Tick(float D)
                (!FParse::Param(FCommandLine::Get(), TEXT("EwaReplaceBoard")) || Game->bReplacedAnchor);
     };
     if (!bConfigurationValid) { Finish(false); return; }
-    if (bResumingEnd) { Finish(ValidEnd()); return; }
+    if (bResumingEnd)
+    {
+        bool bValid = ValidEnd();
+        if (bValid && bBusYieldTest)
+        {
+            bValid = CheckParkedCollision(Game);
+            Game->Replay();
+            Game->Use();
+            FRehearsalProgress Saved;
+            bValid &= !Game->bSaveWarning && Game->Progress.Step == ERehearsalStep::Flat &&
+                      Game->Bus->GetActorLocation().Equals(Game->BusApproach->Position(0), 1.) &&
+                      !Game->HasBusArrived() && RehearsalSave::Load(Saved) && Saved.Step == ERehearsalStep::Flat;
+            UE_LOG(LogTemp, Display, TEXT("EWA_TEST BUS_REPLAY_%s stop=%s"), bValid ? TEXT("PASS") : TEXT("FAIL"),
+                   Game->bBoardMissing ? TEXT("shelter") : TEXT("route"));
+        }
+        Finish(bValid);
+        return;
+    }
     Age += D;
     if (Age > 100 || RehearsalSave::Path().IsEmpty()) { Finish(false); return; }
     if (bContinueFromCheckpoint && !bRecoveryVerified)
@@ -200,80 +215,26 @@ void ARehearsalCheck::Tick(float D)
         if (bPauseOnBridge) { Finish(false); return; }
         if (bBusYieldTest)
         {
-            auto FailBusCheck = [&]()
+            const TOptional<bool> Result = CheckBusTrip(Game, D);
+            if (Result.IsSet())
             {
-                UE_LOG(LogTemp, Display,
-                       TEXT("EWA_TEST BUS_YIELD_FAIL stop=%s moved=%d yielded=%d resumed=%d arrived=%d"),
-                       Game->bBoardMissing ? TEXT("shelter") : TEXT("route"), bBusYieldSawMotion,
-                       bBusYieldCleared, bBusYieldResumed, Game->HasBusArrived());
-                Finish(false);
-            };
-            if (!bBusYieldStarted)
-            {
-                if (Game->HasBusArrived()) { FailBusCheck(); return; }
-                FVector StartPosition, BusExtent;
-                Game->Bus->GetActorBounds(false, StartPosition, BusExtent);
-                auto *Body = Cast<UCapsuleComponent>(Game->Ewa->GetRootComponent());
-                if (!Body) { FailBusCheck(); return; }
-                Game->Ewa->SetActorLocation(StartPosition + FVector(
-                    BusExtent.X + Body->GetScaledCapsuleRadius() + 40, 0, 0));
-                BusYieldLastLocation = StartPosition;
-                bBusYieldStarted = true;
-                return;
-            }
-
-            const FVector BusPosition = Game->Bus->GetActorLocation();
-            const double Moved = FVector::Dist2D(BusPosition, BusYieldLastLocation);
-            if (Moved > 4.)
-                bBusYieldSawMotion = true;
-            if (bBusYieldCleared && FVector::Dist2D(BusPosition, BusYieldClearLocation) > 20.)
-                bBusYieldResumed = true;
-            if (bBusYieldSawMotion && !bBusYieldCleared)
-                BusYieldStillSeconds = Moved < 1. ? BusYieldStillSeconds + D : 0;
-            BusYieldLastLocation = BusPosition;
-
-            if (bBusYieldSawMotion && !bBusYieldCleared && BusYieldStillSeconds >= .5f)
-            {
-                if (Game->HasBusArrived()) { FailBusCheck(); return; }
-                bBusYieldCleared = true;
-                BusYieldClearLocation = BusPosition;
-                BusYieldStillSeconds = 0;
-                Game->Ewa->SetActorLocation(BusPosition + FVector(0, 700, 0));
-                return;
-            }
-            if (Game->HasBusArrived())
-            {
-                auto *Body = Cast<UCapsuleComponent>(Game->Ewa->GetRootComponent());
-                FVector Stop, BusExtent;
-                Game->Bus->GetActorBounds(false, Stop, BusExtent);
-                if (!bBusYieldCleared || !bBusYieldResumed || !Body)
-                {
-                    FailBusCheck();
-                    return;
-                }
-
-                const double TestY = Stop.Y - BusExtent.Y + 6.;
-                const FVector SweepStart(Stop.X + BusExtent.X + Body->GetScaledCapsuleRadius() + 80.,
-                                         TestY, Game->Ewa->GetActorLocation().Z);
-                Game->Ewa->SetActorLocation(SweepStart);
-                FHitResult Hit;
-                Game->Ewa->AddActorWorldOffset(FVector(-200, 0, 0), true, &Hit);
-                const bool bParkedBusBlocked = Hit.IsValidBlockingHit() && Hit.GetActor() == Game->Bus;
-                const bool bPassed = bParkedBusBlocked;
-                UE_LOG(LogTemp, Display,
-                       TEXT("EWA_TEST BUS_YIELD_%s stop=%s waited=1 resumed=1 parked_blocked=%d hit_bus=%d"),
-                       bPassed ? TEXT("PASS") : TEXT("FAIL"), Game->bBoardMissing ? TEXT("shelter") : TEXT("route"),
-                       bParkedBusBlocked, Hit.GetActor() == Game->Bus);
+                const bool bPassed = Result.GetValue() && ValidEnd();
+                const TCHAR *Stop = Game->bBoardMissing ? TEXT("shelter") : TEXT("route");
+                if (bPassed)
+                    UE_LOG(LogTemp, Display,
+                           TEXT("EWA_TEST BUS_YIELD_PASS stop=%s waited=1 resumed=1 parked_blocked=1 junction=1 barrier=1"), Stop);
+                else
+                    UE_LOG(LogTemp, Display, TEXT("EWA_TEST BUS_YIELD_FAIL stop=%s stage=%d shared=%d junction=%d"),
+                           Stop, int32(BusTrial), bSawSharedLeg, bSawJunction);
                 Finish(bPassed);
-                return;
             }
             return;
         }
         if (Game->HasBusArrived()) Finish(ValidEnd());
-        else if (!bBusYieldStarted)
+        else if (!bMovedPlayerAside)
         {
             Game->Ewa->SetActorLocation(Game->Bus->GetActorLocation() + FVector(0, 700, 0));
-            bBusYieldStarted = true;
+            bMovedPlayerAside = true;
         }
         return;
     }

@@ -206,8 +206,15 @@ def check_ewa_bus_yield(executable, folder, env):
                         "-EwaTest", f"-EwaTestProfile={profile}"]
             command = common + ["-map=/Game/Port/L_Rehearsal"] + settings + ([variant] if variant else []) + [
                 "-EwaBusYieldTest"]
-            stage(f"ewa-bus-yield-{stop}", command, output, env, 420,
-                  f"EWA_TEST BUS_YIELD_PASS stop={stop} waited=1 resumed=1 parked_blocked=1")
+            trip = stage(f"ewa-bus-yield-{stop}", command, output, env, 420,
+                         f"EWA_TEST BUS_YIELD_PASS stop={stop} waited=1 resumed=1 parked_blocked=1 junction=1 barrier=1")
+            evidence = trip.read_text(errors="replace")
+            for marker in ("EWA_TEST BUS_WAIT blocker=ewa ", f"EWA_TEST BUS_BRANCH stop={stop} ",
+                           "EWA_TEST BUS_WAIT blocker=barrier ", "EWA_TEST PASS waypoint=10 phase=3"):
+                if marker not in evidence:
+                    raise RuntimeError(f"Missing {marker!r} in {trip}")
+            stage(f"ewa-bus-replay-{stop}", command + ["-EwaResume"], output, env, 120,
+                  f"EWA_TEST BUS_REPLAY_PASS stop={stop}")
     if len(set(profiles.values())) != 2:
         raise RuntimeError("Ewa bus-yield checks need separate isolated QA profiles")
     return profiles
@@ -242,7 +249,7 @@ def main():
     parser.add_argument("--prepare", action="store_true", help="build editor and regenerate/reopen the level only")
     parser.add_argument("--drive-test", action="store_true", help="play the crime episode through both endings and restart")
     parser.add_argument("--ewa-test", action="store_true", help="exercise Ewa's packaged episode in English and Polish, both choices and saved resume")
-    parser.add_argument("--ewa-bus-yield-test", action="store_true", help="check the packaged route-six bus yielding and parked collision at both stops")
+    parser.add_argument("--ewa-bus-yield-test", action="store_true", help="drive both route-six branches, yield to Ewa and a barrier, then check parked collision and replay")
     parser.add_argument("--cold", action="store_true", help="use a new isolated Unreal derived data cache")
     parser.add_argument("--artifacts", type=Path, default=ROOT / "Artifacts")
     args = parser.parse_args()
