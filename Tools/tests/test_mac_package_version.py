@@ -113,6 +113,14 @@ printf 'UE_MAC_BUILD_VERSION = %s.%s\\n' "$3" "$next" > "$1/Intermediate/Build/V
         self.assertFalse(self.counter.exists())
         self.assertFalse(self.config.exists())
 
+    def test_generated_directories_on_another_build_volume(self):
+        for name in ("Saved", "Intermediate"):
+            volume_dir = self.root / "build-volume" / name
+            volume_dir.mkdir(parents=True)
+            (self.project / name).symlink_to(volume_dir, target_is_directory=True)
+        self.prepare()
+        self.assertEqual(mac.config_version(self.config), (60738873, 0, 9))
+
     def test_verify_archive_versions_numerically_and_match_game(self):
         mac.verify(self.old, self.app("next", "60738873.0.10"))
         for value, fields in [

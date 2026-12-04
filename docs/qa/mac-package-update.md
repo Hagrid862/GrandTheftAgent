@@ -41,3 +41,5 @@ The command prints the path to its run directory under `Artifacts/`. The logs re
 On December 4, 2026, both local Development pairs passed the save and language checks. The first pair went from `60738873.0.2` to `60738873.0.7`. The second went from `60738873.0.7` to `60738873.0.4` in a separate checkout. The Shipping candidate also regressed from `60738873.0.8` to `60738873.0.5`. Both regressions fail the archive version check.
 
 The Development runs launched existing bundles against the same save slot. Installing an update and rolling it back through a distribution channel still require a test through that channel.
+
+Prepare local release candidates one at a time. Use the most recently accepted app as the previous version and verify again just before replacing it. Each checkout has its own counter. The package SHA-256 identifies a specific build.

@@ -96,10 +96,10 @@ def check_package(executable, folder, env, drive_test):
     if not drive_test:
         return
     info = plistlib.loads((executable.parents[1] / "Info.plist").read_bytes())
-    # The sandboxed .app can write screenshots in its own container.
-    cache = Path.home() / "Library/Containers" / info["CFBundleIdentifier"] / "Data/Library/Caches"
-    cache.mkdir(parents=True, exist_ok=True)
-    with tempfile.TemporaryDirectory(prefix="PortMissing-", dir=cache) as temp:
+    # Keep required evidence outside purgeable Caches until the run copies it.
+    evidence_root = Path.home() / "Library/Containers" / info["CFBundleIdentifier"] / "Data/Documents"
+    evidence_root.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory(prefix="PortMissing-", dir=evidence_root) as temp:
         missing = "/Game/Port/L_GroblaObjectives_Missing"
         capture = Path(temp)
         settings = [f'-UserDir="{capture}/profile"', f'-GameUserSettingsINI="{capture}/GameUserSettings.ini"']
@@ -110,7 +110,7 @@ def check_package(executable, folder, env, drive_test):
     for language in ("en", "pl"):
         output = folder if language == "en" else folder / "pl"
         output.mkdir(exist_ok=True)
-        with tempfile.TemporaryDirectory(prefix="PortQA-", dir=cache) as temp:
+        with tempfile.TemporaryDirectory(prefix="PortQA-", dir=evidence_root) as temp:
             capture = Path(temp)
             previous = "pl" if language == "en" else "en"
             prefs = capture / "GameUserSettings.ini"

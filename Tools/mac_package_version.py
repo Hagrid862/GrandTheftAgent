@@ -59,9 +59,13 @@ def config_version(path):
     return version(match[1], 3)
 
 
-def local_file(root, relative):
+def local_file(root, relative, engine, *, generated=False):
     path = root / relative
-    if path.resolve() != path or (path.exists() and not path.is_file()):
+    resolved = path.resolve()
+    # User-selected build volumes can host generated Saved and Intermediate directories.
+    if (path.is_symlink() or (not generated and resolved != path) or
+            engine in resolved.parents or any(p.suffix == ".app" for p in resolved.parents) or
+            (path.exists() and not path.is_file())):
         raise ValueError(f"Expected a regular checkout-local file at {path}")
     if any(p.exists() and not p.is_dir() for p in path.parents):
         raise ValueError(f"Invalid parent directory for {path}")
@@ -83,15 +87,15 @@ def prepare(project, engine, previous):
     if type(cl) is not int or cl <= 0 or cl < old[0]:
         raise ValueError(f"Engine changelist {cl!r} cannot update {format_version(old)}")
 
-    lock = local_file(root, "Saved/port-build.lock")
+    lock = local_file(root, "Saved/port-build.lock", engine, generated=True)
     lock.parent.mkdir(exist_ok=True)
     with lock.open("a") as held:
         try:
             fcntl.flock(held, fcntl.LOCK_EX | fcntl.LOCK_NB)
         except BlockingIOError:
             raise ValueError(f"Another build is using {root}") from None
-        counter = local_file(root, f"Build/Mac/{root.name}.PackageVersionCounter")
-        config = local_file(root, "Intermediate/Build/Versions.xcconfig")
+        counter = local_file(root, f"Build/Mac/{root.name}.PackageVersionCounter", engine)
+        config = local_file(root, "Intermediate/Build/Versions.xcconfig", engine, generated=True)
         local = version(counter.read_text().removesuffix("\n"), 2) if counter.exists() else (0, 1)
         seed = max(local, old[1:]) if cl == old[0] else local
         if config.exists():
