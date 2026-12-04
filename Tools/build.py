@@ -294,6 +294,11 @@ def main():
         if args.ewa_test and not args.prepare:
             stage("save-format", [sys.executable, ROOT / "Tools/check_rehearsal_saves.py", "--engine", ENGINE.parent],
                   folder, env, 1500, "PASS: GrandTheftAgent.RehearsalSave.DiskCompatibility")
+            hud_test = "GrandTheftAgent.RehearsalHUD.RenderedText"
+            stage("ewa-hud-layout", [editor, PROJECT, "-RenderOffScreen", "-unattended", "-nosplash", "-nosound",
+                  "-nop4", "-stdout", "-FullStdOutLogOutput", f"-UserDir={folder}/hud-settings",
+                  f"-ExecCmds=Automation RunTests {hud_test};Quit"], folder, env, 600,
+                  f"Test Completed. Result={{Success}} Name={{RenderedText}} Path={{{hud_test}}}")
         recipe = [editor, PROJECT, "-run=pythonscript", f"-script={ROOT}/Tools/port_map.py",
                   "-AllowCommandletRendering", "-RenderOffScreen", "-unattended", "-nop4", "-nosplash", "-stdout", "-FullStdOutLogOutput"]
         session_args = [f"-UserDir={folder}/settings"]
