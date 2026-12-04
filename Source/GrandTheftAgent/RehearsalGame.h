@@ -7,6 +7,7 @@
 #include "RehearsalGame.generated.h"
 
 class APortPerson;
+class ARouteSixLane;
 enum class ERehearsalScene { None, Curtain, Private, OnMic, Children, Install, Timetable, Replay };
 
 UCLASS()
@@ -43,6 +44,7 @@ class ARehearsalGame : public AGameModeBase
     UPROPERTY() TObjectPtr<APortPerson> Lena;
     UPROPERTY() TObjectPtr<AActor> Board;
     UPROPERTY() TObjectPtr<AActor> Bus;
+    UPROPERTY() TObjectPtr<ARouteSixLane> BusApproach;
     UPROPERTY() TObjectPtr<AActor> ReusedBoardTestProp;
     FTransform ReusedBoardTestTransform;
 
@@ -53,11 +55,14 @@ class ARehearsalGame : public AGameModeBase
     void SetProgress(FRehearsalProgress State);
     void Arrange(bool bResuming);
     void FollowEwa();
-    bool BusWouldHitEwaAt(const FVector &BusLocation) const;
+    void DriveBus(float DeltaSeconds);
+    ARouteSixLane *SelectedBusExit() const;
     int32 Page = 0;
     bool bProtectSave = false;
     UPROPERTY() TObjectPtr<AActor> Curtain;
-    FVector ClosedCurtain, ParkedBus, BoardAtBakery;
+    FVector ClosedCurtain, BoardAtBakery, BusHalfSize;
+    UPROPERTY() TObjectPtr<ARouteSixLane> BusLane;
+    float DistanceOnLane = 0;
     TArray<FVector> Trail;
 };
 

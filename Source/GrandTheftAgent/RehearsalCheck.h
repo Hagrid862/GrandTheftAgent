@@ -4,6 +4,9 @@
 #include "RehearsalProgress.h"
 #include "RehearsalCheck.generated.h"
 
+class ARehearsalGame;
+enum class EBusTrial { Start, WaitForEwa, TakeBranch, WaitForBarrier, Park };
+
 UCLASS(Transient)
 class ARehearsalCheck : public AActor
 {
@@ -23,7 +26,12 @@ class ARehearsalCheck : public AActor
     bool bRecoveryVerified = false;
     bool bShelterVariantVerified = false;
     bool bBusYieldTest = false;
-    bool bBusYieldStarted = false, bBusYieldSawMotion = false, bBusYieldCleared = false, bBusYieldResumed = false;
-    float BusYieldStillSeconds = 0;
-    FVector BusYieldLastLocation, BusYieldClearLocation;
+    bool bMovedPlayerAside = false;
+    TOptional<bool> CheckBusTrip(ARehearsalGame *Game, float DeltaSeconds);
+    bool CheckParkedCollision(ARehearsalGame *Game) const;
+    EBusTrial BusTrial = EBusTrial::Start;
+    bool bSawSharedLeg = false, bSawJunction = false;
+    float StillSeconds = 0;
+    FVector LastBusPosition, BarrierWaitPosition;
+    UPROPERTY() TObjectPtr<AActor> Barrier;
 };

@@ -1,10 +1,12 @@
 #include "RehearsalGame.h"
 #include "RehearsalCheck.h"
+#include "RouteSixLane.h"
 #include "PortPerson.h"
 #include "PortSpeech.h"
 #include "PortText.h"
 #include "Components/InputComponent.h"
 #include "Components/CapsuleComponent.h"
+#include "Components/SplineComponent.h"
 #include "Components/PrimitiveComponent.h"
 #include "Engine/StaticMeshActor.h"
 #include "Engine/StaticMesh.h"
@@ -22,8 +24,6 @@ namespace
 {
 constexpr double Reach = 185;
 const FVector MajaChair(-2750, -611, 101), LenaBakery(2350, -443, 70), LenaStop(-1560, 365, 70);
-constexpr double BusStopX = -1550;
-constexpr double BusShelterY = 486;
 constexpr FPortScriptLine Room[] = {{TEXT("Pawel"), TEXT("Room.Radio")}, {TEXT("Maja"), TEXT("Room.Socks")}};
 constexpr FPortScriptLine Quiet[] = {{TEXT("Ewa"), TEXT("Quiet.Pause")}, {TEXT("Pawel"), TEXT("Quiet.Leave")}};
 constexpr FPortScriptLine Mic[] = {{TEXT("Maja"), TEXT("Mic.Room")}, {TEXT("Pawel"), TEXT("Mic.Heard")}};
@@ -154,12 +154,13 @@ void ARehearsalGame::Tick(float D)
 #else
         constexpr bool bReuseBoardId = false;
 #endif
-        TArray<AActor *> Curtains, Boards, Buses;
+        TArray<AActor *> Curtains, Boards, Buses, Approaches;
         for (TActorIterator<AActor> It(GetWorld()); It; ++It)
         {
             if (It->ActorHasTag(TEXT("EwaCurtain"))) Curtains.Add(*It);
             if (It->ActorHasTag(TEXT("EwaBoard"))) Boards.Add(*It);
             if (It->ActorHasTag(TEXT("EwaBus"))) Buses.Add(*It);
+            if (It->ActorHasTag(TEXT("EwaBusApproach"))) Approaches.Add(*It);
         }
         if (Curtains.Num() > 1 || Boards.Num() > 1 || Buses.Num() > 1)
         {
@@ -172,9 +173,11 @@ void ARehearsalGame::Tick(float D)
             SetActorTickEnabled(false);
             return;
         }
-        if (Curtains.IsEmpty() || Buses.IsEmpty())
+        BusApproach = Approaches.Num() == 1 ? Cast<ARouteSixLane>(Approaches[0]) : nullptr;
+        if (Curtains.IsEmpty() || Buses.IsEmpty() || !BusApproach || !BusApproach->HasConnectedStops() ||
+            !BusApproach->Position(0).Equals(Buses[0]->GetActorLocation(), 1.))
         {
-            UE_LOG(LogTemp, Error, TEXT("REHEARSAL required actor missing. step=%d choice=%d. Save retained."),
+            UE_LOG(LogTemp, Error, TEXT("REHEARSAL missing actor or disconnected bus route. step=%d choice=%d. Save retained."),
                    int32(Progress.Step), int32(Progress.Choice));
             bProtectSave = bSaveWarning = true;
             bSetupFailed = true;
@@ -221,6 +224,7 @@ void ARehearsalGame::Tick(float D)
             Anchors.Append(Buses);
             for (AActor *Anchor : Anchors)
                 Anchor->SetActorLocation(Anchor->GetActorLocation() + FVector(80, 60, 0));
+            BusApproach->Path->SetLocationAtSplinePoint(0, Buses[0]->GetActorLocation(), ESplineCoordinateSpace::World);
             bRelocatedAnchor = Anchors.Num() == 3;
         }
         if (bReplaceBoard && Boards.Num() == 1)
@@ -273,8 +277,8 @@ void ARehearsalGame::Tick(float D)
             UE_LOG(LogTemp, Error, TEXT("EWA_TEST BOARD_ID_REUSE unexpectedly matched the route-sign identity"));
         Curtain = Curtains[0];
         Bus = Buses[0];
-        auto *BusCollider = Cast<UPrimitiveComponent>(Bus->GetRootComponent());
-        if (!BusCollider)
+        auto *BusCollider = Cast<UStaticMeshComponent>(Bus->GetRootComponent());
+        if (!BusCollider || !BusCollider->GetStaticMesh())
         {
             UE_LOG(LogTemp, Error, TEXT("REHEARSAL route-six bus has no primitive root collision component"));
             bProtectSave = bSaveWarning = true;
@@ -288,7 +292,7 @@ void ARehearsalGame::Tick(float D)
         BusCollider->SetCollisionResponseToChannel(ECC_Pawn, ECR_Block);
         Board = bRouteBoardPresent ? Boards[0] : nullptr;
         ClosedCurtain = Curtain->GetActorLocation();
-        ParkedBus = Bus->GetActorLocation();
+        BusHalfSize = BusCollider->GetStaticMesh()->GetBoundingBox().GetExtent() * BusCollider->GetComponentScale().GetAbs();
         if (Board)
             BoardAtBakery = Board->GetActorLocation();
         Ewa->Dress(EPortRole::Ewa);
@@ -305,7 +309,9 @@ void ARehearsalGame::Tick(float D)
         Person({2545, -485, 93}, EPortRole::Ala, 1, 115);
         bReady = true;
         Arrange(true);
-        if (BusWouldHitEwaAt(Bus->GetActorLocation()))
+        const auto *Capsule = CastChecked<UCapsuleComponent>(Ewa->GetRootComponent());
+        if (BusCollider->OverlapComponent(Capsule->GetComponentLocation(), Capsule->GetComponentQuat(),
+                                          Capsule->GetCollisionShape()))
         {
             UE_LOG(LogTemp, Error, TEXT("REHEARSAL parked route-six bus overlaps Ewa at spawn or checkpoint restore"));
             bProtectSave = bSaveWarning = true;
@@ -321,14 +327,7 @@ void ARehearsalGame::Tick(float D)
     if (Progress.Step == ERehearsalStep::Return)
         FollowEwa();
     if (Progress.Step == ERehearsalStep::Done && !HasBusArrived())
-    {
-        FVector P = Bus->GetActorLocation();
-        P.X = FMath::Min(BusStopX, P.X + 550 * D);
-        if (bBoardMissing)
-            P.Y = FMath::FInterpConstantTo(P.Y, BusShelterY, D, 550);
-        if (!BusWouldHitEwaAt(P))
-            Bus->SetActorLocation(P);
-    }
+        DriveBus(D);
 }
 
 void ARehearsalGame::EndPlay(const EEndPlayReason::Type Reason)
@@ -345,26 +344,47 @@ bool ARehearsalGame::Near(FVector P) const
 {
     return Ewa && FVector::DistSquared2D(P, Ewa->GetActorLocation()) <= FMath::Square(Reach);
 }
+ARouteSixLane *ARehearsalGame::SelectedBusExit() const
+{
+    return bBoardMissing ? BusApproach->ShelterExit.Get() : BusApproach->PlacardExit.Get();
+}
 bool ARehearsalGame::HasBusArrived() const
 {
-    return Bus && FMath::IsNearlyEqual(Bus->GetActorLocation().X, BusStopX, 1.) &&
-           (!bBoardMissing || FMath::IsNearlyEqual(Bus->GetActorLocation().Y, BusShelterY, 1.));
+    return Bus && BusLane && BusLane == SelectedBusExit() && DistanceOnLane >= BusLane->Path->GetSplineLength() &&
+           Bus->GetActorLocation().Equals(BusLane->Position(DistanceOnLane), 1.);
 }
-bool ARehearsalGame::BusWouldHitEwaAt(const FVector &BusLocation) const
+void ARehearsalGame::DriveBus(float DeltaSeconds)
 {
-    if (!Bus || !Ewa)
-        return false;
-    auto *BusBody = CastChecked<UPrimitiveComponent>(Bus->GetRootComponent());
-    const auto *Capsule = CastChecked<UCapsuleComponent>(Ewa->GetRootComponent());
-    const FVector Position = Capsule->GetComponentLocation();
-    const FVector Translation = BusLocation - Bus->GetActorLocation();
-    if (Translation.IsNearlyZero())
-        return BusBody->OverlapComponent(Position, Capsule->GetComponentQuat(), Capsule->GetCollisionShape());
-
-    // Move the capsule in the bus's frame of reference to test the whole step.
-    FHitResult Hit;
-    return BusBody->SweepComponent(Hit, Position, Position - Translation, Capsule->GetComponentQuat(),
-                                   Capsule->GetCollisionShape());
+    constexpr float Speed = 550, MaxStep = 10;
+    float Remaining = Speed * DeltaSeconds;
+    const FCollisionQueryParams Query(SCENE_QUERY_STAT(RouteSixTraffic), false, Bus);
+    while (Remaining > 0)
+    {
+        const float Length = BusLane->Path->GetSplineLength();
+        const float Step = FMath::Min(Remaining, MaxStep);
+        const float NextDistance = FMath::Min(DistanceOnLane + Step, Length);
+        const FVector Next = BusLane->Position(NextDistance);
+        const FQuat Heading = BusLane->Heading(NextDistance);
+        // Enclose the turning corners for the whole sweep. Keep a centimetre
+        // of clearance when straight and leave the parked bus blocking pawns.
+        const double Margin = 1. + BusHalfSize.Size2D() * Bus->GetActorQuat().AngularDistance(Heading);
+        const FCollisionShape Shape = FCollisionShape::MakeBox(BusHalfSize + FVector(Margin, Margin, 0));
+        if (GetWorld()->SweepTestByChannel(Bus->GetActorLocation(), Next, Bus->GetActorQuat(),
+                                           ECC_WorldDynamic, Shape, Query))
+            return;
+        Bus->SetActorLocationAndRotation(Next, Heading);
+        DistanceOnLane = NextDistance;
+        if (DistanceOnLane == Length)
+        {
+            if (BusLane == BusApproach)
+            {
+                BusLane = SelectedBusExit();
+                DistanceOnLane = 0;
+            }
+            return;
+        }
+        Remaining -= Step;
+    }
 }
 bool ARehearsalGame::Choosing() const
 {
@@ -452,9 +472,11 @@ void ARehearsalGame::Arrange(bool bResuming)
     if (Board)
         Board->SetActorLocation(Step == ERehearsalStep::Done ? FVector(Socket.X, Socket.Y, 115) : BoardAtBakery);
     if (Step != ERehearsalStep::Done || bResuming)
-        Bus->SetActorLocation(bResuming && Step == ERehearsalStep::Done
-                                  ? FVector(BusStopX, bBoardMissing ? BusShelterY : ParkedBus.Y, ParkedBus.Z)
-                                  : ParkedBus);
+    {
+        BusLane = Step == ERehearsalStep::Done ? SelectedBusExit() : BusApproach.Get();
+        DistanceOnLane = Step == ERehearsalStep::Done ? BusLane->Path->GetSplineLength() : 0;
+        Bus->SetActorLocationAndRotation(BusLane->Position(DistanceOnLane), BusLane->Heading(DistanceOnLane));
+    }
     if (bResuming)
     {
         const FVector Position = Step == ERehearsalStep::Return ? Bakery + FVector(0, 150, 0) :

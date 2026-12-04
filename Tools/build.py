@@ -96,10 +96,10 @@ def check_package(executable, folder, env, drive_test):
     if not drive_test:
         return
     info = plistlib.loads((executable.parents[1] / "Info.plist").read_bytes())
-    # The sandboxed .app can write screenshots in its own container.
-    cache = Path.home() / "Library/Containers" / info["CFBundleIdentifier"] / "Data/Library/Caches"
-    cache.mkdir(parents=True, exist_ok=True)
-    with tempfile.TemporaryDirectory(prefix="PortMissing-", dir=cache) as temp:
+    # Keep required evidence outside purgeable Caches until the run copies it.
+    evidence_root = Path.home() / "Library/Containers" / info["CFBundleIdentifier"] / "Data/Documents"
+    evidence_root.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory(prefix="PortMissing-", dir=evidence_root) as temp:
         missing = "/Game/Port/L_GroblaObjectives_Missing"
         capture = Path(temp)
         settings = [f'-UserDir="{capture}/profile"', f'-GameUserSettingsINI="{capture}/GameUserSettings.ini"']
@@ -110,7 +110,7 @@ def check_package(executable, folder, env, drive_test):
     for language in ("en", "pl"):
         output = folder if language == "en" else folder / "pl"
         output.mkdir(exist_ok=True)
-        with tempfile.TemporaryDirectory(prefix="PortQA-", dir=cache) as temp:
+        with tempfile.TemporaryDirectory(prefix="PortQA-", dir=evidence_root) as temp:
             capture = Path(temp)
             previous = "pl" if language == "en" else "en"
             prefs = capture / "GameUserSettings.ini"
@@ -206,8 +206,15 @@ def check_ewa_bus_yield(executable, folder, env):
                         "-EwaTest", f"-EwaTestProfile={profile}"]
             command = common + ["-map=/Game/Port/L_Rehearsal"] + settings + ([variant] if variant else []) + [
                 "-EwaBusYieldTest"]
-            stage(f"ewa-bus-yield-{stop}", command, output, env, 420,
-                  f"EWA_TEST BUS_YIELD_PASS stop={stop} waited=1 resumed=1 parked_blocked=1")
+            trip = stage(f"ewa-bus-yield-{stop}", command, output, env, 420,
+                         f"EWA_TEST BUS_YIELD_PASS stop={stop} waited=1 resumed=1 parked_blocked=1 junction=1 barrier=1")
+            evidence = trip.read_text(errors="replace")
+            for marker in ("EWA_TEST BUS_WAIT blocker=ewa ", f"EWA_TEST BUS_BRANCH stop={stop} ",
+                           "EWA_TEST BUS_WAIT blocker=barrier ", "EWA_TEST PASS waypoint=10 phase=3"):
+                if marker not in evidence:
+                    raise RuntimeError(f"Missing {marker!r} in {trip}")
+            stage(f"ewa-bus-replay-{stop}", command + ["-EwaResume"], output, env, 120,
+                  f"EWA_TEST BUS_REPLAY_PASS stop={stop}")
     if len(set(profiles.values())) != 2:
         raise RuntimeError("Ewa bus-yield checks need separate isolated QA profiles")
     return profiles
@@ -242,7 +249,7 @@ def main():
     parser.add_argument("--prepare", action="store_true", help="build editor and regenerate/reopen the level only")
     parser.add_argument("--drive-test", action="store_true", help="play the crime episode through both endings and restart")
     parser.add_argument("--ewa-test", action="store_true", help="exercise Ewa's packaged episode in English and Polish, both choices and saved resume")
-    parser.add_argument("--ewa-bus-yield-test", action="store_true", help="check the packaged route-six bus yielding and parked collision at both stops")
+    parser.add_argument("--ewa-bus-yield-test", action="store_true", help="drive both route-six branches, yield to Ewa and a barrier, then check parked collision and replay")
     parser.add_argument("--cold", action="store_true", help="use a new isolated Unreal derived data cache")
     parser.add_argument("--artifacts", type=Path, default=ROOT / "Artifacts")
     args = parser.parse_args()
@@ -287,6 +294,11 @@ def main():
         if args.ewa_test and not args.prepare:
             stage("save-format", [sys.executable, ROOT / "Tools/check_rehearsal_saves.py", "--engine", ENGINE.parent],
                   folder, env, 1500, "PASS: GrandTheftAgent.RehearsalSave.DiskCompatibility")
+            hud_test = "GrandTheftAgent.RehearsalHUD.RenderedText"
+            stage("ewa-hud-layout", [editor, PROJECT, "-RenderOffScreen", "-unattended", "-nosplash", "-nosound",
+                  "-nop4", "-stdout", "-FullStdOutLogOutput", f"-UserDir={folder}/hud-settings",
+                  f"-ExecCmds=Automation RunTests {hud_test};Quit"], folder, env, 600,
+                  f"Test Completed. Result={{Success}} Name={{RenderedText}} Path={{{hud_test}}}")
         recipe = [editor, PROJECT, "-run=pythonscript", f"-script={ROOT}/Tools/port_map.py",
                   "-AllowCommandletRendering", "-RenderOffScreen", "-unattended", "-nop4", "-nosplash", "-stdout", "-FullStdOutLogOutput"]
         session_args = [f"-UserDir={folder}/settings"]

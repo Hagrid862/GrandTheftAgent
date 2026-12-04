@@ -3,6 +3,14 @@ import csv
 from pathlib import Path
 
 MOVING = ("EwaCurtain", "EwaBoard", "EwaBus")
+# Each point is the centre of the bus body. Horizontal tangents let the bus
+# enter the fork and pull up alongside either kerb facing down the street.
+BUS_LANES = {
+    "EwaBusApproach": ((-3430, 160), (-2880, 160)),
+    "EwaBusPlacardLane": ((-2880, 160), (-2300, 160), (-1550, 160)),
+    "EwaBusShelterLane": ((-2880, 160), (-2300, 486), (-1550, 486)),
+}
+BUS_HEIGHT = 123
 
 
 def build(ue, actors, world, mesh, word, point):
@@ -101,6 +109,28 @@ def build(ue, actors, world, mesh, word, point):
         attach(word("6", 2530, -378+dy, 118, 47, yaw, invariant=True), board)
     attach(mesh("Placard handle", 2530, -378, 57, 8, 5, 58, "steel"), board)
 
+    lane_type = ue.load_class(None, "/Script/GrandTheftAgent.RouteSixLane")
+    space = ue.SplineCoordinateSpace.WORLD
+    lanes = {}
+    for tag, points in BUS_LANES.items():
+        lane = actors.spawn_actor_from_class(lane_type, point(*points[0], BUS_HEIGHT))
+        lane.set_actor_label(tag)
+        lane.tags = [ue.Name(tag)]
+        path = lane.get_editor_property("path")
+        path.set_spline_points([point(x, y, BUS_HEIGHT) for x, y in points], space)
+        for index in range(len(points)):
+            before = max(index - 1, 0)
+            after = min(index, len(points) - 2)
+            arrive = points[before + 1][0] - points[before][0]
+            leave = points[after + 1][0] - points[after][0]
+            path.set_tangents_at_spline_point(index, point(arrive, 0, 0), point(leave, 0, 0), space)
+        lanes[tag] = lane
+    lanes["EwaBusApproach"].set_editor_property("placard_exit", lanes["EwaBusPlacardLane"])
+    lanes["EwaBusApproach"].set_editor_property("shelter_exit", lanes["EwaBusShelterLane"])
+    mesh("Shelter bus bay", -2025, 350, 1, 1500, 530, 5, "lane")
+    for x in (-2080, -1840, -1600):
+        mesh("Shelter bay kerb paint", x, 598, 6, 105, 10, 2, "paint")
+
     bus = movable(mesh("School bus", -3430, 160, 47, 580, 186, 152, "yellow", True), "EwaBus")
     for side in (-1, 1):
         for dx in (-195, -100, -5, 90, 193):
@@ -122,6 +152,21 @@ def verify(ue, actors):
     world = ue.EditorLoadingAndSavingUtils.load_map(ue.Paths.project_content_dir() + "Port/L_Rehearsal.umap")
     assert world and world.get_world_settings().get_editor_property("default_game_mode").get_name() == "RehearsalGame"
     scene = actors.get_all_level_actors()
+    lanes = {}
+    space = ue.SplineCoordinateSpace.WORLD
+    for tag, points in BUS_LANES.items():
+        matches = [actor for actor in scene if actor.actor_has_tag(tag)]
+        assert len(matches) == 1, tag
+        lane = lanes[tag] = matches[0]
+        path = lane.get_editor_property("path")
+        assert path.get_number_of_spline_points() == len(points), tag
+        for i, (x, y) in enumerate(points):
+            position = path.get_location_at_spline_point(i, space)
+            assert (position - ue.Vector(x, y, BUS_HEIGHT)).length() < 1., tag
+    approach = lanes["EwaBusApproach"]
+    for link, tag in (("placard_exit", "EwaBusPlacardLane"), ("shelter_exit", "EwaBusShelterLane")):
+        assert approach.get_editor_property(link) == lanes[tag], link
+        assert not any(lanes[tag].get_editor_property(exit_name) for exit_name in ("placard_exit", "shelter_exit")), tag
     for tag in MOVING:
         matches = [actor for actor in scene if actor.actor_has_tag(tag)]
         assert len(matches) == 1 and matches[0].root_component.mobility == ue.ComponentMobility.MOVABLE, tag
