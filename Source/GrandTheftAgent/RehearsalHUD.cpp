@@ -1,43 +1,84 @@
 #include "RehearsalGame.h"
+#include "RehearsalHUDLayout.h"
+#include "CanvasItem.h"
 #include "Engine/Canvas.h"
 #include "Engine/Engine.h"
+
+RehearsalHUD::FPanel::FPanel(FCanvas &Canvas, FIntPoint Viewport, TConstArrayView<FPanelField> Fields, bool bAtBottom)
+{
+    // Keep the normal font size on narrow windows while leaving room for both panels on short ones.
+    Scale = FMath::Min3(FMath::Clamp(Viewport.X / 1280.f, 1.f, 1.6f), Viewport.X / 320.f, Viewport.Y / 320.f);
+    TextInset = 14 * Scale;
+    Position.X = 24 * Scale;
+    Size.X = Viewport.X - 2 * Position.X;
+    const float PaddingY = 10 * Scale;
+    float Bottom = PaddingY;
+    TArray<FWrappedStringElement> Wrapped;
+    for (const FPanelField &Field : Fields)
+    {
+        if (Field.Text.IsEmpty())
+            continue;
+        FTextSizingParameters Params(Field.Font, Scale, Scale);
+        Params.DrawXL = Size.X - 2 * TextInset;
+        Wrapped.Reset();
+        Canvas.WrapString(Params, 0, Field.Text, Wrapped);
+        for (int32 Index = 0; Index < Wrapped.Num(); ++Index)
+        {
+            if (!Lines.IsEmpty())
+                Bottom += (Index == 0 ? 8.f : 2.f) * Scale;
+            auto &Row = Wrapped[Index];
+            Lines.Add({{MoveTemp(Row.Value), Field.Font, Field.Color}, Bottom});
+            Bottom += Row.LineExtent.Y;
+        }
+    }
+    Size.Y = Bottom + PaddingY;
+    Position.Y = bAtBottom ? Viewport.Y - 18 * Scale - Size.Y : 24 * Scale;
+}
+
+FBox2D RehearsalHUD::FPanel::DrawLine(UCanvas &Canvas, const FLine &Line) const
+{
+    const FVector2D Origin = Position + FVector2D(TextInset, Line.OffsetY);
+    FCanvasTextStringViewItem Item(Origin, Line.Field.Text, Line.Field.Font, Line.Field.Color);
+    Item.Scale = FVector2D(Scale, Scale);
+    Canvas.DrawItem(Item);
+    return FBox2D(Origin, Origin + Item.DrawnSize);
+}
 
 void ARehearsalHUD::DrawHUD()
 {
     Super::DrawHUD();
-    const auto* Game = GetWorld()->GetAuthGameMode<ARehearsalGame>();
-    if (!Canvas || !Game || (!Game->bReady && !Game->bSetupFailed))
+    const auto *Game = GetWorld()->GetAuthGameMode<ARehearsalGame>();
+    if (!Canvas || !Canvas->Canvas || Canvas->SizeX <= 0 || Canvas->SizeY <= 0 || !Game ||
+        (!Game->bReady && !Game->bSetupFailed))
         return;
-    const float S = FMath::Clamp(Canvas->SizeX / 1280.f, .65f, 1.6f);
-    const float X = 24 * S, W = Canvas->SizeX - X * 2;
-    const FLinearColor Panel(.025f, .045f, .06f, .95f);
-    const FLinearColor Gold(1, .78f, .43f);
-    auto Text = [&](const TCHAR* Key) { return ARehearsalGame::Text(Key); };
-    DrawRect(Panel, X, X, W, 78 * S);
+
+    using namespace RehearsalHUD;
+    const FIntPoint Viewport(Canvas->SizeX, Canvas->SizeY);
+    const FLinearColor Background(.025f, .045f, .06f, .95f), Gold(1, .78f, .43f);
+    UFont *Small = GEngine->GetSmallFont(), *Medium = GEngine->GetMediumFont();
+    auto Text = [](const TCHAR *Key) { return ARehearsalGame::Text(Key); };
+    auto DrawPanel = [&](TConstArrayView<FPanelField> Fields, bool bAtBottom = false)
+    {
+        const FPanel Panel(*Canvas->Canvas, Viewport, Fields, bAtBottom);
+        DrawRect(Background, Panel.Position.X, Panel.Position.Y, Panel.Size.X, Panel.Size.Y);
+        for (const FLine &Line : Panel.Lines)
+            Panel.DrawLine(*Canvas, Line);
+    };
+
     if (Game->bSetupFailed)
     {
-        DrawText(Text(TEXT("Setup.Unavailable")), FLinearColor::White, X + 14*S, X + 8*S,
-                 GEngine->GetSmallFont(), S);
-        DrawText(Text(TEXT("Setup.Return")), Gold, X + 14*S, X + 42*S, GEngine->GetSmallFont(), S);
+        DrawPanel({{Text(TEXT("Setup.Unavailable")), Small, FLinearColor::White}, {Text(TEXT("Setup.Return")), Small, Gold}});
         return;
     }
-    DrawText(Text(Game->Objective()), FLinearColor::White, X + 14*S, X + 10*S, GEngine->GetMediumFont(), S);
-    DrawText(Text(TEXT("Controls")), Gold, X + 14*S, X + 44*S, GEngine->GetSmallFont(), S);
-    if (Game->bSaveWarning)
-        DrawText(Text(TEXT("Save.Warning")), FLinearColor::Yellow, X, X+86*S, GEngine->GetSmallFont(), S);
-    const TCHAR* Prompt = Game->Prompt();
-    if (Game->Scene == ERehearsalScene::None && !Prompt)
-        return;
-    const float Y = Canvas->SizeY - 112 * S;
-    DrawRect(Panel, X, Y, W, 94 * S);
+    DrawPanel({{Text(Game->Objective()), Medium, FLinearColor::White}, {Text(TEXT("Controls")), Small, Gold},
+               {Game->bSaveWarning ? Text(TEXT("Save.Warning")) : FString(), Small, FLinearColor::Yellow}});
     if (Game->Scene == ERehearsalScene::None)
     {
-        DrawText(Text(Prompt), FLinearColor::White, X+14*S, Y+30*S, GEngine->GetMediumFont(), S);
+        if (const TCHAR *Prompt = Game->Prompt())
+            DrawPanel({{Text(Prompt), Medium, FLinearColor::White}}, true);
         return;
     }
-    DrawText(Game->Speaker(), Gold, X+14*S, Y+7*S, GEngine->GetSmallFont(), S);
-    DrawText(Game->Line(), FLinearColor::White, X+14*S, Y+29*S, GEngine->GetMediumFont(), S);
     const FString Hint = Game->Choosing() ? Text(TEXT("Choice")) :
                          Game->Scene == ERehearsalScene::Replay ? Text(TEXT("Replay.Hint")) : Text(TEXT("Continue"));
-    DrawText(Hint, Gold, X+14*S, Y+62*S, GEngine->GetSmallFont(), S);
+    DrawPanel({{Game->Speaker(), Small, Gold}, {Game->Line(), Medium, FLinearColor::White}, {Hint, Small, Gold}}, true);
 }
