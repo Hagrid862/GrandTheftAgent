@@ -15,12 +15,32 @@ class PackageUpdateTests(unittest.TestCase):
         self.addCleanup(temp.cleanup)
         self.root = Path(temp.name)
 
-    def test_refuse_identical_binaries_and_different_bundle_ids(self):
-        old = {"sha256": "first", "bundle_id": "game.test"}
-        for new, reason in ((dict(old), "identical"), (dict(old, sha256="second", bundle_id="other.app"), "identifier")):
+    def test_refuse_identical_packages_and_different_bundle_ids(self):
+        old = {"package_sha256": "first", "bundle_id": "game.test"}
+        for new, reason in ((dict(old), "identical"), (dict(old, package_sha256="second", bundle_id="other.app"), "identifier")):
             with self.subTest(reason=reason), patch.object(update, "package", side_effect=[old, new]):
                 with self.assertRaisesRegex(ValueError, reason):
                     update.package_pair("old", "new")
+
+    def test_accept_update_containing_only_cooked_content(self):
+        apps = []
+        for revision, data in (("old", b"first map"), ("new", b"updated map")):
+            app = self.root / revision / "Game.app"
+            contents = app / "Contents"
+            (contents / "MacOS").mkdir(parents=True)
+            executable = contents / "MacOS/GrandTheftAgent"
+            executable.write_bytes(b"same executable")
+            executable.chmod(0o755)
+            (contents / "Info.plist").write_bytes(plistlib.dumps({
+                "CFBundleIdentifier": "game.test", "CFBundleExecutable": executable.name}))
+            pak = contents / "UE/GrandTheftAgent/Content/Paks/GrandTheftAgent-Mac.pak"
+            pak.parent.mkdir(parents=True)
+            pak.write_bytes(data)
+            apps.append(app)
+        with patch.object(update.subprocess, "check_output", return_value="Mach-O executable"):
+            old, new = update.package_pair(*apps)
+        self.assertEqual(old["executable_sha256"], new["executable_sha256"])
+        self.assertNotEqual(old["package_sha256"], new["package_sha256"])
 
     def test_refuse_unsafe_bundle_id_shipping_or_missing_cooked_content(self):
         app = self.root / "Game.app"

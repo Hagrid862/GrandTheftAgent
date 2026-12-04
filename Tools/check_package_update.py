@@ -15,7 +15,7 @@ import uuid
 from xml.parsers.expat import ExpatError
 
 import build
-from check_district_continuity import sha256_file
+from check_district_continuity import app_identity, sha256_file
 
 
 def package(app):
@@ -34,7 +34,8 @@ def package(app):
     kind = subprocess.check_output(["/usr/bin/file", "-b", exe], text=True)
     if "Mach-O" not in kind or "executable" not in kind:
         raise ValueError(f"Expected a Mach-O executable in {app}")
-    return {"app": str(app), "executable": str(exe), "sha256": sha256_file(exe),
+    return {"app": str(app), "executable": str(exe), "executable_sha256": sha256_file(exe),
+            "package_sha256": app_identity(app),
             "bundle_id": bundle_id, "bundle_version": info.get("CFBundleVersion")}
 
 
@@ -42,8 +43,8 @@ def package_pair(old_app, new_app):
     old, new = package(old_app), package(new_app)
     if old["bundle_id"] != new["bundle_id"]:
         raise ValueError("Both apps must have the same bundle identifier")
-    if old["sha256"] == new["sha256"]:
-        raise ValueError("Old and new executable hashes are identical")
+    if old["package_sha256"] == new["package_sha256"]:
+        raise ValueError("Old and new packages are identical")
     return old, new
 
 

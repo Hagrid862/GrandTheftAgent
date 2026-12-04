@@ -1,6 +1,6 @@
 # Mac package upgrade and rollback
 
-Run the check on macOS with two packaged GrandTheftAgent Development apps. Pass the older app first. Both apps must have the same bundle identifier and different executable hashes.
+Run the check on macOS with two packaged GrandTheftAgent Development apps. Pass the older app first. Both apps must have the same bundle identifier and different package hashes.
 
 ```sh
 python3 Tools/check_package_update.py \
@@ -15,6 +15,6 @@ The check launches each app offscreen. Each story branch gets a temporary user d
 | English, Quiet | Bakery | Restores Quiet and finishes the episode | Loads the Quiet ending |
 | Polish, Speak | Return | Restores Speak and finishes the episode | Loads the Speak ending |
 
-The command prints the path to its run directory under `Artifacts/`. The logs record each launch. `result.json` records the app versions, executable hashes, profile IDs and save hashes. A pass requires the new build to change the checkpoint file and the old build to preserve the completed file when it reopens it. The temporary profiles are removed after the run.
+The command prints the path to its run directory under `Artifacts/`. The logs record each launch. `result.json` records the app versions, package and executable hashes, profile IDs and save hashes. A pass requires the new build to change the checkpoint file and the old build to preserve the completed file when it reopens it. The temporary profiles are removed after the run.
 
 The recorded local pair passed on December 4, 2026 with bundle versions `60738873.0.2` and `60738873.0.7`. This check switches between existing app bundles. Store installation, channel rollback and Shipping builds need their own tests.
